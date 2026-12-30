@@ -1,8 +1,8 @@
-<img src=".github/banner.png" alt="Pack or Not. Can I take painkillers through Singapore? Ava walks with her suitcase." width="100%">
+<img src=".github/banner.png" alt="Pack or Not. Ask 40 countries what you can pack. Ava walks with her suitcase." width="100%">
 
 # Pack or Not
 
-Can I take painkillers through Singapore? Your agent asks each country's desk and brings back the official sentence, its link and its date.
+What can go in your bag, and what can't? Your agent asks each country's desk and brings back the official sentence, its link and its date.
 
 **[Watch the two-minute film](https://www.youtube.com/watch?v=E29Lu_twk1Y)** · **[Try it](https://packornot.vercel.app)**
 
@@ -22,7 +22,9 @@ Travel and tourism added [$11.6 trillion](https://reports.weforum.org/docs/WEF_T
 
 ## One question, one answer
 
-> **You:** Codeine painkillers. I only change planes in Singapore.
+Meet Ava, our cartoon traveller. She packed codeine tablets.
+
+> **Ava:** Codeine tablets. I only change planes in Singapore.
 >
 > **Singapore's desk:** No approval needed in transit.
 > “You do not need approval from us to carry personal medications containing controlled substances if you are only transiting through Singapore without clearing the Singapore immigration (i.e. staying only within the transit zone)”
