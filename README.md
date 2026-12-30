@@ -4,7 +4,18 @@
 
 Can I take painkillers through Singapore? Your agent asks each country's desk and brings back the official sentence, its link and its date.
 
+There are 40 country desks. We run them, not the governments, and each one quotes its country's official pages.
+
 Type it, say it or show it. Photos are read on your device.
+
+## One question, one answer
+
+> **You:** Codeine painkillers. I only change planes in Singapore.
+>
+> **Singapore's desk:** No approval needed in transit.
+> “You do not need approval from us to carry personal medications containing controlled substances if you are only transiting through Singapore without clearing the Singapore immigration (i.e. staying only within the transit zone)”
+>
+> [Health Sciences Authority, Singapore](https://www.hsa.gov.sg/travelling-with-medication-and-medical-devices/personal-medications/). Page updated 23 October 2026.
 
 ## Run it
 
@@ -15,17 +26,28 @@ node tools/build.mjs
 node tools/serve.mjs
 ```
 
-Open http://127.0.0.1:4900/. The 40 desks use the ports after it.
+Open http://127.0.0.1:4900/. Each of the 40 desks gets its own port right after it.
 
 ## How it works
+
+```mermaid
+flowchart LR
+  A[You ask] --> B[Your agent shows the question]
+  B -->|You say yes| C[Country desk]
+  C --> D[Official page]
+  D -->|Exact sentence| C
+  C -->|Rule, link and date| A
+```
 
 1. You say what is in your bag and where you are going.
 2. Your agent shows you the exact question and waits for your yes.
 3. The country's desk opens the official page, finds the sentence and answers with the link and date.
 
-Each desk is a separate website with its own agent and `agent-manifest.json`, so other agents can ask it too. The desk's code picks the rule. The AI never does. If the page cannot be read, the answer is “Check again before you fly”.
+Each desk is a separate website with its own agent and `agent-manifest.json`, so other agents can ask it too. The desk's code picks the rule. The AI never does.
 
-The chat follows a built-in script until you connect a model with Otari or your own key.
+Most pages are read live. A few refuse programs, so a person reads them and the answer shows that date. Visa answers use a dated copy too. If a page changed, cannot be read or was last checked over 30 days ago, you see “Check again before you fly”.
+
+Until you connect a real AI model, the chat follows a built-in script. In the chat, choose **Set up Otari** to sign in and set a spending limit, or open **AI model settings** to use your own key.
 
 ## Add your country
 
@@ -34,7 +56,21 @@ One official page and one sentence are enough. Use the form [Add my country](../
 ## Use it on your own site
 
 - `examples/your-site.html` puts the question on your page.
-- `examples/ask-a-desk.html` asks one country's desk from your code.
+- `examples/ask-a-desk.html` asks one country's desk from your code, after the visitor says yes:
+
+```js
+const desk = "http://localhost:4914";
+const { ActionBridgeClient } = await import(`${desk}/runtime/action-transport.js`);
+const bridge = new ActionBridgeClient(`${desk}/bridge/action-bridge.html`, "Japan");
+await bridge.connect();
+const { answers } = await bridge.request("execute", {
+  name: "check_items",
+  args: { request: "Entering the country: vape, paracetamol?", visit: "Entering the country" },
+  requestId: crypto.randomUUID(), slyData: {},
+});
+```
+
+Each answer holds the rule, the official sentence, its link and the date of the last check.
 
 ## Checks
 
@@ -45,13 +81,17 @@ node tests/page.e2e.mjs
 node tests/access.e2e.mjs
 ```
 
+The last two open Chrome. Set `CHROME` to its path if they cannot find it.
+
 ## Good to know
 
-The desks are unofficial. The rules were read in December 2026. This is not legal or medical advice.
+There are 40 countries and 75 things, from chewing gum to drones, and no desk has a rule for all of them. Where a desk has none, it says “No rule confirmed” and names who to ask.
+
+The rules were read in December 2026. This is not legal or medical advice.
 
 ## Thank you
 
-This project began with one open door. [Cognizant AI Lab](https://github.com/cognizant-ai-labs/agentic-web) shared the browser runtime and the agent network that every desk here is built on. Thank you for giving it away, and for writing it so clearly.
+This project started with one open door. [Cognizant AI Lab](https://github.com/cognizant-ai-labs/agentic-web) shared the browser runtime and the agent network that every desk here is built on. Thank you for giving it away, and for writing it so clearly.
 
 Thank you also to the people behind these:
 
@@ -61,7 +101,7 @@ Thank you also to the people behind these:
 - [Natural Earth](https://www.naturalearthdata.com/) and [OurAirports](https://ourairports.com/), for the coastlines and airports.
 - [Overpass](https://overpassfont.org/), the typeface, and [axe-core](https://github.com/dequelabs/axe-core), which helps keep the page usable for everyone.
 
-And to the people who keep official travel pages up to date. You save somebody's holiday every day.
+And to the people who keep official travel pages up to date. You save somebody's trip every day.
 
 ## Licence
 
