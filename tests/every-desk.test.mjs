@@ -32,3 +32,9 @@ for (const [desk, request, verdict] of [
 for (const request of ["Puis-je prendre de la codéine pendant 14 jours ?", "¿Puedo tomar codeína durante 45 días?", "Posso tomar codeína por 14 dias?", "Darf ich 45 Tage lang Codein nehmen?", "我可以吃可待因14天吗", "Можно принимать кодеин 45 дней?"]) test("swallowing it, not bringing it: " + request, async () => {
   assert.ok((await ask("switzerland", request)).every((one) => one === "asks"));
 });
+// People type fast. A slip in the name or small talk before the question changes nothing.
+for (const [desk, request, verdict] of [
+  ["singapore", "codiene painkillers, one night in the city", "permission"], ["singapore", "im so tired, getting a hotel in town. codeine painkillers", "permission"], ["singapore", "ok change of plan, one night in the city. codeine painkillers", "permission"],
+  ["australia", "codiene painkillers", "papers"], ["switzerland", "14 days of codiene", "fine"], ["switzerland", "ugh sorry, silly question: 45 days of parecetamol", "no"],
+]) test(`typed fast: ${request}`, async () => { const got = await ask(desk, request); assert.ok(got.length && got.every((one) => one === verdict), String(got)); });
+test("small talk never hides whose it is", async () => assert.ok(!(await ask("switzerland", "im so tired, 14 days of codeine for my mother")).includes("fine")));

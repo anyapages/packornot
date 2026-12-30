@@ -4,6 +4,8 @@
 
 Can I take painkillers through Singapore? Your agent asks each country's desk and brings back the official sentence, its link and its date.
 
+**[Watch the two-minute film](https://www.youtube.com/watch?v=E29Lu_twk1Y)** · **[Try it](https://packornot.vercel.app)**
+
 Forty country desks, each its own website with its own agent, quoting its country's official pages. Type it, say it or show it. Photos are read on your device.
 
 | | |
@@ -16,7 +18,7 @@ Forty country desks, each its own website with its own agent, quoting its countr
 
 ## Why it matters
 
-Travel and tourism added [$11.6 trillion](https://reports.weforum.org/docs/WEF_Travel_and_Tourism_Development_Index_2026.pdf) to the world economy in 2025. Every border has its own rules, and getting one wrong is expensive. IATA [asked 49 airlines](https://www.iata.org/en/pressroom/2026-releases/10-30-iata-calls-for-fairer-approach-to-inadmissible-passengers/): one passenger refused at the border in Europe costs an airline about $14,000 on average. For a traveller, it can cost the medicine or the flight.
+Travel and tourism added [$11.6 trillion](https://reports.weforum.org/docs/WEF_Travel_and_Tourism_Development_Index_2026.pdf) to the world economy in 2025 and supported 366 million jobs, about one in nine. Every border has its own rules, and getting one wrong is expensive. IATA [asked 49 airlines](https://www.iata.org/en/pressroom/2026-releases/10-30-iata-calls-for-fairer-approach-to-inadmissible-passengers/): one passenger refused at the border costs an airline about $4,000 on average in North Asia and about $14,000 in Europe. For a traveller, it can cost the medicine or the flight.
 
 ## One question, one answer
 

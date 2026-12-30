@@ -59,6 +59,77 @@ visa;visado|visa;visa;visto;visum;visa;viza;виза|визу|виза нужн�
 /** The same in every language here: countries and cities, by the names that differ from English. */
 const PLACES = "suiza|suisse|suica|schweiz|swiss|confederation suisse=switzerland;dubai|dubay=dubai;emiratos arabes|emirats arabes unis|emirados arabes=uae;espana|espagne|espanha|spanien|spanyol=spain;francia|franca|frankreich|perancis=france;alemania|allemagne|alemanha|deutschland|jerman=germany;italia|italie|italien=italy;japon|japao|jepang|japani=japan;singapur|singapour|cingapura|singapura=singapore;tailandia|thailande|tailandia=thailand;irlanda|irlande|irland|irlandia=ireland;reino unido|royaume uni|inggris|uingereza=uk;estados unidos|etats unis|vereinigte staaten|amerika serikat|marekani=usa;mexique|mexiko|meksiko=mexico;zurich|geneve|ginebra|genebra|genf|jenewa=zurich;indonesie|indonesien=indonesia;australie|australien=australia;chine|cina|uchina=china";
 
+/** Staying inside the airport or leaving it, as whole phrases: a "no" with a comma after it is an answer, not a part of them. */
+const AIRPORT = ["not leaving the airport", "staying in the airport", "changing planes", "then leaving the airport"];
+const AT_AIRPORT = {
+  es: [
+    "no salgo del aeropuerto|no salimos del aeropuerto|no voy a salir del aeropuerto|no vamos a salir del aeropuerto|no saldre del aeropuerto|sin salir del aeropuerto|no dejo el aeropuerto|no paso por inmigracion|no paso inmigracion|no paso el control de pasaportes|no entro al pais|no entro en el pais",
+    "me quedo en el aeropuerto|nos quedamos en el aeropuerto|solo en el aeropuerto|dentro del aeropuerto|me quedo en la zona de transito",
+    "cambio de avion|solo cambio de avion|cambiando de avion",
+    "salgo del aeropuerto|salimos del aeropuerto|voy a salir del aeropuerto|saldre del aeropuerto|salir del aeropuerto",
+  ],
+  fr: [
+    "je ne quitte pas l'aeroport|je quitte pas l'aeroport|nous ne quittons pas l'aeroport|on ne quitte pas l'aeroport|je ne vais pas quitter l'aeroport|je ne quitterai pas l'aeroport|je ne sors pas de l'aeroport|je sors pas de l'aeroport|sans quitter l'aeroport|sans sortir de l'aeroport|je ne passe pas l'immigration|je n'entre pas dans le pays",
+    "je reste dans l'aeroport|je reste a l'aeroport|nous restons dans l'aeroport|on reste dans l'aeroport|je reste en zone de transit",
+    "je change d'avion|je change juste d'avion|je change seulement d'avion|changement d'avion",
+    "je quitte l'aeroport|je sors de l'aeroport|je vais quitter l'aeroport|je vais sortir de l'aeroport|je quitterai l'aeroport|nous quittons l'aeroport|quitter l'aeroport|sortir de l'aeroport",
+  ],
+  pt: [
+    "nao saio do aeroporto|nao saimos do aeroporto|nao vou sair do aeroporto|nao vamos sair do aeroporto|sem sair do aeroporto|nao deixo o aeroporto|nao passo pela imigracao|nao entro no pais",
+    "fico no aeroporto|ficamos no aeroporto|vou ficar no aeroporto|so no aeroporto|dentro do aeroporto|fico na area de transito",
+    "troco de aviao|so troco de aviao|mudo de aviao|trocando de aviao|troca de aviao",
+    "saio do aeroporto|saimos do aeroporto|vou sair do aeroporto|sair do aeroporto",
+  ],
+  de: [
+    "ich verlasse den flughafen nicht|ich verlasse nicht den flughafen|wir verlassen den flughafen nicht|ich werde den flughafen nicht verlassen|wir werden den flughafen nicht verlassen|ohne den flughafen zu verlassen|verlasse den flughafen nicht|ich gehe nicht durch die passkontrolle|ich reise nicht ein",
+    "ich bleibe im flughafen|wir bleiben im flughafen|ich bleibe am flughafen|nur im flughafen|bleibe im flughafen|ich bleibe im transitbereich",
+    "ich steige nur um|ich steige um|wir steigen nur um|wir steigen um|nur umsteigen",
+    "ich verlasse den flughafen|wir verlassen den flughafen|verlasse den flughafen|ich werde den flughafen verlassen|den flughafen verlassen",
+  ],
+  id: [
+    "saya tidak keluar dari bandara|saya tidak keluar bandara|tidak keluar dari bandara|tidak keluar bandara|tidak akan keluar dari bandara|tidak akan keluar bandara|nggak keluar bandara|nggak keluar dari bandara|gak keluar bandara|gak keluar dari bandara|tanpa keluar dari bandara|tanpa keluar bandara|tidak meninggalkan bandara|tidak lewat imigrasi|tidak melewati imigrasi",
+    "tetap di bandara|tinggal di bandara|h\u0061nya di bandara|di dalam bandara",
+    "ganti pesawat|h\u0061nya ganti pesawat|cuma ganti pesawat|pindah pesawat",
+    "keluar dari bandara|keluar bandara|meninggalkan bandara",
+  ],
+  sw: [
+    "sitoki uwanja wa ndege|sitoki nje ya uwanja wa ndege|sitatoka uwanja wa ndege|sitatoka nje ya uwanja wa ndege|siondoki uwanja wa ndege|sitaondoka uwanja wa ndege|hatutoki uwanja wa ndege|hatutatoka uwanja wa ndege|bila kutoka uwanja wa ndege|bila kutoka nje ya uwanja wa ndege",
+    "nabaki uwanja wa ndege|ninabaki uwanja wa ndege|nitabaki uwanja wa ndege|nakaa uwanja wa ndege|ndani ya uwanja wa ndege",
+    "nabadilisha ndege|ninabadilisha ndege|kubadilisha ndege",
+    "natoka uwanja wa ndege|ninatoka uwanja wa ndege|nitatoka uwanja wa ndege|nitatoka nje ya uwanja wa ndege|naondoka uwanja wa ndege|kutoka nje ya uwanja wa ndege",
+  ],
+  ru: [
+    "я не выхожу из аэропорта|не выхожу из аэропорта|мы не выходим из аэропорта|не выходим из аэропорта|я не покидаю аэропорт|не покидаю аэропорт|не буду выходить из аэропорта|не буду покидать аэропорт|не выходя из аэропорта|не покидая аэропорт|без выхода из аэропорта|не прохожу паспортный контроль",
+    "остаюсь в аэропорту|я остаюсь в аэропорту|мы остаемся в аэропорту|только в аэропорту|внутри аэропорта|остаюсь в транзитной зоне",
+    "делаю пересадку|только пересадка|пересаживаюсь на другой самолет",
+    "выхожу из аэропорта|я выхожу из аэропорта|выходим из аэропорта|покидаю аэропорт|я покидаю аэропорт|выйду из аэропорта|выйти из аэропорта",
+  ],
+  ar: [
+    "لن اغادر المطار|لا اغادر المطار|لن نغادر المطار|لا نغادر المطار|لن اخرج من المطار|لا اخرج من المطار|لن نخرج من المطار|دون مغادره المطار|بدون مغادره المطار|دون الخروج من المطار|بدون الخروج من المطار",
+    "ابقي في المطار|سابقي في المطار|نبقي في المطار|سنبقي في المطار|داخل المطار|فقط في المطار",
+    "اغير الطائره|اغير الطائره فقط|تغيير الطائره|تغيير الطائره فقط",
+    "ساغادر المطار|اغادر المطار|سنغادر المطار|ساخرج من المطار|اخرج من المطار|مغادره المطار|الخروج من المطار",
+  ],
+  hi: [
+    "हवाई अड्डे से बाहर नहीं जाऊंगा|हवाई अड्डे से बाहर नहीं जाऊंगी|हवाई अड्डे से बाहर नहीं जाएंगे|हवाई अड्डे से बाहर नहीं जा रहा|हवाई अड्डे से बाहर नहीं जा रही|हवाई अड्डे से बाहर नहीं निकलूंगा|हवाई अड्डे से बाहर नहीं निकलूंगी|एयरपोर्ट से बाहर नहीं जाऊंगा|एयरपोर्ट से बाहर नहीं जाऊंगी|एयरपोर्ट से बाहर नहीं जाएंगे|एयरपोर्ट से बाहर नहीं जा रहा|एयरपोर्ट से बाहर नहीं जा रही|एयरपोर्ट से बाहर नहीं निकलूंगा|एयरपोर्ट से बाहर नहीं निकलूंगी|हवाई अड्डे से बाहर निकले बिना|एयरपोर्ट से बाहर निकले बिना",
+    "हवाई अड्डे पर ही रहूंगा|हवाई अड्डे पर ही रहूंगी|एयरपोर्ट पर ही रहूंगा|एयरपोर्ट पर ही रहूंगी|हवाई अड्डे के अंदर|एयरपोर्ट के अंदर",
+    "विमान बदल रहा हूं|विमान बदल रही हूं|फ्लाइट बदल रहा हूं|फ्लाइट बदल रही हूं|विमान बदलना|फ्लाइट बदलना",
+    "हवाई अड्डे से बाहर जाऊंगा|हवाई अड्डे से बाहर जाऊंगी|हवाई अड्डे से बाहर जाएंगे|एयरपोर्ट से बाहर जाऊंगा|एयरपोर्ट से बाहर जाऊंगी|एयरपोर्ट से बाहर जाएंगे|हवाई अड्डे से बाहर|एयरपोर्ट से बाहर",
+  ],
+  th: [
+    "ไม่ออกจากสนามบิน|ไม่ได้ออกจากสนามบิน|จะไม่ออกจากสนามบิน|ไม่ออกนอกสนามบิน|ไม่ได้ออกนอกสนามบิน|ไม่ผ่านตม|ไม่ผ่านตม.|ไม่ผ่านตรวจคนเข้าเมือง|โดยไม่ออกจากสนามบิน",
+    "อยู่ในสนามบิน|อยู่แต่ในสนามบิน|แค่ในสนามบิน",
+    "เปลี่ยนเครื่อง|แค่เปลี่ยนเครื่อง|เปลี่ยนเครื่องบิน|แค่เปลี่ยนเครื่องบิน",
+    "ออกจากสนามบิน|จะออกจากสนามบิน|ออกนอกสนามบิน|จะออกนอกสนามบิน",
+  ],
+  zh: [
+    "不离开机场|不會離開機場|不離開機場|不会离开机场|没有离开机场|不出机场|不出機場|不会出机场|不出关|不入境|不过海关",
+    "留在机场|待在机场|呆在机场|留在機場|只在机场|在机场内",
+    "转机|只是转机|只转机|轉機|只是轉機",
+    "离开机场|会离开机场|離開機場|會離開機場|出机场|要出机场|出機場",
+  ],
+};
+
 const SPACED = { es: 1, fr: 1, pt: 1, de: 1, id: 1, sw: 1, ru: 1, ar: 1, hi: 1 };
 const SCRIPTS = [["th", /\p{Script=Thai}/u], ["ar", /\p{Script=Arabic}/u], ["hi", /\p{Script=Devanagari}/u], ["ru", /\p{Script=Cyrillic}/u], ["zh", /\p{Script=Han}/u]];
 const KANA = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
@@ -79,6 +150,7 @@ function reader(language) {
   const add = (names, english) => { for (const name of names.split("|")) { const key = flat(name).trim(); if (key && !says.has(key)) says.set(key, english === "_" ? "" : english); } };
   for (const [names, english] of WORDS[language].split(";").map((line) => line.split("="))) add(names.trim(), english);
   for (const [english, ...names] of PACKED) add(names[ORDER.indexOf(language)], english);
+  for (const [i, names] of (AT_AIRPORT[language] || []).entries()) add(names, AIRPORT[i]);
   add(PEOPLE[language], "mother");
   if (!["ru", "ar", "hi", "th", "zh"].includes(language)) for (const line of PLACES.split(";")) add(...line.split("="));
   const names = [...says.keys()].sort((a, b) => b.length - a.length).map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "[ ]+"));

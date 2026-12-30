@@ -25,11 +25,16 @@ const ASIDE = [
   [/^\s*(?:my )?(?:mum|mom|mother|dad|father|wife|husband|partner|friend|sister|brother|son|daughter|boss|colleague|doctor|gp) (?:says|said|thinks|told me|reminded me)(?: that)? (?:i (?:should|must|need to|have to|ought to)|to) (?:check|ask)(?: (?:this|first|with you))?\s*[:,.;-]+\s*/i, ""],
   [/(^|[.?!,;]\s*)(?:(?:can|could|would) you (?:please )?(?:tell|show) me )?(?:where|how) (?:can i|do i|should i|to) (?:find|look|see|check|read)(?: (?:for )?(?:this|that|it|about (?:this|it)))?(?: (?:in|on) (?:the|this) (?:app|site|page|website))?\s*(?:[?.!]|$)/gi, "$1"],
   [/,? (?:and )?(?:nothing (?:extra|more|else)|no (?:more|extras?))(?: (?:than that|with me))?(?=\s*(?:[.?!]|$))/gi, ""],
+  // Common slips in the names of medicines. Only spellings that mean nothing else.
+  [/\b(?:codiene|codene|codeene|codeinne|codiine|codeiene|coedine|codine)\b/gi, "codeine"], [/\b(?:parac[ei]tam[oa]l|paracetomol|paracetemol|parecetamol|parcetamol|paracetmol)\b/gi, "paracetamol"],
+  [/\b(?:ibuprofin|ibuprophen|ibruprofen|ibuprofren|ibprofen)\b/gi, "ibuprofen"], [/\b(?:diazapam|diazipam|diazepan)\b/gi, "diazepam"], [/\b(?:tramadole|tramodol|tramadal)\b/gi, "tramadol"], [/\b(?:ritilin|ritalen|rittalin)\b/gi, "ritalin"], [/\b(?:adderal|aderall|aderal)\b/gi, "adderall"],
+  // Small talk before the question: "im so tired, ...", "ok change of plan, ...". It has to end in a stop, so nothing about the medicine goes with it.
+  [/^\s*(?:(?:ok(?:ay)?|so|well|right|ugh+|argh+|omg|oh no|oops|lol|haha+|help+|sorry)[\s,.!:]+)*(?:(?:(?:slight |small |quick )?change of plans?|(?:i'?m|i am|im|we'?re) (?:so |really |very |just |a bit |super )?(?:tired|exhausted|knackered|confused|lost|nervous|worried|stressed|excited|bored|hungry|jet ?lagged|at the (?:airport|gate)|in the (?:queue|taxi|lounge))|long day|quick one|silly question|stupid question|dumb question|first time (?:flying|travelling|traveling))\s*[,.!:;?]+\s*)+(?=\S)/iu, ""],
   [/\bZRH\b/gi, "Zurich"], [/\bGVA\b/gi, "Geneva"],
 ];
 /** Typed dashes, dots and hesitations, put plainly. */
-export const spoken = (text) => String(text).replace(/[‐‑‒]/g, "-").replace(/[\u00a0\u202f\u2009]/g, " ").replace(/\bwks?\b\.?/gi, "weeks").replace(/\b(?:mths?|mos)\b\.?/gi, "months").replace(/\s*[–—]\s*|\s-\s/g, ", ").replace(/\s*(?:…|\.{2,})\s*/g, " ")
-  .replace(/(?:^|(?<=[\s,:;.]))(?:uh+|um+|erm*|err+|hmm+)\b[,.]?\s*/gi, "").replace(/\s*,(?:\s*,)+/g, ",").replace(/^[\s,]+/, "").replace(AT_MOST, "").replace(/ {2,}/g, " ").trim()
+export const spoken = (text) => String(text).replace(/(\d+) ?\+ ?-?(days?|weeks?|wks?|months?|mths?)\b/gi, "more than $1 $2").replace(/(\d+) ?(days?|weeks?|wks?|months?|mths?) ?\+(?=\s|$)/gi, "more than $1 $2").replace(/[‐‑‒]/g, "-").replace(/[\u00a0\u202f\u2009]/g, " ").replace(/\bwks?\b\.?/gi, "weeks").replace(/\b(?:mths?|mos)\b\.?/gi, "months").replace(/\s*[–—]\s*|\s-\s/g, ", ").replace(/\s*(?:…|\.{2,})\s*/g, " ")
+  .replace(/(?:^|(?<=[\s,:;.]))(?:uh+|(?<!steigen? (?:nur )?)um+|erm*|err+|hmm+)\b[,.]?\s*/gi, "").replace(/\s*,(?:\s*,)+/g, ",").replace(/^[\s,]+/, "").replace(AT_MOST, "").replace(/ {2,}/g, " ").trim()
   .replace(/^[^]*$/, (all) => ASIDE.reduce((now, [from, to]) => now.replace(from, to), all).trim() || all);
 
 const lasting = (text) => [...text.replace(STAY, " trip ").matchAll(LASTS)];

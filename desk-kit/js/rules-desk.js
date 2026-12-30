@@ -1,7 +1,7 @@
 // One country's answers. Code reads the request and picks the rule, never a model. Every
 // answer carries the authority's own words, the page, the date that page states for itself
 // and the moment we last found those words on it.
-import { visitIn } from "./passage.js";
+import { aboutElsewhere, onlyStops, saysMore, visitIn, withoutStay } from "./passage.js";
 import { packingQuestion, departureCode, departureSource } from "./packing.js";
 import { entryAnswer, entryLine, entryPages, readEntry, SCHENGEN, startOf } from "./entry.js";
 import { ingredients } from "./item-names.js";
@@ -68,6 +68,7 @@ const DETAILS = new Set([..."bought sold without with no not or and less more th
 const OFFERED = new Set(Object.values(RULES.questions || {}).flatMap(({ options }) => options.map(({ say }) => say.toLowerCase())));
 const withoutOffered = (text) => text.replace(/\(([^()]*)\)/g, (whole, detail) => detail.split(/[,;]/).every((part) => OFFERED.has(part.trim().toLowerCase())) ? " " : whole);
 const understood = (word) => UNDERSTOOD.has(word) || UNDERSTOOD.has(word.replace(/s$/, ""));
+understood.here = plain(RULES.country).trim();
 understood.detail = (word) => understood(word) || DETAILS.has(word);
 const customsNames = new Set(NAMES.map(({ name }) => name));
 // Words that say something about a thing on a list, and are no thing themselves.
@@ -214,6 +215,16 @@ function asWritten(typed, visit) {
   const request = supplyFirst(inEnglish(spoken(typed)), SUPPLIED);
   const only = LASTING && VISITS[visit] !== "transit" && !/^\s*only in the airport/i.test(request) ? oneSupply(request.replace(VISIT_PREFIX, ""), SUPPLIED, UNDERSTOOD) : "";
   return only ? `${VISIT_PREFIX.exec(request)?.[0] || ""}${only}` : request;
+}
+/** "Codeine, not leaving the airport" is the thing and the visit. The form writes them apart, so this does too. */
+function visitFirst(input) {
+  if (typeof input?.request !== "string" || VISIT_PREFIX.test(input.request) || VISITS[input.visit] === "flight") return input;
+  const said = inEnglish(spoken(input.request)), asked = readRequest(said);
+  if (asked.visit !== "transit") return input;
+  let things = withoutStay(said);
+  things = things.replace(new RegExp(`\\b(?:not (?:enter|entering)|to|through|thru|via|in|into)(?: the)? (?:${[RULES.country, RULES.city].filter(Boolean).join("|")})\\b`, "gi"), " ").replace(/ +(?=[?!.,]|$)/g, "").replace(/ {2,}/g, " ");
+  const request = `Only in the airport: ${things}`, again = readRequest(request);
+  return again.visit === "transit" && asked.items.length && String(again.items) === String(asked.items) ? { ...input, request, visit: "Only in the airport" } : input;
 }
 const RELATIVE = /\b(?:grand(?:pa|ma|dad|father|mother|parents?|son|daughter)|mum|mom|mother|dad|father|husband|wife|sister|brother|son|daughter|aunt|uncle|cousin|friend|colleague|partner|girlfriend|boyfriend|neighbou?r|someone|somebody)\b/i;
 function wholeMessage(input, request, result) {
@@ -476,6 +487,7 @@ export function checkItemsAction(checkPages) {
       visit: { type: "string", enum: Object.keys(VISITS), description: `Entry or airside transit as stated.${flightCheck ? " For a power bank on a flight choose On a flight and include the route in request." : ""}` },
     } },
     async execute(input) {
+      input = visitFirst(input);
       const said = inEnglish(spoken(input.request)), request = supplyFirst(said, SUPPLIED);
       const foreign = languageOf(input.request.replace(VISIT_PREFIX, ""));
       const result = foreign ? inPlainWords(await this.look(input)) : await this.look(input);
@@ -516,7 +528,9 @@ export function checkItemsAction(checkPages) {
         if (kind !== undefined) throw new TypeError("Use kinds for multiple items");
         const results = [];
         const plainParts = itemParts(plainSizes(request, understood));
-        for (const [i, whole] of parts.entries()) { const part = plainParts.length === parts.length ? plainParts[i] : plainSizes(whole + " maybe", understood).replace(/ maybe$/, ""); if (part.trim()) results.push(await single(part, Object.keys(VISITS).find(key => VISITS[key] === asked.visit) || visit, kinds?.[i])); }
+        for (const [i, whole] of parts.entries()) { const part = plainParts.length === parts.length ? plainParts[i] : plainSizes(whole + " maybe", understood).replace(/ maybe$/, ""); // The whole message says where somebody goes, not the part a thing is in.
+          const lead = asked.visit && asked.visit !== "flight" && !VISIT_PREFIX.test(part) ? `${asked.visit === "enter" ? VISIT_ENTER : "Only in the airport"}: ` : "";
+          if (part.trim()) results.push(await single(asked.visit === "enter" ? lead + part : part, Object.keys(VISITS).find(key => VISITS[key] === asked.visit) || visit, kinds?.[i])); }
         const join = key => results.flatMap(result => result[key] || []);
         const routes = join("routes");
         const unmatched = routes.map(route => route.text);
@@ -537,7 +551,9 @@ export function checkItemsAction(checkPages) {
   };
 
   function pointsOut(asked, request, visit) {
-    return !asked.visit && VISITS[visit] === "transit" && visitIn(`Only in the airport: ${request}`, understood) !== "transit";
+    if (asked.visit || VISITS[visit] !== "transit") return false;
+    // The visit is a model's reading here. A stop on the way does not settle it.
+    return (!VISIT_PREFIX.test(request) && (onlyStops(request) || aboutElsewhere(request, understood.here) || (asked.items.length > 0 && saysMore(request, understood)))) || visitIn(`Only in the airport: ${request}`, understood) !== "transit";
   }
 
   async function single(request, visit, kind) {

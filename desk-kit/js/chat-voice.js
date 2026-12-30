@@ -27,6 +27,17 @@ async function clipFor(text) {
   return typeof id === "string" && /^[a-z0-9_-]+$/i.test(id) ? new URL("../voice/" + id + ".mp3", import.meta.url) : null;
 }
 
+// A device lists its voices in any order. Prefer the ones people download for their sound,
+// then the same region as the text, and leave the novelty voices for last.
+const PLAIN = /\b(?:albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|fred|good news|grandma|grandpa|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)\b/i;
+export function bestVoice(voices, lang) {
+  const tag = one => one.toLowerCase().replace("_", "-");
+  const score = ({ name = "", voiceURI = "", lang: spoken }) => (/premium/i.test(name + voiceURI) ? 8 : /enhanced|natural|siri/i.test(name + voiceURI) ? 6 : 0)
+    + (tag(spoken) === tag(lang) ? 2 : 0) - (PLAIN.test(name) ? 10 : 0);
+  return voices.filter(one => one.localService && tag(one.lang).split("-")[0] === tag(lang).split("-")[0])
+    .reduce((best, one) => !best || score(one) > score(best) ? one : best, undefined);
+}
+
 export class Speech {
   listener = null;
   pending = 0;
@@ -185,7 +196,7 @@ export class Speech {
         ready();
         return;
       }
-      const voice = voices.find(v => v.localService && v.lang.split(/[-_]/)[0] === lang.split(/[-_]/)[0]);
+      const voice = bestVoice(voices, lang);
       // Never let a browser choose a remote voice when the local voice is missing.
       if (!voice || !globalThis.SpeechSynthesisUtterance) { failed(); return; }
       try {

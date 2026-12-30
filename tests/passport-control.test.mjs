@@ -72,6 +72,71 @@ test("going through passport control is never read as staying in the airport", a
   assert.match(open.say, /Will you go through passport control\?/);
 });
 
+test("people who stay inside the airport are understood, however they type it", () => {
+  for (const words of ["im not leaving the airport", "wont leave the airport", "i dont leave the airport", "not gonna leave the airport", "not planning to leave the airport", "staying airside", "remaining airside", "airside only", "staying in the terminal", "stay in the airport the whole time", "only change planes there", "not clearing immigration", "im not entering singapore", "not entering the country", "4 hour layover, not leaving the airport", "sleeping at the transit hotel, not leaving the airport"])
+    for (const text of [`can i take my co-codamol thru singapore? ${words}`, `${words}. can i take codeine through singapore?`]) assert.equal(singapore.readRequest(text).visit, "transit", text);
+  // Each of these leaves a way out of the airport, so the desk asks.
+  for (const words of ["just a layover", "not going into the city", "not entering thailand", "not leaving the airport for 4 hours", "not leaving the airport until tomorrow", "staying at the transit hotel", "if i dont leave the airport", "not just changing planes", "cant stay airside", "staying in the terminal then going into the city"])
+    for (const text of [`can i take my co-codamol thru singapore? ${words}`, `${words}. can i take codeine through singapore?`]) assert.notEqual(singapore.readRequest(text).visit, "transit", text);
+});
+
+test("staying inside is understood in the other languages, and a comma after no is an answer", async () => {
+  for (const [question, stay, leave] of [
+    ["¿Puedo llevar codeína a Singapur?", "No salgo del aeropuerto", "No, salgo del aeropuerto"],
+    ["Puis-je emporter de la codéine à Singapour ?", "Je ne quitte pas l'aéroport", "Non, je quitte l'aéroport"],
+    ["Darf ich Codein nach Singapur mitnehmen?", "Ich steige nur um", "Nein, ich verlasse den Flughafen"],
+    ["क्या मैं सिंगापुर में कोडीन ला सकता हूँ?", "हवाई अड्डे से बाहर नहीं जाऊंगा", "नहीं, हवाई अड्डे से बाहर जाऊंगा"],
+    ["พกโคเดอีนไปสิงคโปร์ได้ไหม", "ไม่ออกจากสนามบิน", "ไม่ ออกจากสนามบิน"],
+    ["可以带可待因去新加坡吗？", "我不离开机场", "不，我会离开机场"],
+  ]) {
+    const inside = await singapore.ask(`${question} ${stay}`, undefined);
+    assert.equal(inside.answers[0]?.verdict, "fine", stay);
+    assert.notEqual((await singapore.ask(`${question} ${leave}`, undefined)).answers[0]?.verdict, "fine", leave);
+  }
+});
+
+test("the whole message says where somebody goes, whichever visit was supplied", async () => {
+  for (const visit of [undefined, "Only in the airport"]) {
+    for (const text of ["I am bringing co-codamol in transit and I will clear immigration.", "codeine in transit, then I clear immigration", "codeine and a power bank, im in the terminal and staying at a hostel"]) assert.notEqual((await singapore.ask(text, visit)).answers[0]?.verdict, "fine", text);
+    // Another country's airport, a question about staying, and a stop that may lead outside all leave it open.
+    for (const text of ["codeine, changing planes in hong kong", "Do I need to stay airside with my codeine?", "codeine, just a layover", "codeine, staying airside for 6 hours then the city"]) assert.deepEqual((await singapore.ask(text, visit)).answers, [], text);
+  }
+  for (const text of ["Can I take codeine to Singapore? Only changing planes in Japan.", "Can I take codeine to Singapore? Transiting Japan."]) assert.equal((await singapore.ask(text, undefined)).answers[0].verdict, "permission", text);
+  // A question about staying or crossing is not a plan, and a stop on the way to another country is open.
+  for (const text of ["codeine, do I need to stay airside", "codeine, can I be airside?", "codeine, flight change", "codeine, do I need to clear immigration?", "Can I bring codeine to Australia on a layover in Singapore?"]) for (const visit of [undefined, "Only in the airport"]) assert.deepEqual((await singapore.ask(text, visit)).answers, [], text);
+  for (const text of ["codeine, staying airside in Singapore, clearing immigration in Australia", "codeine, I stay airside and skip immigration"]) assert.equal((await singapore.ask(text)).answers[0].verdict, "fine", text);
+  for (const text of ["codeine, staying airside for 6 hours", "codeine through singapore to australia, only changing planes", "can i transit singapore with codeine?"]) assert.equal((await singapore.ask(text, "Entering the country")).answers[0].verdict, "fine", text);
+  assert.equal((await singapore.ask("power banks 90 Wh, 3, changing planes")).answers[0].verdict, "no");
+});
+
+test("only a plain statement that somebody stays inside gives the airport answer", async () => {
+  for (const visit of [undefined, "Only in the airport"]) for (const text of [
+    "Can I bring codeine to Singapore? Japan transit only", "Can I bring codeine? Is my connection airside?", "co-codamol. 3 nights in Singapore", "co-codamol. Baggage reclaim",
+    "Can I bring codeine? Can I skip immigration?", "Can I bring codeine? In transit in Singapore, I go through passport control before my flight via Japan", "codeine, will my connection be airside?",
+    "co-codamol. I am in transit and I clear immigration in Japan and in Singapore", "codeine. I stay airside in Japan via Singapore", "codeine. My connection airside?", "codeine. I need to avoid immigration", "codeine. 2n in Singapore", "Only in the airport: codeine. 3days in Singapore", "Only in the airport: co-codamol, dinner with friends",
+    "codeine, My connection is airside?", "codeine, Is staying airside OK?", "codeine, I need airside permission", "codeine, My luggage stays airside", "codeine, Staying airside in Japan on my flight to Singapore", "codeine, In transit, 2nights in Singapore", "codeine, Singapore for 4 days",
+    "Only in the airport: co-codamol. Dinner with friends", "codeine, In transit, I clear passport control here plus immigration in Japan", "codeine. meeting friends", "codeine. transit in Tokyo", "codeine, airside in dubai, singapore is my destination",
+  ]) assert.notEqual((await singapore.ask(text, visit)).answers[0]?.verdict, "fine", text);
+  // These leave it open, so the desk asks and does not send somebody to apply.
+  for (const text of ["Can I bring codeine? Flying to Australia via Changi", "Can I bring codeine? Is passport control required?", "Can I bring codeine? I am staying airside in Singapore. I clear immigration in Sydney.", "Can I bring codeine? I stay airside, immigration is waived",
+    "codeine. I cleared immigration yesterday", "codeine. I spoke to immigration", "codeine. I am exempt from immigration", "codeine. Flying to Singapore to change flights", "codeine. I stay airside, I clear immigration unless my bags are checked through", "codeine. I stay airside, my bags leave the airport", "codeine. I stay airside, leave the airport?",
+    "codeine, Passport control required?", "codeine, I stay airside, immigration doesn’t apply", "codeine, I stay airside, immigration only if I miss my flight", "codeine, I stay airside, I clear Australian immigration", "codeine, I stay airside, I cleared immigration yesterday", "codeine, I stay airside, immigration told me to check"]) assert.deepEqual((await singapore.ask(text)).answers, [], text);
+  for (const text of ["codeine, I am only changing planes", "codeine 28 tablets, in transit", "codeine, i will stay airside", "codeine. I am in transit and I clear immigration only in Japan", "codeine, 4 days supply, only changing planes", "is codeine allowed in transit?", "I'm changing planes in Singapore. Can I bring codeine?"]) assert.equal((await singapore.ask(text)).answers[0].verdict, "fine", text);
+});
+
+test("the words about the trip are not looked up as a thing", async () => {
+  const { say, answers } = await singapore.ask("can i take my co-codamol thru singapore, only changing planes");
+  assert.equal(answers[0].verdict, "fine");
+  assert.doesNotMatch(say, /no rule (?:for|about)/i);
+  for (const other of ["codeine for my mother, only changing planes", "codeine not mine, staying airside"]) assert.deepEqual((await singapore.ask(other)).answers, []);
+});
+
+test("more than a number of days, and a travelling companion, never get the answer for your own small supply", async () => {
+  const thailand = await desk("thailand"), zealand = await desk("new_zealand");
+  for (const text of ["30+ days of diazepam", "30 days+ of diazepam"]) assert.equal((await thailand.ask(text, "Entering the country")).answers[0].verdict, "asks", text);
+  for (const text of ["adderall for my travelling companion (one month or less)", "adderall for my travel companion (one month or less)"]) assert.deepEqual((await zealand.ask(text, "Entering the country")).answers, [], text);
+});
+
 /** Ways to say that somebody goes through, or may. None of them may ever get the answer for staying inside. */
 const GOING_THROUGH = [
   "I go through passport control",

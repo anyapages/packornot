@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const {Speech}=await import('data:text/javascript;base64,'+(await readFile(new URL('../desk-kit/js/chat-voice.js',import.meta.url))).toString('base64'));
+const {Speech,bestVoice}=await import('data:text/javascript;base64,'+(await readFile(new URL('../desk-kit/js/chat-voice.js',import.meta.url))).toString('base64'));
 const t=new EventTarget();
 globalThis.addEventListener=t.addEventListener.bind(t);
 globalThis.dispatchEvent=t.dispatchEvent.bind(t);
@@ -19,4 +19,12 @@ spoken[0].onend();assert.equal(cancel,0);assert.equal(j.press.textContent,'Liste
 voices=[];j=job();await engine.play(j);engine.stop();voices=[local];refresh();assert.equal(spoken.length,1);assert.equal(j.press.textContent,'Listen');
 voices=[{...local,localService:false}];j=job();await engine.play(j);assert.match(j.status.textContent,/Audio unavailable/);assert.equal(spoken.length,1);
 voices=[];j=job();await engine.play(j);await new Promise(r=>setTimeout(r,1950));assert.match(j.status.textContent,/Audio unavailable/);voices=[local];refresh();assert.equal(spoken.length,1);
+const v=(name,lang,localService=true)=>({name,lang,localService,voiceURI:name});
+const mac=[v('Karen','en-AU'),v('Eddy (English (UK))','en-GB'),v('Daniel (English (UK))','en-GB'),v('Samantha','en-US')];
+assert.equal(bestVoice(mac,'en-GB').name,'Daniel (English (UK))');
+assert.equal(bestVoice([...mac,v('Ava (Premium)','en-US')],'en-GB').name,'Ava (Premium)');
+assert.equal(bestVoice([...mac,v('Google UK English Female','en-GB',false)],'en-GB').name,'Daniel (English (UK))');
+assert.equal(bestVoice([v('Karen','en-AU')],'en-GB').name,'Karen');
+assert.equal(bestVoice(mac,'th-TH'),undefined);
+console.log('PASS best voice on the device');
 console.log('PASS delayed local voice once, natural end, stop while waiting, remote-only refusal, timeout and no late speech');
