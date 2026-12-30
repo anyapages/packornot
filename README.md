@@ -11,6 +11,7 @@ Forty country desks, each its own website with its own agent, quoting its countr
 | **37% to 2%** | wrong “go ahead” answers from three open AI models in our test, before and after seeing the desk's answer |
 | **839 of 839** | quoted passages found on 195 official pages, 30 December 2026 |
 | **29 seconds** | for 38 of 40 desks to answer about one bag |
+| **41 of 41** | live sites that pass the challenge organisers' own checker, 30 December 2026 |
 | **1,200+ tests** | and 19 suites that use the sites in a real browser |
 
 ## Why it matters
@@ -72,7 +73,7 @@ Each desk is a separate website with its own agent and `agent-manifest.json`, so
 
 Most answers use a check of the page made when you ask, or in the ten minutes before. If a page cannot be read, the desk shows its last saved check with the date, or tells you to ask. A saved check never says that something is allowed. If the wording has changed or the check is over 30 days old, you see “Check again before you fly”. The visa shortcut uses dated copies.
 
-Until you connect a real AI model, the chat follows a built-in script. In the chat, choose **Set up Otari** to sign in and set a spending limit, or open **AI model settings** to use your own key.
+Ava's trip, your own bag and the 40-desk check work without an AI model. To chat in your own words, choose **Set up Otari** to sign in and set a spending limit, or open **AI model settings** to use your own key.
 
 ## 66,000 questions
 
@@ -118,7 +119,7 @@ The last two open Chrome. Set `CHROME` to its path if they cannot find it.
 
 ## Good to know
 
-There are 40 countries and 75 things, from chewing gum to drones, and no desk has a rule for all of them. Where a desk has none, it says “No rule confirmed” and names who to ask.
+The desks cover 75 things across 40 countries, from chewing gum to drones. Where a desk has no rule for something, it says “No rule confirmed” and names who to ask.
 
 The rules were read in December 2026 with AI help. This is an unofficial guide, not legal or medical advice.
 
