@@ -1,0 +1,23 @@
+name: Report a problem
+description: A wrong answer, a page that doesn't work, or anything odd.
+title: "Problem: "
+body:
+  - type: textarea
+    id: typed
+    attributes: { label: What did you type or do?, description: "Copied exactly, typos included. They help." }
+    validations: { required: true }
+  - type: textarea
+    id: got
+    attributes: { label: What came back? }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What did you expect?, description: "If an official page says something else, add its address." }
+  - type: input
+    id: where
+    attributes: { label: Country desk and language, description: "Such as Singapore, in Thai" }
+  - type: input
+    id: device
+    attributes: { label: Phone or computer, and browser }
+  - type: markdown
+    attributes: { value: "Please leave out anything private, such as your name, passport or prescription. Everybody can read this." }

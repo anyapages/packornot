@@ -1,6 +1,7 @@
 // One country's answers. Code reads the request and picks the rule, never a model. Every
 // answer carries the authority's own words, the page, the date that page states for itself
 // and the moment we last found those words on it.
+import { visitIn } from "./passage.js";
 import { packingQuestion, departureCode, departureSource } from "./packing.js";
 import { entryAnswer, entryLine, entryPages, readEntry, SCHENGEN, startOf } from "./entry.js";
 import { ingredients } from "./item-names.js";
@@ -8,12 +9,15 @@ import { category, clash, KINDS, itemParts, noteOnly, protectNames, medicineQues
 import { atSecurity } from "./security.js";
 import { handSize, liquid, nextQuestion, inHold, uncertainCodeine } from "./bag-questions.js";
 import { RULES, HASHES } from "./rules.js";
-import { byAmount, changeFor, even, isMoney } from "./said.js";
+import { byAmount, changeFor, even, forSomeoneElse, isMoney, plainNumbers, ownedWith, plainSizes, unreadWords } from "./said.js";
+import { aboutSupply, atMost, atMostElsewhere, treatmentElsewhere, withLess, moreThanOne, oneSupply, spoken } from "./supply.js";
+import { inEnglish, languageOf, supplyFirst } from "./tongues.js";
 import { asOf, dayIn, inWindow, isoDay } from "./when.js";
 import { ANY_MEAT, BRANDS, NAMED_MEATS_ONLY, one, OTHER, SAME } from "./everyday.js";
 
 export const VERDICTS = { fine: "Allowed within limits", papers: "Bring your prescription", permission: "Needs permission first", no: "Not allowed", ask: "No rule confirmed", asks: "It depends", again: "Check again before you fly" };
-const VISITS = { "Only in the airport": "transit", "Entering the country": "enter" };
+const flightCheck = RULES.desk === "china";
+const VISITS = { "Only in the airport": "transit", "Entering the country": "enter", ...(flightCheck ? { "On a flight": "flight" } : {}) };
 import { evidenceFor } from "./entry-core.js";
 const { doubt, cite } = evidenceFor(RULES, HASHES);
 
@@ -57,13 +61,20 @@ const NAMES = (() => {
   for (const [id, name] of ingredients) add(id, name);
   return [...all.values()].map((name) => ({ ...name, parts: name.key.split(" ") })).sort((a, b) => b.key.length - a.key.length);
 })();
+/** The words of every thing, answer and place this desk knows. They say what is carried, not where somebody goes. */
+const UNDERSTOOD = new Set([...NAMES.flatMap(({ parts }) => parts), ...plain(`${RULES.country} ${RULES.city || ""}`).trim().split(" ")]);
+const DETAILS = new Set([..."bought sold without with no not or and less more than days day sealed unopened opened new each both counter percent".split(" "), ...Object.values(RULES.questions || {}).flatMap(({ options }) => options.flatMap(({ say, also = [] }) => [say, ...also].flatMap((text) => plain(text).trim().split(" "))))]);
+// "Codeine (1% or less)" repeats a choice this desk offered, so those words are understood.
+const OFFERED = new Set(Object.values(RULES.questions || {}).flatMap(({ options }) => options.map(({ say }) => say.toLowerCase())));
+const withoutOffered = (text) => text.replace(/\(([^()]*)\)/g, (whole, detail) => detail.split(/[,;]/).every((part) => OFFERED.has(part.trim().toLowerCase())) ? " " : whole);
+const understood = (word) => UNDERSTOOD.has(word) || UNDERSTOOD.has(word.replace(/s$/, ""));
+understood.detail = (word) => understood(word) || DETAILS.has(word);
 const customsNames = new Set(NAMES.map(({ name }) => name));
-const INSIDE = / only in the airport | (stay|staying|stays|remain|remaining|wait|waiting) (in|inside) the airport | inside the airport | transit | transiting | changing planes | airside /;
-const GOING_IN = / (enter|entering|into|visit|visiting|immigration) | (bring|take|carry|fly|flying|travel|travelling|go|going) (.* )?to /;
 // Words that say something about a thing on a list, and are no thing themselves.
 const ABOUT = /^(prescribed|bought|with|without|no|not|for|in|as|each|both|all|it|they|that|which|because|although|also|only|sealed|unopened|clean|worth)\b/;
 const BRINGING = /^.*\b(bring|bringing|take|taking|carry|carrying|pack|packing|packed|with)\b/;
 const AFTER_IT = /\b(to|into|in|from|for|on|at|when|while|is|are|if|that|which|through|okay|ok|allowed|please|thanks|because|prescribed|worth)\b.*$/;
+const VISIT_ENTER = "Entering the country";
 const SMALL = new Set("one two three four five six seven eight nine ten twelve ml cl litre litres liter liters wh mah coming back home tablet tablets pill pills day days week weeks month months supply enough prescription doctor going flying landing travelling traveling fly go uk us usa eu so and or also both each just only today tomorrow a an the my some any few bit of pair other his her our this these those yes no not okay ok please thanks thank you hello hi me it them i we do can".split(" "));
 /** Every word the questions of this desk offer as an answer: "clear CCC mark" is an answer, and no thing. */
 const ANSWERS = new Set(Object.values(RULES.questions || {}).flatMap(({ options }) => options.flatMap(({ say, also = [] }) => [say, ...also].flatMap((name) => plain(name).trim().split(" ")))));
@@ -81,24 +92,24 @@ const BREAK = new Set(["|", "and", "plus"]);
  *
  * Small slips in a long word are read as the word that was meant. A thing on a list that is
  * still unknown is given back in `unknown`, so it is never dropped in silence. `visit` is
- * empty when the request does not say, because the answer depends on it. `on` is the day it
+ * empty when the request does not say and "unsure" when it leaves passport control open, because the answer depends on it. `on` is the day it
  * names, if any. `told` holds what the
  * request already says about each thing, so that nobody is asked twice.
  */
 export function readRequest(whole, now = Date.now()) {
   const { rest, passport, home, wanted } = readEntry(whole);
   // "10,000 yuan" is one amount, not two things on a list.
-  const request = rest.replace(/(\d)[,’'](?=\d{3}(?!\d))/g, "$1").replace(/(\d),(?=\d{1,2}(?!\d))/g, "$1.")
+  const request = plainNumbers(plainSizes(rest, understood)).replace(/(?<=\s)[+&](?=\s)/g, " plus ").replace(/(\d)[,’'](?=\d{3}(?!\d))/g, "$1").replace(/(\d),(?=\d{1,2}(?!\d))/g, "$1.")
     .replace(/(?:us)?([$€£])\s?(\d+(?:\.\d+)?)/gi, (whole, sign, n) => `${n} ${{ $: "usd", "€": "eur", "£": "gbp" }[sign]}`);
   const text = plain(whole);
   // "Entering the country: a, b" is a list, even when it names one thing.
   const [, , list] = /^\s*(only in the airport|entering the country)\s*:([\s\S]*)$/i.exec(request) || [];
   const natural = list === undefined;
-  const { request: open, told } = takeDetails(list ?? request);
+  const { request: open, told } = takeDetails(list ?? request, natural);
   // Every word as it was written, and in the form it is looked up in.
   const safe = clash(open) ? itemParts(open).map(part => clash(part) ? "" : part).join(", ") : open;
   const restText = atSecurity(protectNames(safe), true, customsNames).rest;
-  const raw = restText.toLowerCase().replace(/(?<!\d)\.|\.(?!\d)|[,;?!\n]/g, " | ").replace(/[^\p{L}\p{N}%.|]+/gu, " ").trim().split(/\s+/).filter(Boolean).map((word) => BRANDS[word] || word);
+  const raw = restText.toLowerCase().replace(/(?<!\d)\.|\.(?!\d)|[,;?!\n]|(?<=\s)[-–—]+(?=\s)|—/g, " | ").replace(/[^\p{L}\p{N}%.|]+/gu, " ").trim().split(/\s+/).filter(Boolean).map((word) => BRANDS[word] || word);
   const keys = raw.map(one);
   const holders = raw.map((word) => (word === "|" ? "|" : ""));
   const at = (parts, i) => i + parts.length <= keys.length && parts.every((part, j) => !holders[i + j] && keys[i + j] === part);
@@ -161,14 +172,71 @@ export function readRequest(whole, now = Date.now()) {
   const from = cameFrom(whole);
   const on = dayIn(whole, now);
   for (const { ids, say } of clauses) for (const id of ids) {
-    const all = natural && found.size === 1 ? sentence : say.join(" ");
+    // Where a sentence about a medicine stops or breaks, something may be added to it. said.js looks at what.
+    const all = MEDICINE.has(id) && natural ? (found.size === 1 ? raw.map((word) => (word === "|" ? "plus" : word)).join(" ").replace(/^(?:plus )+|(?: plus)+$/g, "").replace(/(?:plus )+(and|plus|also|with)\b/g, "$1") : say.join(" plus ")) : natural && found.size === 1 ? sentence : say.join(" ");
     told.set(id, [told.get(id), !told.has(id) || natural ? all : "", from].filter(Boolean).join(" "));
   }
-  return { items: RULES.items.filter((item) => found.has(item.id)).map((item) => item.id), visit: INSIDE.test(text) ? "transit" : GOING_IN.test(text) ? "enter" : "", ...(on ? { on } : {}), unknown, vague, told, called, ...(wanted ? { passport, home, wanted } : {}) };
+  return { items: RULES.items.filter((item) => found.has(item.id)).map((item) => item.id), visit: visitIn(whole, understood), ...(on ? { on } : {}), unknown, vague, told, called, ...(wanted ? { passport, home, wanted } : {}) };
 }
 
 /** Medicines that are named by what is in them. */
 const MEDICINE = new Set(["codeine", "pseudoephedrine", "dextromethorphan", "tramadol", "zolpidem", "methylphenidate", "amphetamine", "lisdexamfetamine", "pregabalin", "metamizole", "paracetamol", "tadalafil"]);
+
+/** Medicines a border treats as controlled, so it matters whose they are. */
+const SUPPLIED = "codeine";
+// Only a desk that asks how long the supply lasts reads the message as one supply.
+// It is the rule that counts, not the words of the question: any answer with a number of days, weeks or months in it.
+const LENGTH = /\b(\d+|an?|one|two|three|six) (day|week|month)s?\b/gi;
+const COUNTING = Object.entries(RULES.questions || {}).filter(([, { options }]) => options.some(({ say }) => say.match(LENGTH)));
+const LASTING = COUNTING.length > 0;
+const LIMITS = [...new Set(COUNTING.flatMap(([, { options }]) => options.flatMap(({ say }) => [...say.matchAll(LENGTH)].map(([, n, unit]) => (Number(n) || { two: 2, three: 3, six: 6 }[n.toLowerCase()] || 1) * { day: 1, week: 7, month: 30 }[unit.toLowerCase()]))))];
+/** Everything this desk counts in days, with the names it goes by. */
+const leadsTo = (thing, keys) => keys.some((key) => JSON.stringify(thing).includes(`"?${key}"`));
+const namesOf = (id) => NAMES.filter((name) => name.id === id).map(({ name }) => name);
+const asWords = (names) => [...new Set(names.map((name) => name.toLowerCase().replace(/[^\p{L}]+/gu, " ").trim()).filter(Boolean))].sort((a, b) => b.length - a.length).join("|");
+const COUNTED = new Map(RULES.items.filter((item) => leadsTo(item, COUNTING.map(([key]) => key))).map(({ id }) => [id, asWords(namesOf(id))]));
+/** Things with another question first: "sleeping tablets", then which one, then how many days. */
+const VIA = new Map();
+for (let size = -1; size !== VIA.size;) {
+  size = VIA.size;
+  for (const [key, question] of Object.entries(RULES.questions || {})) if (!VIA.has(key) && leadsTo(question, [...COUNTING.map(([one]) => one), ...VIA.keys()])) VIA.set(key, question.options.flatMap(({ say, also = [] }) => /^(?:none|not sure|only|something|neither)/.test(say) ? [] : [say, ...also]));
+}
+for (const item of RULES.items) if (!COUNTED.has(item.id) && leadsTo(item, [...VIA.keys()])) COUNTED.set(item.id, asWords([...namesOf(item.id), ...[...VIA].filter(([key]) => leadsTo(item, [key])).flatMap(([, says]) => says)]));
+const FIRST_WHICH = new Set(RULES.items.filter((item) => leadsTo(item, [...VIA.keys()])).map(({ id }) => id));
+const ANY_LENGTH = /(?:\b\d+|\b(?:an?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fourteen|twenty|thirty|sixty|ninety|several|few|couple of))[ -]?(?:full |whole )?(?:days?|weeks?|months?|fortnights?|years?)\b/i;
+const NOT_OWN = /\bnot (?:for )?(?:my|mine|me|myself)\b|\bfor (?:him|her|them|someone|somebody|another)\b|\bbelongs? to (?!me\b)/i;
+const AMOUNT_PICKED = (text) => (text.match(/\(([^()]*)\)/g) || []).some((one) => COUNTING.some(([, { options }]) => options.some(({ say, also = [] }) => [say, ...also].some((option) => one.slice(1, -1).split(/[,;]/).some((part) => part.trim().toLowerCase() === option.toLowerCase())))));
+/** "Sleeping tablets (diazepam)" is one medicine with two names. */
+const oneName = (text, names) => text.replace(new RegExp(`(?:my |the |some )?\\b(?:${names}) ?\\((${names})\\)`, "giu"), "$1");
+const VISIT_PREFIX = /^\s*(?:entering the country|only in the airport|on a flight)\s*:\s*/i;
+/** The request in plain English, and as one plain supply when it is nothing else. */
+function asWritten(typed, visit) {
+  const request = supplyFirst(inEnglish(spoken(typed)), SUPPLIED);
+  const only = LASTING && VISITS[visit] !== "transit" && !/^\s*only in the airport/i.test(request) ? oneSupply(request.replace(VISIT_PREFIX, ""), SUPPLIED, UNDERSTOOD) : "";
+  return only ? `${VISIT_PREFIX.exec(request)?.[0] || ""}${only}` : request;
+}
+const RELATIVE = /\b(?:grand(?:pa|ma|dad|father|mother|parents?|son|daughter)|mum|mom|mother|dad|father|husband|wife|sister|brother|son|daughter|aunt|uncle|cousin|friend|colleague|partner|girlfriend|boyfriend|neighbou?r|someone|somebody)\b/i;
+function wholeMessage(input, request, result) {
+  // Who the medicine belongs to is read from the whole message. From another language, the whole message has to be understood, and not only the part about the medicine.
+  if (!(result.answers || []).some(({ item, verdict }) => (PERSONAL.has(item) || (item === "painkillers" && languageOf(input.request.replace(VISIT_PREFIX, "")))) && verdict === "fine")) return result;
+  const unread = languageOf(input.request.replace(/^[^:]{0,40}:/, "")) ? unreadWords(withoutOffered(request), UNDERSTOOD) : ownedWith(request, UNDERSTOOD);
+  const more = LASTING && result.answers.some(({ item, verdict }) => item === SUPPLIED && verdict === "fine") ? moreThanOne(withoutOffered(request).replace(VISIT_PREFIX, "").replace(/[()]/g, " , ")) : "";
+  // A family word can stand in English inside another language, or in brackets.
+  const relative = RELATIVE.exec(/[^\x00-\u024f]/.test(input.request) || languageOf(input.request.replace(VISIT_PREFIX, "")) ? `${input.request} ${request}` : (withoutOffered(input.request).match(/\([^()]*\)/g) || []).join(" "));
+  if (relative && !new RegExp(`\\bmy (?:${relative[0]}) (?:and i|says?|said|told|asked|thinks?)\\b`, "i").test(input.request)) unread.push(relative[0]);
+  if (more && !unread.length) unread.push(more);
+  return unread.length ? { ...result, answers: [], routes: [], customs: RULES.customs, say: misread(unread) } : result;
+}
+const ONLY_READ = `This is the rule for your own ${SUPPLIED}. I may not have understood the rest of your message, so ask about anything else by its name.`;
+/** A word that was not understood is marked inside. The answer never shows the mark. */
+function inPlainWords(result) {
+  if (!/\bunread[- ]/.test(JSON.stringify(result))) return result;
+  const plainly = (value) => typeof value === "string" ? value.replace(/\nThis desk has no rule for: [^\n]*\bunread[- ][^\n]*/, "\nI may not have understood the rest of your message. Ask about anything else by its name.").replace(/\bunread[- ]/g, "")
+    : Array.isArray(value) ? value.map(plainly) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([key, one]) => [key, plainly(one)])) : value;
+  return plainly({ ...result, unknown: (result.unknown || []).filter((one) => !/\bunread[- ]/.test(one)) });
+}
+const misread = (unread) => `I can't say yes to that medicine, because I may have misread ${unread[0] === "+" ? "the amount" : `“${unread[0].replace(/^unread-/, "")}”`}. If it is your own medicine, ask again with only its name and how many days you are bringing: “14 days of codeine”. If it is for another person, ask ${whoKnows()} before you travel.`;
+const PERSONAL = new Set([...MEDICINE].filter((id) => !["paracetamol", "tadalafil"].includes(id)));
 
 /** The name a word was meant to be, when it is only a slip away. It has to begin with the same letter. */
 function close(word, limits) {
@@ -193,7 +261,7 @@ function cameFrom(whole) {
 }
 
 /** Details in brackets belong to the thing before them: "codeine (1% or less)". */
-function takeDetails(request) {
+function takeDetails(request, natural) {
   const told = new Map();
   const open = request.replace(/([^,;:()]*)\(([^()]*)\)/g, (whole, before, detail) => {
     const key = ` ${words(before)} `;
@@ -201,7 +269,8 @@ function takeDetails(request) {
     if (!name) return whole;
     // A brand or group before brackets must not hide a named ingredient inside.
     if (!GROUPS.includes(name.id) && NAMES.some(entry => entry.id !== name.id && (" " + words(detail) + " ").includes(" " + entry.key + " "))) return whole;
-    told.set(name.id, ` ${detail} `);
+    // "3 power banks (90 Wh)": the number stands before the brackets, and the airline rule counts them.
+    told.set(name.id, name.id === "power-bank" && !natural ? ` ${before} ${detail} ` : ` ${detail} `);
     return before;
   });
   return { request: open, told };
@@ -236,6 +305,8 @@ function optionsIn(question, told, visit) {
  * several fit, the strictest one stands.
  */
 function settle(item, visit, told = "") {
+  // The power bank questions are shared by both routes through the airport.
+  if (visit === "flight" && flightCheck && item.id === "power-bank") visit = "transit";
   const follow = (at, text) => {
     if (!at?.startsWith("?")) return { rule: RULES.rules[at] || { verdict: "ask", note: visit === "transit" && item.enter ? "This desk has an entry rule for this item but no transit rule for staying inside the airport." : "We found no rule about staying inside the airport." }, said: [] };
     const question = { id: at.slice(1), ...RULES.questions[at.slice(1)] };
@@ -277,6 +348,11 @@ function arrestsFor(parts, visit) {
   return RULES.arrests && visit === "enter" && parts.some(({ item, rule }) => item.arrests && rule && rule.verdict !== "fine") ? RULES.arrests : null;
 }
 
+/** A ban, or a rule that needs permission first. */
+const firm = ({ verdict }) => verdict === "no" || verdict === "permission";
+/** A rule that a recent saved check may still answer. One that names papers to bring asks for something, so it is never read as a yes. */
+const stands = (rule) => firm(rule) || (rule.verdict === "papers" && Boolean(rule.bring?.length));
+
 /** The official pages an answer rests on. */
 export function pagesFor(asked) {
   const parts = settled(asked);
@@ -316,9 +392,19 @@ export function answer(asked, checks, now = Date.now()) {
     const cited = rule.source || sources[0];
     const check = cited ? checks[cited] : null;
     const seen = check ? { pageDate: check.pageDate || "", checkedAt: check.checkedAt || "", live: Boolean(check.live), age: check.age ?? null, saved: check.why || "" } : {};
-    if (why) return { ...base, verdict: "again", label: VERDICTS.again, note: why, ...cite(cited), ...seen };
+    const again = why ? { ...base, verdict: "again", label: VERDICTS.again, note: why, ...cite(cited), ...seen } : null;
+    // A page did not open, and nothing says its rule changed. A recent ban, permit rule or
+    // rule that names papers to bring stays, dated as a saved check. A saved "allowed" never does.
+    const unread = why ? sources.filter((name) => checks[name]?.why || (checks[name]?.live === false && !RULES.sources[name].manual)) : [];
+    if (why) {
+      const last = Object.fromEntries(sources.map((name) => [name, { ...checks[name], why: "", live: undefined }]));
+      if (question || !stands(rule) || !rule.words || !unread.length || doubt(names, rule.source, sources, last, now)) return again;
+      // Every page the rule needs counts. The oldest one that did not open gives the date.
+      const oldest = unread.map((name) => checks[name]).sort((a, b) => Date.parse(a.checkedAt) - Date.parse(b.checkedAt))[0];
+      Object.assign(seen, { checkedAt: oldest.checkedAt, live: false, age: null, saved: oldest.why || "did not answer" });
+    }
     if (question) base.question = { id: question.id, ask: question.ask, help: question.help || "", ...(question.look ? { look: question.look } : {}), many: Boolean(question.many), options: question.options.map(({ say, also = [] }) => ({ say, also })) };
-    const note = [rule.note, item.note].filter(Boolean).join(" ");
+    const note = [why && `${why} Open it before you fly.`, rule.note, item.note].filter(Boolean).join(" ");
     const { apply, papers = [], goingIn } = besideOf(rule, visit);
     if (apply) base.apply = quoted(apply, checks, now);
     if (goingIn) base.goingIn = quoted(goingIn, checks, now);
@@ -328,7 +414,9 @@ export function answer(asked, checks, now = Date.now()) {
       .filter(([, change]) => inWindow(change, day))
       .map((change) => changed(change, part, told, checks, now)).filter(Boolean);
     if (changes.length) base.changes = changes;
-    return asOf({ ...base, verdict: rule.verdict, label: rule.label || VERDICTS[rule.verdict], ...(rule.verdict === "ask" ? { open: whoKnows(item, rule), ...(whoKnows(item, rule) === (RULES.contact.who || RULES.contact.name) || rule.who ? { openAt: RULES.contact.url } : {}), means: OPEN } : {}), ...(rule.cabin ? { cabin: true } : {}), ...(rule.exceptFrom ? { exceptFrom: rule.exceptFrom } : {}), ...(rule.words ? { words: rule.words } : {}), ...(rule.words && rule.also ? { also: rule.also } : {}), ...(rule.translation ? { translation: rule.translation } : {}), ...(cited ? cite(cited, rule.words, checks) : {}), ...seen, ...(note ? { note } : {}) }, day);
+    const dated = asOf({ ...base, verdict: rule.verdict, label: rule.label || VERDICTS[rule.verdict], ...(rule.verdict === "ask" ? { open: whoKnows(item, rule), ...(whoKnows(item, rule) === (RULES.contact.who || RULES.contact.name) || rule.who ? { openAt: RULES.contact.url } : {}), means: OPEN } : {}), ...(rule.cabin ? { cabin: true } : {}), ...(rule.exceptFrom ? { exceptFrom: rule.exceptFrom } : {}), ...(rule.words ? { words: rule.words } : {}), ...(rule.words && rule.also ? { also: rule.also } : {}), ...(rule.translation ? { translation: rule.translation } : {}), ...(cited ? cite(cited, rule.words, checks) : {}), ...seen, ...(note ? { note } : {}), ...(rule.note ? { remark: rule.note } : {}) }, day);
+    // A dated change may make a saved rule stricter, never softer.
+    return why && !firm(dated) && dated.verdict !== "papers" ? again : dated;
   });
   const arrests = arrestsFor(parts, visit);
   const shown = arrests && !doubt(["arrests"], arrests.source, [arrests.source], checks, now);
@@ -338,9 +426,14 @@ export function answer(asked, checks, now = Date.now()) {
 /** Who can settle what this desk could not, for a sentence: "who" in the country file, or "medicines" when its contact is no health office. :param item: An item, or nothing for a thing it does not know. */
 const whoKnows = (item, rule) => rule?.who || (rule === RULES.rules.airlineOnly && rule ? "your airline" : item && (MEDICINE.has(item.id) || HEALTH.has(item.id)) ? RULES.contact.medicines || RULES.contact.who || RULES.contact.name : `the customs service of ${RULES.country}, or its embassy`);
 
+/** Said beside a rule that stands on a saved check, with its own date. */
+const unopened = ({ words, live, saved, checkedAt }) => (words && live === false && saved ? ` We couldn’t open the official page just now. This is our check of ${checkedAt.slice(0, 10)}, so open the page before you fly.` : "");
+/** What a permit or a prescription rule asks for beside its sentence, such as papers in English. */
+const asks = ({ verdict, remark }) => (remark && ["permission", "papers"].includes(verdict) ? ` ${remark}` : "");
+
 /** The same answer in lines an agent can pass on as they are. */
 export function lines(result) {
-  const all = [...(result.entry ? [result.entry] : []), ...result.answers];
+  const all = [...(result.entry ? [result.entry] : []), ...result.answers].filter(({ verdict }) => verdict !== "again");
   const times = all.filter(({ checkedAt }) => checkedAt).map(({ checkedAt }) => checkedAt).sort();
   const live = all.every(({ checkedAt, live: seen }) => seen || !checkedAt);
   const when = times.length ? [`${live ? "Checked on the official pages" : "Saved check"}, ${times[0].slice(0, 16).replace("T", " ")} UTC.`] : [];
@@ -349,7 +442,21 @@ export function lines(result) {
     if (until) return ` ${say}. ${source} “${words}”`;
     return ` From ${from}${airline ? ", airline rule (IATA)" : ""}: ${label || say}.`;
   }).join("");
-  const one = (answer) => `- ${answer.name}${answer.told ? ` (${answer.told.join(", ")})` : ""}: ${answer.label}.${answer.open && !answer.changes?.some((part) => part.until && part.words) ? ` We could not confirm a rule that settles it. ${OPEN} Ask ${answer.open}.` : ""}${answer.question ? ` ${answer.question.ask} ${answer.question.options.map(({ say }) => say).join(", ")}?` : ""}${later(answer)}`;
+  const one = (answer) => {
+    if (answer.verdict === "again") {
+      const page = answer.url ? `\n${answer.source || "Official page"}\n${answer.url}` : "";
+      return `- ${answer.name}: ${answer.label}. ${answer.note || ""}${page}`;
+    }
+    const quote = answer.words && answer.url ? `\n“${answer.words}”\n${answer.url}` : "";
+    if (result.visit === "flight" && answer.question) return answer.question.ask + quote;
+    if (result.visit === "flight" && answer.verdict === "no" && !answer.was) return answer.label + "." + unopened(answer) + quote;
+    const details = answer.told ? ` (${answer.told.join(", ")})` : "";
+    const referral = answer.open && !answer.changes?.some(part => part.until && part.words)
+      ? ` We could not confirm a rule that settles it. ${OPEN} Ask ${answer.open}.` : "";
+    const question = answer.question ? " " + answer.question.ask : "";
+    const label = answer.label.toLowerCase().endsWith(` for ${answer.name.toLowerCase()}`) ? answer.label.slice(0, -(answer.name.length + 5)) : answer.label;
+    return `- ${answer.name}${details}: ${label}.${asks(answer)}${unopened(answer)}${referral}${question}${later(answer)}${quote}`;
+  };
   return [...(result.entry ? [entryLine(result.entry)] : []), ...result.answers.map(one), ...when].join("\n");
 }
 
@@ -359,25 +466,57 @@ export const KNOWN = RULES.items.map((item) => item.name);
 export function checkItemsAction(checkPages) {
   return {
     name: "check_items",
-    description: `Looks up what ${RULES.country} says about the things named in a request${RULES.entry ? ", and about a visa when it names a passport" : ""}, on the official pages, now. Pass the request on exactly as you were given it. Changes nothing.`,
+    description: `Looks up what ${RULES.country} says about the things named in a request${RULES.entry ? ", and about a visa when it names a passport" : ""}, on the official pages, now. Keep the original request. For a question already answered, add the matching option in brackets beside the item and check again. Changes nothing.`,
     effect: "read",
     timeoutMs: 40000,
     inputSchema: { type: "object", additionalProperties: false, required: ["request", "visit"], properties: {
-      request: { type: "string", minLength: 1, maxLength: 1000, description: "The whole request, word for word, with any details in brackets." },
+      request: { type: "string", minLength: 1, maxLength: 1000, description: "The original request with confirmed item details in brackets." },
       kind: { type: "string", enum: KINDS, description: "Kind of a single item, only for routing when no exact rule matches." },
       kinds: { type: "array", items: { type: "string", enum: KINDS }, description: "For multiple items, one kind per item in order." },
-      visit: { type: "string", enum: Object.keys(VISITS), description: "How the request says the traveller passes through." },
+      visit: { type: "string", enum: Object.keys(VISITS), description: `Entry or airside transit as stated.${flightCheck ? " For a power bank on a flight choose On a flight and include the route in request." : ""}` },
     } },
-    async execute({ request, visit, kind, kinds }) {
+    async execute(input) {
+      const said = inEnglish(spoken(input.request)), request = supplyFirst(said, SUPPLIED);
+      const foreign = languageOf(input.request.replace(VISIT_PREFIX, ""));
+      const result = foreign ? inPlainWords(await this.look(input)) : await this.look(input);
+      const settled = wholeMessage(input, request, result);
+      const base = (id = SUPPLIED) => this.look({ request: id.replace(/-/g, " "), visit: VISITS[input.visit] ? input.visit : Object.keys(VISITS).find((key) => VISITS[key] === result.visit) });
+      // A yes and a refusal need the same thing: the message says how much is carried. Without it, the desk asks its own question.
+      const counted = settled.answers.filter(({ item, verdict }) => COUNTED.has(item) && verdict !== "asks" && (!FIRST_WHICH.has(item) || ANY_LENGTH.test(said)));
+      // A length picked from the desk's own question settles the amount, not whose it is. A medicine in brackets, "sleeping tablets (diazepam)", settles neither.
+      const picked = AMOUNT_PICKED(request);
+      if (counted.length && (!picked || RELATIVE.test(said) || NOT_OWN.test(said))) {
+        const less = input.less || counted.every(({ verdict }) => verdict === "fine") ? null : (await this.execute({ request: withLess(said), visit: input.visit, less: true })).answers;
+        const most = atMost(input.request) || atMost(inEnglish(input.request)) || foreign && atMostElsewhere(input.request);
+        const asks = new Map();
+        for (const { item, verdict } of counted) {
+          const sure = !(foreign && treatmentElsewhere(input.request)) && !picked && aboutSupply(oneName(said.replace(VISIT_PREFIX, ""), COUNTED.get(item)), COUNTED.get(item), LIMITS) && (verdict === "fine" || !most) && (!less || verdict === "fine" || less.some((one) => one.item === item && one.verdict !== "asks"));
+          if (!sure) asks.set(item, (await base(item)).answers.find((one) => one.item === item && one.verdict === "asks"));
+        }
+        if (asks.size) {
+          const answers = settled.answers.map((one) => asks.get(one.item) || one);
+          return { ...settled, answers, say: lines({ ...settled, answers }) };
+        }
+      }
+      // A message that was only partly understood still gets the medicine's own question, never a yes.
+      if (!(foreign || LASTING) || settled.answers.length || !new RegExp(`\\b${SUPPLIED}\\b`, "i").test(request) || RELATIVE.test(`${request} ${input.request}`) || /\bnot (?:for )?(?:my|mine|me)\b/i.test(request)) return settled;
+      const only = await base();
+      return only.answers.length && !only.answers.some(({ verdict }) => verdict === "fine") ? { ...only, say: `${only.say}\n${ONLY_READ}` } : settled;
+    },
+    async look({ request: typed, visit, kind, kinds }) {
+      // Another language is put into plain English first. A word that was not understood stays marked.
+      const request = asWritten(typed, visit);
       if (kind !== undefined && !KINDS.includes(kind)) throw new TypeError("Unknown item kind");
       const parts = itemParts(request);
       if (kinds !== undefined && (kind !== undefined || !Array.isArray(kinds) || kinds.length !== parts.length || !kinds.every(value => KINDS.includes(value)))) throw new TypeError("Expected one valid kind per item");
       const asked = readRequest(request);
+      if (asked.visit === "unsure" || pointsOut(asked, request, visit)) return single(request, visit, kind ?? kinds?.[0]);
       // Preserve the combined lookup when all items are known, including shared dates and origins.
       if (parts.length > 1 && !asked.wanted && parts.some(part => !readRequest(part).items.length)) {
         if (kind !== undefined) throw new TypeError("Use kinds for multiple items");
         const results = [];
-        for (const [i, part] of parts.entries()) results.push(await single(part, Object.keys(VISITS).find(key => VISITS[key] === asked.visit) || visit, kinds?.[i]));
+        const plainParts = itemParts(plainSizes(request, understood));
+        for (const [i, whole] of parts.entries()) { const part = plainParts.length === parts.length ? plainParts[i] : plainSizes(whole + " maybe", understood).replace(/ maybe$/, ""); if (part.trim()) results.push(await single(part, Object.keys(VISITS).find(key => VISITS[key] === asked.visit) || visit, kinds?.[i])); }
         const join = key => results.flatMap(result => result[key] || []);
         const routes = join("routes");
         const unmatched = routes.map(route => route.text);
@@ -397,12 +536,22 @@ export function checkItemsAction(checkPages) {
     },
   };
 
+  function pointsOut(asked, request, visit) {
+    return !asked.visit && VISITS[visit] === "transit" && visitIn(`Only in the airport: ${request}`, understood) !== "transit";
+  }
+
   async function single(request, visit, kind) {
     const asked = readRequest(request);
     const security = atSecurity(request);
     const uncertain = uncertainCodeine(request);
     // The request's own words decide. The model's reading is used only when they do not say.
-    asked.visit ||= VISITS[visit] || "";
+    // "Entering" from the caller is the careful reading, so it may settle what the words leave open. "Only in the airport" may not.
+    if (asked.visit === "unsure" && visit === VISIT_ENTER) asked.visit = "enter";
+    // A caller's "Only in the airport" counts when nothing in the words points out of it.
+    if (pointsOut(asked, request, visit)) asked.visit = "unsure";
+    const open = asked.visit === "unsure";
+    if (open) asked.visit = "";
+    else asked.visit ||= VISITS[visit] || "";
     const packing = !asked.passport && !inHold(request) && packingQuestion(request);
     const nothing = (say) => ({ ...(packing ? { followUp: packing } : {}), desk: RULES.desk, country: RULES.country, visit: asked.visit, contact: RULES.contact, answers: [], unknown: asked.unknown, vague: asked.vague, say });
     const route = selected => {
@@ -422,6 +571,8 @@ export function checkItemsAction(checkPages) {
     if (!asked.wanted && !asked.items.length && (kind || clash(request))) return route(kind);
     const which = asked.vague.length ? `“${asked.vague.join("”, “")}” can be many different medicines. Ask again with the active ingredient printed on the box.` : "";
     if (uncertain && asked.items.includes("codeine")) return nothing(nextQuestion(request));
+    // Personal medicine rules are for the person who carries it. A yes for "my mum's codeine" would be a guess.
+    if (asked.visit !== "transit" && asked.items.some((id) => PERSONAL.has(id)) && forSomeoneElse(request)) return { ...nothing(`This desk's medicine rules are for someone carrying their own medicine. If it is for another person, ask ${whoKnows()} before you travel. Ask again about anything else you are bringing.`), customs: RULES.customs };
     if (!asked.items.length && !asked.passport && which) return { ...nothing(which), customs: RULES.customs };
     if (!asked.items.length && !asked.passport && asked.wanted) return nothing('Which passport? Ask again and name it: "Entering the country: passport GH?"');
     if (!asked.items.length && !asked.passport) {
@@ -435,9 +586,15 @@ export function checkItemsAction(checkPages) {
       if (category(request)) return route(category(request));
       return route();
     }
-    if (!asked.visit) return nothing('Call this again. Start the request with "Only in the airport:" or "Entering the country:", and then the same things.');
+    if (!open && VISITS[visit] === "flight" && asked.items.length === 1 && asked.items[0] === "power-bank" && !asked.wanted) asked.visit = "flight";
+    else if (!asked.visit || asked.visit === "flight") return nothing(open ? "Will you go through passport control? Collecting a bag or changing terminals can take you through it. Ask your airline, then ask again and begin with “Entering the country:” or “Only in the airport:”." : "Are you entering the country or staying in the airport?");
     const { checks, report } = await checkPages(pagesFor(asked));
     const result = answer(asked, checks);
+    // A yes for a personal medicine needs every word of the request to be understood.
+    if (asked.visit !== "transit" && result.answers.some(({ item, verdict }) => PERSONAL.has(item) && verdict === "fine")) {
+      const unread = unreadWords(withoutOffered(request), UNDERSTOOD);
+      if (unread.length) return { ...nothing(misread(unread)), customs: RULES.customs };
+    }
     const all = [...(result.entry ? [result.entry] : []), ...result.answers];
     report({ step: "answered", kept: all.filter(({ verdict }) => verdict !== "again").length, of: all.length });
     const follow = result.answers.some(a => a.verdict === "ask" && ["power-bank", "paracetamol"].includes(a.item))

@@ -43,7 +43,7 @@ try {
     await page.click("#check form .primary");
   }
   await page.click(at("confirm-label"));
-  await set("from","DUB"); await set("to","australia"); await set("stop","singapore"); await set("day","2026-12-31");
+  await set("from","DUB"); await set("to","australia"); await set("stop","singapore"); await set("control","transit"); await set("day","2026-12-31");
   await page.click(at("check"));
   console.log(await page.text());
   await snap(page,"consent");

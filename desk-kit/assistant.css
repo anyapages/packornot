@@ -135,3 +135,7 @@ body > dialog button { margin-right: 8px; }
 #agent-app .ns-settings-body button { padding: 8px 16px; }
 #agent-app .ns-settings-body button:not(#ns-apply) { background: transparent; color: var(--ns-fg); border: 1px solid currentColor; }
 #agent-app .ns-hint { line-height: 1.45; color: var(--ns-muted); }
+
+.credit-choices { display: grid; gap: 12px; margin-top: 12px; overflow-wrap: anywhere; }
+.credit-choices a { color: inherit; text-decoration: underline; }
+.credit-choices button { min-width: 0; white-space: normal; padding: 10px; cursor: pointer; }

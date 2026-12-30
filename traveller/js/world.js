@@ -9,8 +9,8 @@ import { checked, clock, day } from "./words.js";
 
 const EMBASSIES = "https://www.gov.uk/government/publications/foreign-embassies-in-the-uk";
 /** What the colours and patterns mean. The place in this list is the number the map is given. */
-export const LEVELS = ["No desk yet, so no answer", "Not allowed", "Permit needed", "Papers needed", "It depends on a detail", "Its page allows it, within limits", "No rule confirmed, so ask"];
-const VERDICTS = { no: 1, permission: 2, papers: 3, asks: 4, fine: 5, ask: 6, again: 6 };
+export const LEVELS = ["No desk yet, so no answer", "Not allowed", "Permit needed", "Papers needed", "It depends on a detail", "Its page allows it, within limits", "No rule confirmed, so ask", "Could not be checked just now"];
+const VERDICTS = { no: 1, permission: 2, papers: 3, asks: 4, fine: 5, ask: 6, again: 7 };
 export const levelOf = (verdict) => VERDICTS[verdict];
 const EU = "AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK".split(" ");
 const AREAS = { EU, EEA: [...EU, "IS", "LI", "NO"] };
@@ -116,7 +116,7 @@ export class World {
   /** Colour the map, and say the same in words beside it. */
   paint() {
     const known = this.countries.map((country) => this.about(country));
-    this.key.replaceChildren(...[1, 2, 3, 4, 5, 6, 0].map((level) => {
+    this.key.replaceChildren(...[1, 2, 3, 4, 5, 6, 7, 0].map((level) => {
       const line = node("li");
       line.dataset.level = level;
       const count = known.filter((one) => one.level === level).length;

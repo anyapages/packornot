@@ -1,7 +1,7 @@
 {
  "singapore": {
   "customsGum": {
-   "checkedAt": "2026-12-29T15:54:32.000Z",
+   "checkedAt": "2026-12-30T11:20:35.435Z",
    "same": true,
    "pageDate": "2026-02-24",
    "found": [
@@ -12,7 +12,7 @@
    ]
   },
   "hsa": {
-   "checkedAt": "2026-12-26T14:08:52.141Z",
+   "checkedAt": "2026-12-30T11:20:35.924Z",
    "same": true,
    "pageDate": "2026-10-23",
    "found": [
@@ -51,14 +51,14 @@
    ]
   },
   "list": {
-   "checkedAt": "2026-12-26T14:08:53.409Z",
+   "checkedAt": "2026-12-30T11:20:37.134Z",
    "same": true,
    "pageDate": "2026-10-23",
    "found": [],
    "sha256": []
   },
   "ukfo": {
-   "checkedAt": "2026-12-26T14:08:53.468Z",
+   "checkedAt": "2026-12-30T11:20:37.200Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -71,7 +71,7 @@
    ]
   },
   "entry_ica": {
-   "checkedAt": "2026-12-26T16:11:57.965Z",
+   "checkedAt": "2026-12-30T11:20:37.509Z",
    "same": true,
    "pageDate": "2026-11-25",
    "found": [
@@ -89,7 +89,7 @@
    ]
   },
   "iata": {
-   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "checkedAt": "2026-12-30T11:20:22.142Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -102,7 +102,7 @@
    ]
   },
   "iataGuidance": {
-   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "checkedAt": "2026-12-30T11:20:22.026Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -119,7 +119,7 @@
  },
  "japan": {
   "ncd": {
-   "checkedAt": "2026-12-27T11:09:44.109Z",
+   "checkedAt": "2026-12-30T13:05:10.287Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -147,6 +147,8 @@
     "5f51f94f5745666f328372d7123c615d195ba42f92c5201623e0b1103adf90eb",
     "810ada815755908a38a51b07475d2a587785ce1b7cee7953a51ae4439a1f5abe",
     "af186da54f5d15b05e261740f65783c5c78ccadf20fa13495071ed44fd69253f",
+    "9092ad9b8d2f65b50428ed8f582447a252021002ea571159c2d57b811589b861",
+    "db737329afad1151352765c7e533c88ef211ac534aa201d45be40c5c9acbbe19",
     "dfaa3095a7218377b1580af1672f6e712e1eb5f7302eb86e9cbd9b54f164ff5b",
     "f2ff065df48a689b176b86a41f1e7598ff4eb515a3dc402d25ac8d2145238426",
     "21b145695a6681c6214a0ec3ae8a0c76b1bffea1f26a9c006f0219247989e938",
@@ -160,7 +162,7 @@
    ]
   },
   "list": {
-   "checkedAt": "2026-12-27T11:09:46.785Z",
+   "checkedAt": "2026-12-30T13:05:13.259Z",
    "same": true,
    "pageDate": "2024-12-12",
    "found": [
@@ -176,7 +178,7 @@
    ]
   },
   "customs": {
-   "checkedAt": "2026-12-27T11:09:47.953Z",
+   "checkedAt": "2026-12-30T13:05:14.297Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -188,7 +190,7 @@
    ]
   },
   "ukfo": {
-   "checkedAt": "2026-12-27T11:09:48.246Z",
+   "checkedAt": "2026-12-30T13:05:15.370Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -200,7 +202,7 @@
    ]
   },
   "ncdja": {
-   "checkedAt": "2026-12-27T11:09:45.075Z",
+   "checkedAt": "2026-12-30T13:05:11.449Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -213,7 +215,7 @@
    ]
   },
   "importqa": {
-   "checkedAt": "2026-12-27T11:09:48.643Z",
+   "checkedAt": "2026-12-30T13:05:15.622Z",
    "same": true,
    "pageDate": "2025-06-30",
    "found": [
@@ -229,7 +231,7 @@
    ]
   },
   "entry_list": {
-   "checkedAt": "2026-12-27T11:09:53.332Z",
+   "checkedAt": "2026-12-30T13:05:18.384Z",
    "same": true,
    "pageDate": "2025-09-01",
    "found": [
@@ -266,7 +268,7 @@
    ]
   },
   "entry_visa": {
-   "checkedAt": "2026-12-27T11:09:53.591Z",
+   "checkedAt": "2026-12-30T13:05:18.406Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -277,7 +279,7 @@
    ]
   },
   "taxfree": {
-   "checkedAt": "2026-12-27T11:09:51.636Z",
+   "checkedAt": "2026-12-30T13:05:17.391Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -293,7 +295,7 @@
    ]
   },
   "iata": {
-   "checkedAt": "2026-12-27T11:09:53.965Z",
+   "checkedAt": "2026-12-30T13:05:08.614Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -306,7 +308,7 @@
    ]
   },
   "iataGuidance": {
-   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "checkedAt": "2026-12-30T13:05:08.343Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -319,11 +321,18 @@
     "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
     "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
    ]
+  },
+  "amounts": {
+   "checkedAt": "2026-12-30T13:05:15.289Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
   }
  },
  "thailand": {
   "fda": {
-   "checkedAt": "2026-12-26T13:51:49.937Z",
+   "checkedAt": "2026-12-30T11:21:05.254Z",
    "same": true,
    "pageDate": "2024-09-13",
    "found": [
@@ -355,7 +364,7 @@
    ]
   },
   "guide": {
-   "checkedAt": "2026-12-26T13:51:50.391Z",
+   "checkedAt": "2026-12-30T11:21:05.364Z",
    "same": true,
    "pageDate": "2020-06-08",
    "found": [
@@ -366,7 +375,7 @@
    ]
   },
   "embassy": {
-   "checkedAt": "2026-12-26T13:51:51.959Z",
+   "checkedAt": "2026-12-30T11:21:06.763Z",
    "same": true,
    "pageDate": "2024-03-27",
    "found": [
@@ -380,20 +389,23 @@
    ]
   },
   "ukfo": {
-   "checkedAt": "2026-12-26T13:51:52.030Z",
+   "checkedAt": "2026-12-30T11:21:06.854Z",
    "same": true,
    "pageDate": "",
    "found": [
+    "drone",
     "vape",
     "vapeTransit"
    ],
    "sha256": [
+    "f0cee5a0f5fadcd1cd6cdbd9d2fe6f1601e2aad5501429503c3cb1263ad34db1",
+    "a248e5fc884b3c5e1077c11044f8c22bcee9b1292e6aed106cc51a83e54d204e",
     "1c1faa2857beaecd6b9060a39c2d805c5d184438a032caa045bddc418eb9a82e",
     "e8c6c4de08f7eb52848a3762d8f56b132892c73b067936a9aa0e7607af47fe7d"
    ]
   },
   "ddc": {
-   "checkedAt": "2026-12-26T13:51:53.874Z",
+   "checkedAt": "2026-12-30T11:21:08.676Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -404,7 +416,7 @@
    ]
   },
   "entry_list": {
-   "checkedAt": "2026-12-26T16:12:08.164Z",
+   "checkedAt": "2026-12-30T11:21:08.735Z",
    "same": true,
    "pageDate": "2026-09-15",
    "found": [
@@ -416,7 +428,7 @@
    ]
   },
   "entry_poster": {
-   "checkedAt": "2026-12-26T16:12:08.569Z",
+   "checkedAt": "2026-12-30T11:21:09.265Z",
    "same": true,
    "pageDate": "2026-08-31",
    "found": [
@@ -438,7 +450,7 @@
    ]
   },
   "iata": {
-   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "checkedAt": "2026-12-30T11:20:22.142Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -451,7 +463,7 @@
    ]
   },
   "iataGuidance": {
-   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "checkedAt": "2026-12-30T11:20:22.026Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -822,7 +834,7 @@
  },
  "georgia": {
   "customs": {
-   "checkedAt": "2026-12-26T15:53:38.332Z",
+   "checkedAt": "2026-12-30T11:20:25.840Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -851,7 +863,7 @@
    ]
   },
   "mfa": {
-   "checkedAt": "2026-12-26T13:39:36.961Z",
+   "checkedAt": "2026-12-30T11:20:26.106Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -872,7 +884,7 @@
    ]
   },
   "ukfo": {
-   "checkedAt": "2026-12-26T15:54:08.443Z",
+   "checkedAt": "2026-12-30T11:20:26.223Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -887,7 +899,7 @@
    ]
   },
   "uksafety": {
-   "checkedAt": "2026-12-26T15:54:08.505Z",
+   "checkedAt": "2026-12-30T11:20:26.283Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -898,7 +910,7 @@
    ]
   },
   "allowance": {
-   "checkedAt": "2026-12-26T15:54:10.988Z",
+   "checkedAt": "2026-12-30T11:20:29.102Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -909,7 +921,7 @@
    ]
   },
   "entry_ordinance": {
-   "checkedAt": "2026-12-26T16:12:36.055Z",
+   "checkedAt": "2026-12-30T11:20:29.931Z",
    "same": true,
    "pageDate": "2017-01-26",
    "found": [
@@ -920,7 +932,7 @@
    ]
   },
   "iata": {
-   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "checkedAt": "2026-12-30T11:20:22.142Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -933,7 +945,7 @@
    ]
   },
   "iataGuidance": {
-   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "checkedAt": "2026-12-30T11:20:22.026Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2123,7 +2135,7 @@
  },
  "turkiye": {
   "mfa": {
-   "checkedAt": "2026-12-26T15:54:46.251Z",
+   "checkedAt": "2026-12-30T11:21:10.146Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2138,7 +2150,7 @@
    ]
   },
   "ukhealth": {
-   "checkedAt": "2026-12-26T15:54:46.310Z",
+   "checkedAt": "2026-12-30T11:21:10.216Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2153,7 +2165,7 @@
    ]
   },
   "uksafety": {
-   "checkedAt": "2026-12-26T15:54:46.369Z",
+   "checkedAt": "2026-12-30T11:21:10.270Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2164,27 +2176,29 @@
    ]
   },
   "vapes": {
-   "checkedAt": "2026-12-26T15:54:48.130Z",
+   "checkedAt": "2026-12-30T11:21:11.650Z",
    "same": true,
    "pageDate": "2020-03-31",
    "found": [
-    "vape",
     "vapeTransit"
    ],
    "sha256": [
-    "a2d1c977b69af1e3e9ee6a5efe029fe30338343f829ff113e20ba3b4e29540c6",
     "93cc8c8f8da55ae59ea71a88d6353cf2d5da8464ea4e3978be07edd20a73b4d6"
    ]
   },
   "vapesChange": {
-   "checkedAt": "2026-12-26T15:54:49.703Z",
+   "checkedAt": "2026-12-30T11:21:12.812Z",
    "same": true,
    "pageDate": "",
-   "found": [],
-   "sha256": []
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "85cd2128a5f89c8e1bfd5a519fcd48546dab36824b68804e3c04fede2e1dbc88"
+   ]
   },
   "entry_mfa": {
-   "checkedAt": "2026-12-26T16:12:09.473Z",
+   "checkedAt": "2026-12-30T11:21:13.042Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2492,7 +2506,7 @@
    ]
   },
   "iata": {
-   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "checkedAt": "2026-12-30T11:20:22.142Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2505,7 +2519,7 @@
    ]
   },
   "iataGuidance": {
-   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "checkedAt": "2026-12-30T11:20:22.026Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2689,7 +2703,7 @@
  },
  "united_states": {
   "cbp": {
-   "checkedAt": "2026-12-26T15:54:59.812Z",
+   "checkedAt": "2026-12-30T13:05:38.400Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2713,7 +2727,7 @@
    ]
   },
   "dea": {
-   "checkedAt": "2026-12-26T15:55:00.160Z",
+   "checkedAt": "2026-12-30T13:05:38.753Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2721,7 +2735,8 @@
    ],
    "sha256": [
     "66e995cf0e393fc740a63b0cf7659cba2c638ef3f65f2c55f02fa473cdea785c",
-    "5132304d31f2e258a44d05705d59a23ba7878ea704d203cffe21c75914e0547e"
+    "5132304d31f2e258a44d05705d59a23ba7878ea704d203cffe21c75914e0547e",
+    "ca053d056e7e530fcbc9720ce243b7b47a3657acca4e1e745f22cf179c293419"
    ]
   },
   "fda": {
@@ -2731,7 +2746,7 @@
    "found": []
   },
   "food": {
-   "checkedAt": "2026-12-26T15:55:00.199Z",
+   "checkedAt": "2026-12-30T13:05:38.887Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2743,7 +2758,7 @@
    ]
   },
   "dairy": {
-   "checkedAt": "2026-12-26T15:55:00.323Z",
+   "checkedAt": "2026-12-30T13:05:39.000Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2761,7 +2776,7 @@
    ]
   },
   "fresh": {
-   "checkedAt": "2026-12-26T15:55:00.356Z",
+   "checkedAt": "2026-12-30T13:05:39.044Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2773,7 +2788,7 @@
    ]
   },
   "fdaguide": {
-   "checkedAt": "2026-12-26T15:55:00.550Z",
+   "checkedAt": "2026-12-30T13:05:39.457Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2784,7 +2799,7 @@
    ]
   },
   "entry_dhs": {
-   "checkedAt": "2026-12-26T16:12:19.597Z",
+   "checkedAt": "2026-12-30T13:05:39.599Z",
    "same": true,
    "pageDate": "2026-10-28",
    "found": [
@@ -2803,7 +2818,7 @@
    ]
   },
   "entry_usagov": {
-   "checkedAt": "2026-12-26T16:12:19.752Z",
+   "checkedAt": "2026-12-30T13:05:40.450Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2817,7 +2832,7 @@
    ]
   },
   "entry_proclamation": {
-   "checkedAt": "2026-12-26T16:12:20.093Z",
+   "checkedAt": "2026-12-30T13:05:40.563Z",
    "same": true,
    "pageDate": "2025-12-19",
    "found": [
@@ -2830,7 +2845,7 @@
    ]
   },
   "iata": {
-   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "checkedAt": "2026-12-30T13:05:38.309Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -2854,7 +2869,7 @@
    ]
   },
   "iataGuidance": {
-   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "checkedAt": "2026-12-30T13:05:38.182Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -3082,7 +3097,7 @@
  },
  "ghana": {
   "customs": {
-   "checkedAt": "2026-12-26T13:34:17.949Z",
+   "checkedAt": "2026-12-30T13:05:37.268Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -3097,7 +3112,7 @@
    ]
   },
   "form": {
-   "checkedAt": "2026-12-26T13:34:18.504Z",
+   "checkedAt": "2026-12-30T13:05:37.718Z",
    "same": true,
    "pageDate": "2016-11-29",
    "found": [
@@ -3131,7 +3146,7 @@
    ]
   },
   "ukfo": {
-   "checkedAt": "2026-12-26T13:34:19.297Z",
+   "checkedAt": "2026-12-30T13:05:37.866Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -3142,7 +3157,7 @@
    ]
   },
   "iata": {
-   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "checkedAt": "2026-12-30T13:05:38.309Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -3155,7 +3170,7 @@
    ]
   },
   "iataGuidance": {
-   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "checkedAt": "2026-12-30T13:05:38.182Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -3401,7 +3416,7 @@
  },
  "morocco": {
   "form": {
-   "checkedAt": "2026-12-26T13:35:37.603Z",
+   "checkedAt": "2026-12-30T11:20:33.940Z",
    "same": true,
    "pageDate": "2026-08-10",
    "found": [
@@ -3427,21 +3442,18 @@
    ]
   },
   "ukfo": {
-   "checkedAt": "2026-12-26T13:35:37.670Z",
+   "checkedAt": "2026-12-30T11:20:34.001Z",
    "same": true,
    "pageDate": "",
    "found": [
-    "airport",
-    "drone"
+    "airport"
    ],
    "sha256": [
-    "ab30e687e614cea563d972c08b573bb711ab8dc3d18dfc51dde70c97ab37865d",
-    "336f53870fa66f30537d13cf9a740297c6b5c0223c06a8e2b86396734dbcbf7c",
-    "97bc1912effdf85bb6d47e33d1c81a2c05cd8b8d4e208722f2e58687c30fba13"
+    "ab30e687e614cea563d972c08b573bb711ab8dc3d18dfc51dde70c97ab37865d"
    ]
   },
   "iata": {
-   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "checkedAt": "2026-12-30T11:20:22.142Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -3454,7 +3466,7 @@
    ]
   },
   "iataGuidance": {
-   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "checkedAt": "2026-12-30T11:20:22.026Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -3466,6 +3478,18 @@
     "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
     "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
     "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  },
+  "france": {
+   "checkedAt": "2026-12-30T11:20:34.113Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "drone"
+   ],
+   "sha256": [
+    "ac398edaad6854f4cb9b35e65decc9eec34423bb16bb3d140b2df3bf62bf07ff",
+    "2010dab90f88a749395de3b90bb3edab19bc645cad6d68699dbc38f17b0333dc"
    ]
   }
  },
@@ -3913,7 +3937,7 @@
  },
  "australia": {
   "odc": {
-   "checkedAt": "2026-12-26T13:32:46.778Z",
+   "checkedAt": "2026-12-30T11:20:16.641Z",
    "same": true,
    "pageDate": "2026-04-28",
    "found": [
@@ -3953,7 +3977,7 @@
    ]
   },
   "vapes": {
-   "checkedAt": "2026-12-26T13:32:47.220Z",
+   "checkedAt": "2026-12-30T11:20:17.127Z",
    "same": true,
    "pageDate": "2026-11-16",
    "found": [
@@ -3964,14 +3988,14 @@
    ]
   },
   "pouches": {
-   "checkedAt": "2026-12-26T13:32:47.355Z",
+   "checkedAt": "2026-12-30T11:20:17.459Z",
    "same": true,
    "pageDate": "2026-07-17",
    "found": [],
    "sha256": []
   },
   "abf": {
-   "checkedAt": "2026-12-26T13:32:47.934Z",
+   "checkedAt": "2026-12-30T11:20:17.655Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -3982,7 +4006,7 @@
    ]
   },
   "goods": {
-   "checkedAt": "2026-12-26T13:32:49.380Z",
+   "checkedAt": "2026-12-30T11:20:18.699Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -4014,7 +4038,7 @@
    ]
   },
   "arrival": {
-   "checkedAt": "2026-12-26T13:32:50.274Z",
+   "checkedAt": "2026-12-30T11:20:19.429Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -4026,7 +4050,7 @@
    ]
   },
   "entry_evisitor": {
-   "checkedAt": "2026-12-26T16:11:14.972Z",
+   "checkedAt": "2026-12-30T11:20:20.233Z",
    "same": true,
    "pageDate": "2026-11-28",
    "found": [
@@ -4047,7 +4071,7 @@
    ]
   },
   "entry_eta": {
-   "checkedAt": "2026-12-26T16:11:15.265Z",
+   "checkedAt": "2026-12-30T11:20:20.531Z",
    "same": true,
    "pageDate": "2026-11-28",
    "found": [
@@ -4060,7 +4084,7 @@
    ]
   },
   "entry_scv": {
-   "checkedAt": "2026-12-26T16:11:15.977Z",
+   "checkedAt": "2026-12-30T11:20:20.858Z",
    "same": true,
    "pageDate": "2026-11-05",
    "found": [
@@ -4073,7 +4097,7 @@
    ]
   },
   "entry_entry": {
-   "checkedAt": "2026-12-26T16:11:16.893Z",
+   "checkedAt": "2026-12-30T11:20:21.664Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -4084,7 +4108,7 @@
    ]
   },
   "iata": {
-   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "checkedAt": "2026-12-30T11:20:22.142Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -4097,7 +4121,7 @@
    ]
   },
   "iataGuidance": {
-   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "checkedAt": "2026-12-30T11:20:22.026Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -4383,7 +4407,7 @@
  },
  "indonesia": {
   "bpom": {
-   "checkedAt": "2026-12-26T13:34:56.178Z",
+   "checkedAt": "2026-12-30T11:20:31.051Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -4430,7 +4454,7 @@
    "sha256": []
   },
   "customs": {
-   "checkedAt": "2026-12-26T13:35:02.381Z",
+   "checkedAt": "2026-12-30T11:20:32.424Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -4441,7 +4465,7 @@
    ]
   },
   "ukfo": {
-   "checkedAt": "2026-12-26T13:35:02.561Z",
+   "checkedAt": "2026-12-30T11:20:32.505Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -4469,7 +4493,7 @@
    ]
   },
   "iata": {
-   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "checkedAt": "2026-12-30T11:20:22.142Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -4482,7 +4506,7 @@
    ]
   },
   "iataGuidance": {
-   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "checkedAt": "2026-12-30T11:20:22.026Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -4793,11 +4817,13 @@
  },
  "philippines": {
   "pdea": {
-   "checkedAt": "2026-12-26T13:42:07.998Z",
+   "checkedAt": "2026-12-30T13:03:58.441Z",
    "same": true,
    "pageDate": "2015-03-13",
    "found": [
     "controlled",
+    "overTotal",
+    "totalAsk",
     "overDays",
     "daysAsk",
     "notSure",
@@ -4808,19 +4834,26 @@
     "question:adhd",
     "question:brand",
     "question:days",
+    "question:total",
     "question:rx",
     "paper:prescription",
+    "paper:homeCertificate",
+    "paper:agencyCertificate",
     "paper:box"
    ],
    "sha256": [
     "bb102a84151efc1915bd400ac7e4880bf795f57a53ea71cc06ceab7d04a424f5",
+    "29c30335b7512cabeb1f0900193328ac47f8b4421002631ee835de2e142c8d12",
     "d9098044a1cef54bd68b8693e0b747e9dc4d72d96c178ff725dbc7f3d279dc86",
+    "dd2b5a5b944e3ea033012ae4bbac777bb9433e03736873ae3dbed946b999f887",
     "c53a7d0f66dff347065e16e87db06b15a58174f6c25702fcfb90b031cb88ca7a",
+    "8c8a25403c1d38288730abec002bc7ca14ace63352e76e01f61675fc573c2f45",
+    "5807a94f4a7203fbdb5e5353b984503c086f5c33d17096df02ef051bc9529799",
     "d1956ce5719162c99af3ad907595b121fa8595917c14fbfe5782b70b5bd9df83"
    ]
   },
   "list": {
-   "checkedAt": "2026-12-26T13:42:08.659Z",
+   "checkedAt": "2026-12-30T13:03:58.565Z",
    "same": true,
    "pageDate": "2026-07-20",
    "found": [
@@ -4835,7 +4868,7 @@
    ]
   },
   "ukfo": {
-   "checkedAt": "2026-12-26T13:42:08.718Z",
+   "checkedAt": "2026-12-30T13:03:58.660Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -4852,7 +4885,7 @@
    ]
   },
   "bai": {
-   "checkedAt": "2026-12-26T13:42:11.205Z",
+   "checkedAt": "2026-12-30T13:04:01.155Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -4869,7 +4902,7 @@
    ]
   },
   "entry_dfa": {
-   "checkedAt": "2026-12-26T16:11:54.236Z",
+   "checkedAt": "2026-12-30T13:04:02.552Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -4900,7 +4933,7 @@
    ]
   },
   "iata": {
-   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "checkedAt": "2026-12-30T13:04:03.005Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -4913,7 +4946,7 @@
    ]
   },
   "iataGuidance": {
-   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "checkedAt": "2026-12-30T13:04:02.909Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -5131,7 +5164,7 @@
  },
  "taiwan": {
   "customs": {
-   "checkedAt": "2026-12-26T13:36:39.954Z",
+   "checkedAt": "2026-12-30T11:20:40.141Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -5156,7 +5189,7 @@
    ]
   },
   "tfda": {
-   "checkedAt": "2026-12-26T13:36:42.042Z",
+   "checkedAt": "2026-12-30T11:20:46.005Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -5167,14 +5200,14 @@
    ]
   },
   "list": {
-   "checkedAt": "2026-12-26T13:36:43.730Z",
+   "checkedAt": "2026-12-30T11:20:59.799Z",
    "same": true,
    "pageDate": "2017-12-13",
    "found": [],
    "sha256": []
   },
   "vapes": {
-   "checkedAt": "2026-12-26T13:36:45.970Z",
+   "checkedAt": "2026-12-30T11:21:01.158Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -5188,7 +5221,7 @@
    ]
   },
   "ukfo": {
-   "checkedAt": "2026-12-26T13:36:46.095Z",
+   "checkedAt": "2026-12-30T11:21:02.513Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -5199,7 +5232,7 @@
    ]
   },
   "entry_boca": {
-   "checkedAt": "2026-12-26T16:12:38.819Z",
+   "checkedAt": "2026-12-30T11:21:03.649Z",
    "same": true,
    "pageDate": "2026-07-17",
    "found": [
@@ -5243,7 +5276,7 @@
    ]
   },
   "iata": {
-   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "checkedAt": "2026-12-30T11:20:22.142Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -5256,7 +5289,7 @@
    ]
   },
   "iataGuidance": {
-   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "checkedAt": "2026-12-30T11:20:22.026Z",
    "same": true,
    "pageDate": "",
    "found": [
@@ -5268,6 +5301,20 @@
     "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
     "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
     "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  },
+  "food": {
+   "checkedAt": "2026-12-30T11:21:02.421Z",
+   "same": true,
+   "pageDate": "2024-07-22",
+   "found": [
+    "meat"
+   ],
+   "sha256": [
+    "7c6fcf56d4c94ea0f6105a46101eafc06d0e5c2fc742e3ac5184d965ea964718",
+    "d9560dc521d0e1d4d414d08cde53411a4a854438328b4a3487bb1fc7f61f5317",
+    "12306e089082fcb9eda0d0b88369f07661fd4debc75499efaf1d2eb3ff3a43ee",
+    "c055bdae7ba72b77491bb034cb1b608238823264edb614cfb903ef89c490a44b"
    ]
   }
  },

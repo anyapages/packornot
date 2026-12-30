@@ -17,7 +17,7 @@ export const social = !profiles.length ? "" : '<nav class="profiles" aria-label=
 
 export function links(base = "", codeLink = false) {
   return `<nav class="legal-links" aria-label="Site information"><a href="${base}privacy.html">Privacy</a>
-    <a href="${base}terms.html">Terms</a><a href="${base}sources.html">Sources and licences</a>${codeLink ? `<a href="${repository}">Code</a>` : ""}</nav>`;
+    <a href="${base}terms.html">Terms</a><a href="${base}sources.html">Sources and licences</a>${codeLink ? `<a href="${repository}">Code</a><a href="${repository}/issues/new/choose">Report a problem</a>` : ""}</nav>`;
 }
 
 // Include references inside dependencies as well as live endpoints. Never open these URLs.

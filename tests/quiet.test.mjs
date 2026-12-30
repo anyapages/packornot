@@ -47,6 +47,19 @@ for (const one of [true, false]) test(`only the robots header changes in ${one ?
     assert.deepEqual(all.headers.pop(), header);
     assert.doesNotMatch(b.toString(), /x-robots-tag/i);
     assert.equal(JSON.stringify(config, null, 2) + "\n", b.toString(), name);
+    // Only the small box and the desks' bridge may be put in a frame by another site.
+    const headersAt = (address) => Object.fromEntries(config.headers.filter(({ source }) => new RegExp(`^${source}$`).test(address)).flatMap((rule) => rule.headers).map(({ key, value }) => [key, value]));
+    for (const address of ["/", "/index.html", "/saved.html", "/privacy.html", "/terms.html", "/run-a-desk.html", "/desks.html", "/box.html.html", "/js/check.js"]) {
+      const sent = headersAt(address);
+      assert.match(sent["Content-Security-Policy"], /default-src 'self'.*frame-ancestors 'none'$/, address);
+      assert.equal(sent["X-Frame-Options"], "DENY", address);
+    }
+    for (const address of ["/box.html", "/bridge/action-bridge.html"]) {
+      const sent = headersAt(address);
+      assert.match(sent["Content-Security-Policy"], /default-src 'self'/, address);
+      assert.doesNotMatch(sent["Content-Security-Policy"], /frame-ancestors/, address);
+      assert.equal(sent["X-Frame-Options"], undefined, address);
+    }
   }
   assert.equal(configs, one ? 1 : 41);
   t.diagnostic(`${names.length} files compared, ${configs} hosting files changed only by the header`);
@@ -60,8 +73,8 @@ for (const one of [true, false]) test(`only the robots header changes in ${one ?
       continue;
     }
     const html = data.toString();
-    assert.equal(html.split(repository).length, 2, name);
-    assert.ok(html.includes(`Sources and licences</a><a href="${repository}">Code</a>`), name);
+    assert.equal(html.split(repository).length, 3, name);
+    assert.ok(html.includes(`Sources and licences</a><a href="${repository}">Code</a><a href="${repository}/issues/new/choose">Report a problem</a>`), name);
   }
   for (const page of ["index", "run-a-desk"]) {
     const html = await readFile(path.join(linked, one ? "_sites" : "", "traveller", page + ".html"), "utf8");

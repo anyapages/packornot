@@ -28,5 +28,10 @@ export function showTyped({ desk, answers, contact, vague, entry, routes = [] },
     if (answer.question) line.append(button("Answer its question", "quiet", () => onQuestion(answer)));
     table.append(line);
   }
-  said.append(node("h3", `What ${the(desk)}'s desk answered`), table);
+  // A second lookup for the same items replaces the outstanding question.
+  const key = JSON.stringify([desk, answers.map(answer => answer.item)]);
+  const previous = [...said.children].find(child => child.dataset.lookup === key);
+  table.dataset.lookup = key;
+  if (previous) previous.replaceWith(table);
+  else said.append(node("h3", `What ${the(desk)}'s desk answered`), table);
 }

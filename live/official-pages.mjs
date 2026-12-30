@@ -8,10 +8,14 @@ import { Robots } from "./robots.mjs";
 export const AGENT = "bag-rule-check";
 export const KEEP_MS = 10 * 60 * 1000;
 export const PATIENCE_MS = 8000;
-const FAILED_KEEP_MS = 60 * 1000;
+/** A site that turns this reader away is left alone for a minute. One that was slow or down may be asked again sooner. */
+const REFUSED_KEEP_MS = 60 * 1000;
+const FAILED_KEEP_MS = 8 * 1000;
 const LARGEST = 6 * 1024 * 1024;
 
 class Refused extends Error {}
+/** The site hung up on this reader. That may be its way to turn programs away, so it counts as a refusal. */
+const HUNG_UP = new Set(["ECONNRESET", "UND_ERR_SOCKET", "EPIPE"]);
 
 /** The sentences that stand beside a rule: when to apply, what to bring, what happens if you go in, what changes on a day, and who needs a visa. */
 export function besides(country) {
@@ -86,7 +90,7 @@ export class OfficialPages {
     if (kept && (!kept.until || kept.until > this.now())) return kept.answer;
     const entry = { until: 0 };
     entry.answer = this.#open(key).then((answer) => {
-      entry.until = answer.state === "read" ? Date.parse(answer.checkedAt) + KEEP_MS : this.now() + FAILED_KEEP_MS;
+      entry.until = answer.state === "read" ? Date.parse(answer.checkedAt) + KEEP_MS : this.now() + (answer.refused ? REFUSED_KEEP_MS : FAILED_KEEP_MS);
       return answer;
     });
     this.#kept.set(key, entry);
@@ -108,8 +112,10 @@ export class OfficialPages {
       this.#good.set(key, answer);
       return answer;
     } catch (error) {
-      const why = error instanceof Refused ? error.message : error.name === "TimeoutError" ? "was too slow" : "did not answer";
-      return { source: key, state: "unread", why, tookMs: this.now() - began, last: this.#good.get(key) || null };
+      const code = error.cause?.code || "";
+      const refused = error instanceof Refused || HUNG_UP.has(code);
+      const why = error instanceof Refused ? error.message : refused ? "closed the connection" : error.name === "TimeoutError" ? "was too slow" : "did not answer";
+      return { source: key, state: "unread", why, ...(refused ? { refused } : {}), ...(code ? { code } : {}), tookMs: this.now() - began, last: this.#good.get(key) || null };
     }
   }
 
@@ -147,7 +153,7 @@ export function liveCheck(options) {
     if (request.method !== "GET" || !Object.hasOwn(options.country.sources, key)) return Response.json({ error: "Unknown page" }, { status: 404 });
     const answer = await pages.read(key);
     const age = answer.state === "read" ? (pages.now() - Date.parse(answer.checkedAt)) / 1000 : 0;
-    const share = answer.state === "read" ? Math.max(1, KEEP_MS / 1000 - age) : FAILED_KEEP_MS / 1000;
+    const share = answer.state === "read" ? Math.max(1, KEEP_MS / 1000 - age) : (answer.refused ? REFUSED_KEEP_MS : FAILED_KEEP_MS) / 1000;
     return Response.json(answer, { headers: { "Cache-Control": `public, max-age=0, s-maxage=${Math.floor(share)}`, "X-Content-Type-Options": "nosniff" } });
   };
 }

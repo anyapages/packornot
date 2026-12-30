@@ -64,7 +64,7 @@ try {
   await run("the opening trip with a keyboard", async () => {
     const page = await open({ opening: true, width: 320, height: 844,
       setup: (page) => page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] }) });
-    assert.equal(await page.text(".phone-route"), "London → Singapore → Sydney");
+    assert.equal(await page.text(".phone-route"), "Ava’s trip · London → Singapore → Sydney");
     assert.deepEqual(await page.evaluate('[...document.querySelectorAll("#bag[aria-hidden=false] li")].map(li => li.textContent)'), ["Painkillers", "Power bank"]);
     await axe(page, "opening");
     await page.tabTo(/^No$/);
@@ -86,20 +86,16 @@ try {
     await axe(page, "hotel");
     await page.tabTo(/^Check power bank$/);
     await page.press("Enter");
-    for (const [date, words] of [[/^31 Dec 2026$/, /approval of the operator/], [/^1 Jan 2027$/, /are forbidden/]]) {
-      assert.equal(await page.focused(), "Fly on 31 December or 1 January?");
-      await axe(page, "flight dates");
-      await page.tabTo(date);
-      await page.press("Enter");
-      assert.match(await page.focused(), /^Airline rule/);
+    assert.equal(await page.focused(), "Banned from 1 January");
+    await axe(page, "flight dates");
+    assert.match(await page.text(".two-days"), /31 Dec 2026\s+Needs airline approval[\s\S]*1 Jan 2027\s+Not allowed/);
+    for (const words of [/approval of the operator/, /are forbidden/]) {
       await page.tabTo(/^Official sentence$/);
       await page.press("Enter");
-      assert.match(await page.text(), words);
+      assert.match(await page.text(".two-days"), words);
       assert.equal(await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), true);
-      await axe(page, "airline sentence");
-      await page.tabTo(/^Dates$/);
-      await page.press("Enter");
     }
+    await axe(page, "airline sentences");
     await page.tabTo(/^Singapore$/);
     await page.press("Enter");
     assert.match(await page.focused(), /Approval needed to leave the airport/);
@@ -146,7 +142,7 @@ try {
     await page.waitFor(screen("bag"), "bag");
     await read(page, "4. Pack my bag");
     await axe(page, "bag");
-    await page.evaluate(`for (const [name, value] of [["to", "japan"], ["stop", "singapore"]]) { const box = document.querySelector("[name=" + name + "]"); box.value = value; box.dispatchEvent(new Event("change", { bubbles: true })); }`);
+    await page.evaluate(`for (const [name, value] of [["to", "japan"], ["stop", "singapore"], ["control", "transit"]]) { const box = document.querySelector("[name=" + name + "]"); box.value = value; box.dispatchEvent(new Event("change", { bubbles: true })); }`);
     for (const name of [/^Codeine/, /with amphetamine$/]) { await page.tabTo(name); await page.press(" "); }
     await page.tabTo(/^Check my bag$/);
     await page.press("Enter");
@@ -187,7 +183,7 @@ try {
     await page.waitFor(`(() => { const count = parseInt(document.querySelector(".count")?.innerText, 10); return count >= 3 && count < 40; })()`, "on its way");
     await axe(page, "around, on its way");
     for (let i = 0; i < 90 && !(await page.evaluate(`!!document.querySelector('${at("share")}')`)); i += 1) await new Promise((resolve) => setTimeout(resolve, 500));
-    assert.match(await page.focused(), /not allowed in \d+ of \d+ countries$/);
+    assert.match(await page.focused(), /not allowed in at least \d+ of \d+ countries$/);
     await axe(page, "around, the end");
   });
 

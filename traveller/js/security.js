@@ -3,7 +3,7 @@
 // official sentences are in airport-rules/liquids.json.
 
 /** Words that show the question is about the bag on the plane, and not only about a country. */
-const ON_BOARD = /\b(hand|carry|cabin|checked|check in|hold|security|onboard|on ?board|(the|a|my) (plane|flight|airplane|aeroplane)|tsa)\b/i;
+const ON_BOARD = /\b(hand|carry|cabin|checked|check in|hold|suitcase|security|onboard|on ?board|(the|a|my) (plane|flight|airplane|aeroplane)|tsa)\b/i;
 
 /** By the names used there: the words, the same in other writings, and `keep`, which leaves them for a desk too. The last ones count only `on board`. */
 const THINGS = [

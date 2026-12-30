@@ -1,3 +1,4 @@
+import { creditChoices } from "./model-status.js";
 import { privacy } from "./photo.js";
 // The check beside the scene: guess the one banned thing in the bag, then pack your own. Each check sends
 // one ordinary message through the assistant below, so the same agents and the same question
@@ -11,9 +12,10 @@ import { Around } from "./around.js";
 import { askBack, knownAnswer } from "./ask-back.js";
 import { fillBag } from "./bag-list.js";
 import { answersTo } from "./desk-answers.js";
+import { deskCardLink } from "./desk-card.js";
 import { button, node } from "./dom.js";
 import { kilometres } from "./earth.js";
-import { isOld, keep, throwAway } from "./keep.js";
+import { keep, throwAway } from "./keep.js";
 import { AIRLINE, bag, bankOn, cabin, leadTrip } from "./lead.js";
 import { arrangeOpening, answerSheet, sheetEvidence, watchPhone } from "./phone.js";
 import { quickChecks } from "./quick.js";
@@ -24,14 +26,14 @@ import { placeOrder } from "./places.js";
 import { pictures } from "./pictures.js";
 import { CARE, changes, resultOf, sentences } from "./result.js";
 import { RouteLine } from "./route-line.js";
-import { howMany, wattHours } from "./said.js";
+import { howMany, wattWords } from "./said.js";
 import { quiet, say } from "./say.js";
 import { Steps } from "./steps.js";
 import { recipient, deskName, draft, Talk } from "./talk.js";
 import { AI_TRIES, asSent, disclosure, DESKS, ITEMS, the, trip, USUAL_ITEMS } from "./trip.js";
 import { codesIn, nameCountries, visaCard } from "./visa.js";
 import { asOf, dayIn } from "./when.js";
-import { today } from "./words.js";
+import { day, today } from "./words.js";
 import { bannedIn, gameOf, isLink, readLink, riddle } from "./friend.js";
 import { flightDay } from "./remind.js";
 import { sendBag } from "./send.js";
@@ -73,23 +75,26 @@ function choice(label, name, options, chosen) {
 }
 
 function passThrough(title, animate) {
-  const before = "Can I take painkillers through ";
-  title.textContent = before + "Singapore?";
+  const before = "What can I pack ";
+  const final = "my trip";
+  title.textContent = before + "for " + final + "?";
   const motion = globalThis.matchMedia?.("(prefers-reduced-motion: no-preference)");
-  if (!animate || !motion?.matches || document.querySelector("dialog[open]")) return;
-
-  // Stack all variants in one cell so the tallest sets the height at any width.
-  const board = node("span", undefined, "passing");
-  const final = node("span", title.textContent);
+  if (!motion) return;
+  const line = node("span", undefined, "passing");
+  const board = node("span", undefined, "trip-calendar");
   board.append(final);
-  const frames = placeOrder(Math.random).map(name => {
-    const frame = node("span");
+  line.append("for ", board, "?");
+  title.replaceChildren(before, line);
+  if (!animate || !motion.matches || document.querySelector("dialog[open]")) return;
+
+  // Decorative sheets cover the static, accessible name without moving the sentence.
+  const frames = [...placeOrder(Math.random), final].map(name => {
+    const frame = node("span", undefined, "leaf");
     frame.setAttribute("aria-hidden", "true");
-    frame.dataset.headline = before + name + "?";
+    frame.dataset.headline = name;
     board.append(frame);
     return frame;
   });
-  title.replaceChildren(board);
   const events = new AbortController();
   const observer = new MutationObserver(() => {
     if (document.querySelector("dialog[open]") || document.body.dataset.screen !== "opening") finish();
@@ -105,13 +110,16 @@ function passThrough(title, animate) {
   for (const type of ["pointerdown", "click", "keydown", "input"]) document.addEventListener(type, finish, options);
   motion.addEventListener("change", finish, options);
   observer.observe(document.body, { subtree: true, childList: true, attributeFilter: ["open", "data-screen"] });
-  const delays = [110, 110, 110, 110, 110, 110, 120, 130, 150, 180, 230, 330, 480, 520];
+  document.addEventListener("visibilitychange", finish, options);
   let index = 0;
   function next() {
-    if (index) frames[index - 1].classList.remove("current");
     if (index === frames.length) return finish();
+    // Keep the previous sheet underneath until the new one has folded down.
+    if (index > 1) frames[index - 2].classList.remove("under");
+    if (index) frames[index - 1].classList.replace("current", "under");
     frames[index].classList.add("current");
-    timer = setTimeout(next, delays[index++]);
+    index++;
+    timer = setTimeout(next, index === frames.length - 1 ? 500 : 345);
   }
   board.dataset.moving = "";
   next();
@@ -205,18 +213,15 @@ class Check {
     });
     const demo = node("a", "Leaving the airport?", "plain");
     demo.href = "/?demo=hotel";
-    const another = document.querySelector("#another").content.cloneNode(true);
-    const gum = another.querySelector(".gum");
-    if (gum && isOld(gum.dataset.checked)) gum.querySelector("summary").after(node("p", "Check again before you fly", "next-step"));
     const more = node("div", undefined, "quick-links");
     const shortcuts = quickChecks(this, choice, more);
     more.append(Object.assign(node("a", "Can my power bank fly?", "plain"), { href: "#power-bank" }), demo);
     const fold = node("details", undefined, "gum");
-    fold.append(node("summary", "Another one"), more, another);
+    fold.append(node("summary", "More questions"), more);
     this.show([
-      node("p", "London Heathrow → Singapore → Sydney", "itinerary"),
-      node("p", "Ava’s painkillers contain a controlled substance. She stays in the transit zone. Does she need approval?", "wide-question"),
-      node("p", "She stays inside the airport. Does she need approval?", "phone-question"),
+      node("p", "Ava’s trip · London Heathrow → Singapore → Sydney", "itinerary"),
+      node("p", "Ava has painkillers containing codeine. Does she need approval if she stays in the transit zone?", "wide-question"),
+      node("p", "Ava has codeine. Does she need approval in transit?", "phone-question"),
       Object.assign(row(guess("No", false), guess("Yes", true)), { role: "group", ariaLabel: "Does Ava need approval?" }),
       shortcuts, fold,
     ], { focus: false, screen: "opening" });
@@ -233,18 +238,22 @@ class Check {
     const changed = hotel && settled(before) && settled(singapore) && before.verdict !== singapore.verdict;
     const scored = !hotel && settled(singapore) && singapore.verdict === "fine" && /do not need approval/i.test(singapore.words);
     const title = changed ? "Singapore changed its answer" : hotel ? "One night in Singapore"
-      : scored ? (this.approval ? "No approval needed in transit" : "You got it. No approval needed in transit")
+      : scored ? (this.approval ? "Not this time. No approval needed in transit" : "You got it. No approval needed in transit")
       : "In the Singapore transit zone";
     const reply = (desk, answer) => answer?.label || (this.steps[desk] ? "No reply" : "Not asked");
     // The last arrival may be Sydney. Keep the bag beside the Singapore question in sync.
     this.scene?.show(singapore ? [singapore] : []);
-    this.nameTags(singapore ? [singapore] : []);
+    // The words beside the picture say the answer, so its label only names the thing.
+    this.tag(singapore ? { codeine: { text: bag.codeine.text, tone: singapore.verdict } } : {});
+    // An answer from a saved check says so wherever it is given, with its day.
+    const savedOn = settled(australia) && !australia.live && australia.checkedAt ? day(australia.checkedAt).replace(/ \d{4}$/, "") : "";
     const parts = [
       node("h2", title), ...this.script(),
-      ...(changed ? [node("p", `Singapore went from “${before.label}” to “${singapore.label}” when Ava left the airport.${settled(australia) ? " Australia’s answer stayed the same." : australia ? " Australia still needs checking." : ""}`, "itinerary")] : []),
+      ...(changed ? [node("p", `Singapore went from “${before.label}” to “${singapore.label}” when Ava left the airport.${settled(australia) ? ` Australia’s answer stayed the same${savedOn && `, from our check of ${savedOn}`}.` : australia ? " Australia still needs checking." : ""}`, "itinerary")] : []),
       ...(singapore?.verdict === "permission" && singapore.apply?.days === 14 && singapore.apply.words
         ? [node("p", "Apply to Singapore’s Health Sciences Authority at least 2 weeks before arrival.", "next-step")] : []),
-      node("h3", `${singapore ? "Your agent asked " : ""}Singapore’s desk · ${reply("singapore", singapore)}`),
+      // The heading or the line above already gives the answer, so it is not said twice.
+      node("h3", scored || changed ? "Your agent asked Singapore’s desk" : `${singapore ? "Your agent asked " : ""}Singapore’s desk · ${reply("singapore", singapore)}`),
     ];
     if (singapore && !settled(singapore)) parts.push(...whole(singapore, this.answers.singapore.contact, "", "Singapore"));
     else if (singapore) {
@@ -254,7 +263,8 @@ class Check {
       parts.push(dates(singapore));
       if (singapore.note) parts.push(node("p", singapore.note, "note"));
     } else parts.push(node("p", "We can’t tell whether you can carry it through Singapore."));
-    if (settled(singapore)) sheetEvidence(parts, singapore, hotel);
+    if (settled(singapore)) sheetEvidence(parts, singapore, hotel, scored);
+    if (changed) this.oldSentence(parts, before.words);
     if (!hotel) parts.push(row(button("Leave the airport", "primary", () => {
       this.layoverJournal = this.journal("Earlier requests to Singapore and Australia");
       trip.visit = "enter";
@@ -266,54 +276,58 @@ class Check {
     const destination = node("details", undefined, "journal");
     const papers = "prescription or letter from your doctor";
     const sydney = australia?.verdict === "papers" && australia.words?.includes(papers)
-      ? `Sydney · ${papers}` : reply("australia", australia);
+      ? savedOn ? `Bring your prescription or letter from your doctor. From our check of ${savedOn}.` : `Sydney · ${papers}` : reply("australia", australia);
     destination.append(node("summary", `Australia’s desk${hotel && settled(australia) ? " (unchanged)" : ""} · ${sydney}`));
     if (australia) destination.append(...whole(australia, this.answers.australia.contact, "", "Australia"));
     else destination.append(node("p", "Sydney entry is still unconfirmed."));
     parts.push(destination);
-    if (changed) {
-      const earlier = node("details", undefined, "journal");
-      earlier.append(node("summary", "Singapore’s earlier sentence"), ...whole(before, this.before.singapore.contact, "", "Singapore", true));
-      parts.push(earlier);
-    }
-    parts.push(button("Check my bag", "primary explore", () => this.explore()),
+    parts.push(button("Check my bag", `${hotel ? "primary" : "quiet"} explore`, () => this.explore()),
       ...this.journal("See the agent requests and replies"), ...(hotel ? this.layoverJournal : []));
     this.show(parts, { screen: "answer" });
   }
 
-  bankDates() {
-    this.tag();
-    const choose = (label, day) => button(label, "quiet", () => this.bankAnswer(label, bankOn(day)));
-    this.show([
-      node("h2", "Fly on 31 December or 1 January?"),
-      node("p", cabin),
-      row(choose("31 Dec 2026", "2026-12-31"), choose("1 Jan 2027", "2027-01-01")),
-      button("Singapore", "plain", () => this.tripAnswer()),
-    ], { screen: "answer" });
+  /** The sentence from before the hotel, to take to Singapore's own site. Only a press opens it. */
+  oldSentence(parts, words) {
+    const href = deskCardLink(DESKS.singapore.origin, trip.request({ ...trip.desks[0], visit: "transit" }), words);
+    if (!href) return;
+    const box = node("section", undefined, "old-sentence");
+    const link = Object.assign(node("a", "Try it on Singapore’s site"), { href, target: "_blank", rel: "noopener noreferrer" });
+    box.append(node("p", "Ava still has Singapore’s old sentence."), link,
+      node("p", "Opens Singapore’s desk with codeine, “only in the airport” and that sentence. Not her name, passport or route.", "note"));
+    // On a phone the sentence that applies now comes first.
+    const at = parts.findIndex((part) => part.matches("h3"));
+    parts.splice(at < 0 ? parts.findIndex((part) => part.matches(".source")) + 1 : at, 0, box);
   }
 
-  bankAnswer(label, answer, official = false) {
-    const parts = [node("h2", `Airline rule, ${label}`)];
-    if (official) {
-      parts[0].textContent = label.replaceAll(" ", "-");
-      const link = node("a");
-      link.ariaLabel = "IATA, " + label;
-      link.title = "IATA";
-      link.innerHTML = '<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 5H4v15h15v-6M11 13 21 3M13 3h8v8"/></svg>';
-      link.href = answer.url;
-      const rule = Object.values(AIRLINE.changes).find(one => one.words === answer.words);
-      parts.push(node("blockquote", answer.words), link);
-      if (rule) parts.push(...airportButton(`Can I carry a 111 Wh power bank on ${label}?`,
-        [{ ...rule, source: AIRLINE.sources[rule.source].name, url: answer.url, checkedAt: AIRLINE.checked[rule.source] }]));
-    } else {
-      const words = answer.words || "";
-      const meaning = /approval of the operator/i.test(words) ? "On 31 December 2026, this 111 Wh power bank needs airline approval."
-        : /are forbidden/i.test(words) ? "On 1 January 2027, the airline rule forbids this 111 Wh power bank." : answer.text;
-      parts.push(node("p", meaning));
-      if (answer.words) parts.push(button("Official sentence", "quiet", () => this.bankAnswer(label, answer, true)));
-    }
-    parts.push(button("Dates", "plain", () => this.bankDates()));
-    this.show(parts, { screen: "answer" });
+  /** The same power bank on two days, side by side. The words come from the saved airline rule. */
+  bankDates() {
+    this.tag();
+    const days = [["31 Dec 2026", "2026-12-31"], ["1 Jan 2027", "2027-01-01"]].map(([label, date]) => ({ label, ...bankOn(date) }));
+    const forbidden = ({ words = "" }) => /are forbidden/i.test(words);
+    const verdict = (answer) => (forbidden(answer) ? "Not allowed" : /approval of the operator/i.test(answer.words || "") ? "Needs airline approval" : answer.text);
+    const columns = node("div", undefined, "two-days");
+    columns.append(...days.map((answer) => {
+      const column = node("section");
+      column.append(node("h3", answer.label), node("p", verdict(answer), "outcome"));
+      if (forbidden(answer)) column.dataset.verdict = "no";
+      if (answer.words) {
+        const [key, rule] = Object.entries(AIRLINE.changes).find(([, one]) => one.words === answer.words);
+        const proof = node("details", undefined, "said");
+        const link = node("a", "Read the IATA page");
+        Object.assign(link, { href: answer.url, target: "_blank", rel: "noopener", ariaLabel: `Read the IATA page, ${answer.label}` });
+        proof.dataset.rule = key;
+        proof.append(node("summary", "Official sentence"), node("blockquote", answer.words), link,
+          ...airportButton(`Can I carry a 111 Wh power bank on ${answer.label}?`,
+            [{ ...rule, source: AIRLINE.sources[rule.source].name, url: answer.url, checkedAt: AIRLINE.checked[rule.source] }]));
+        column.append(proof);
+      }
+      return column;
+    }));
+    this.show([
+      node("h2", forbidden(days[1]) && !forbidden(days[0]) ? "Banned from 1 January" : "Two dates, two checks"),
+      node("p", cabin), columns,
+      button("Singapore", "plain", () => this.tripAnswer()),
+    ], { screen: "answer" });
   }
 
   /** A friend sent this bag. Our last check says whether there is anything in it to guess. */
@@ -647,7 +661,7 @@ class Check {
       const opening = document.body.hasAttribute("data-opening");
       const address = opening
         ? `London Heathrow → Singapore → Sydney. ${this.next === "hotel" ? "Only Singapore needs a new question." : "Ava’s agent asks two websites, Singapore and Australia."} She must say yes before it asks ${place}’s desk.`
-        : `${recipient(desk)} This is all your agent sends.`;
+        : `${recipient(desk)} Only the words below are sent.`;
       const typed = !opening && this.typedNames?.length ? [node("p", `You typed “${this.typedNames.join("”, “")}”. Check the active ingredients on the packet.`)] : [];
       this.show([node("h2", `Shall I ask ${place}${once ? " again" : ""}?`), ...typed, node("p", disclosure(desk, this.sending, opening ? bag : null), "disclosure"), node("p", `${once ? why : ""}${address}`, "recipient"), draft(this.sending), ...this.about(part), row(yes, no)], { screen: "consent" });
     });
@@ -682,6 +696,11 @@ class Check {
     // The page's own code compares what was asked with what came back, once for each check. A
     // model may leave something out, ask for the wrong kind of visit, or never ask at all.
     const short = this.asks.filter(({ desk }) => !this.refused.has(desk) && (this.missing(desk).length || this.noEntry(this.asks.find((entry) => entry.desk === desk))));
+    if (this.engine.credit) {
+      const choices = creditChoices(this.engine, () => this.run(this.next, { again: this.again, back: this.back }));
+      this.show([node("h2", this.engine.credit.message), choices], { screen: "answer" });
+      return;
+    }
     if (short.length && this.trouble) { this.showTrouble(this.trouble); return; }
     // A desk whose site could not be reached is not asked a second time by itself. The traveller can.
     const reached = short.filter(({ desk }) => !silent.has(desk));
@@ -773,7 +792,7 @@ class Check {
         node("p", "With web search on, a different assistant said yes once in 15. Asked on 26 December 2026, about gum bought abroad for personal use. “Yes” includes “yes, with papers”.", "note"));
       return box;
     }
-    const line = node("p", `Why ask, and not guess? ${AI_TRIES.model}, answering from memory on ${AI_TRIES.asked}, said ${AI_TRIES.allowed} times out of ${AI_TRIES.times} that this patch was allowed. It had no web access. See the desk’s check date above. `);
+    const line = node("p", `Why ask, and not guess? One widely used AI model, answering from memory on ${AI_TRIES.asked}, said ${AI_TRIES.allowed} times out of ${AI_TRIES.times} that this patch was allowed. It had no web access. See the desk’s check date above. `);
     return line;
   }
 
@@ -848,10 +867,12 @@ class Check {
    * One whole question: these things, straight to that country.
    * :param stop: The country of the airport they change in. :param sentence: The words it was typed in.
    */
-  ask({ items, to, airport, airportOnly = false, names = [], ingredients = [], from = "", stop = "", visit = "transit", sentence = "", things = [] }) {
+  ask({ items, to, airport, airportOnly = false, names = [], ingredients = [], from = "", stop = "", visit = "", sentence = "", things = [] }) {
+    // Nobody has said if this stop leads through passport control. The form asks, and nothing is assumed.
+    if (stop && !["transit", "enter"].includes(visit)) return this.showBag({ to, from, stop, items, sentence, things });
     this.world.close();
     this.leave(from);
-    this.own({ items, to, stop, visit, airportOnly, ...(airport ? { from: airport } : {}) });
+    this.own({ items, to, stop, visit: visit || "transit", airportOnly, ...(airport ? { from: airport } : {}) });
     this.packed = items;
     this.forget();
     this.sentence = sentence;
@@ -863,8 +884,8 @@ class Check {
     this.things = things;
     trip.said = dayIn(sentence);
     // "Three 120 Wh power banks" has said two things the rule depends on, so they go with the question.
-    const [wh, banks] = items.includes("power-bank") ? [wattHours(sentence), howMany(sentence, ["power bank", "powerbank"])] : [];
-    const bank = [...(wh ? [`${Math.round(wh)} Wh`] : []), ...(banks > 1 ? [`${banks} power banks`] : [])];
+    const [wh, banks] = items.includes("power-bank") ? [wattWords(sentence), howMany(sentence, ["power bank", "powerbank", "portable charger", "battery pack", "external battery"])] : [];
+    const bank = [...(wh ? [wh] : []), ...(banks > 1 ? [`${banks} power banks`] : [])];
     if (bank.length) for (const { desk } of trip.desks) (trip.told[desk] ||= {})["power-bank"] = bank;
     this.asks = trip.desks;
     this.scene?.setRoute(this.route(), 0);
@@ -950,10 +971,13 @@ class Check {
   }
 
   /** :param to: The desk of the country to fly to, when it was already chosen. :param items: Things to add to the bag. :param things: What was asked about security. */
-  showBag({ to = "", airportOnly = false, from = "", stop = "", items: more = [], show = "", sentence = "", things = [], confirmedWh = null, photo = false } = {}) {
+  showBag({ to = "", airportOnly = false, from = "", stop = "", visit = "", items: more = [], show = "", sentence = "", things = [], confirmedWh = null, photo = false } = {}) {
     this.world.close();
     this.leave(from);
-    this.own({ airportOnly, ...(to ? { to } : {}), stop: stop || (this.example || to || trip.to !== this.line?.to.value ? "" : trip.stop) });
+    const at = stop || (this.example || to || trip.to !== this.line?.to.value ? "" : trip.stop);
+    // Nobody has said yet whether a new stop leads through passport control.
+    const passing = stop ? visit : at ? trip.visit : "";
+    this.own({ airportOnly, ...(to ? { to } : {}), stop: at, visit: passing || "transit" });
     this.photoRun = null;
     this.packed = [...new Set([...this.packed, ...more])];
     const form = node("form");
@@ -963,7 +987,13 @@ class Check {
     if (airportOnly) trail.append(transitNote);
     const desks = Object.entries(DESKS);
     const stops = desks.map(([id, { city, place }]) => [id, city === place ? place : `${place}, ${city}`]);
-    trail.append(choice("Changing in", "stop", [["", "No change"], ...stops], trip.stop));
+    trail.append(choice("Changing planes in", "stop", [["", "No change"], ...stops], trip.stop));
+    const control = choice("Passport control there?", "control", [["", "Choose"], ["transit", "No, I stay before it"], ["enter", "Yes, I go through it"]], passing);
+    const through = control.querySelector("select");
+    const help = node("p", "Picking up a bag, having two tickets or sleeping at a hotel can take you through it. Not sure? Ask your airline.", "note");
+    help.id = "control-help";
+    through.setAttribute("aria-describedby", help.id);
+    trail.append(control, help);
     const flight = node("label", "Flying on");
     const date = Object.assign(node("input"), { type: "date", name: "day", min: today(), value: trip.day });
     date.addEventListener("change", () => { trip.day = date.value; });
@@ -980,7 +1010,7 @@ class Check {
       trail.append(carrying);
     }
     const items = node("fieldset", undefined, "items");
-    items.append(node("legend", "In your bag"));
+    items.append(node("legend", "Tick what is in your bag"));
     const rest = node("details", undefined, "more");
     rest.append(node("summary", `${ITEMS.length - USUAL_ITEMS} more things`));
     rest.open = this.packed.some((id) => ITEMS.findIndex((item) => item.id === id) >= USUAL_ITEMS);
@@ -1012,7 +1042,9 @@ class Check {
       this.line?.take();
       trip.airportOnly = airportOnly && trip.to === to;
       transitNote.textContent = trip.airportOnly ? `Changing planes only in ${the(to)}.` : "";
-      Object.assign(trip, { stop: change.value === trip.to ? "" : change.value, visit: "transit" });
+      Object.assign(trip, { stop: change.value === trip.to ? "" : change.value, visit: through.value || "transit" });
+      control.hidden = help.hidden = !trip.stop;
+      through.required = Boolean(trip.stop);
       trip.start();
       for (const option of change.options) option.disabled = option.value === trip.to;
       change.value = trip.stop;
@@ -1022,7 +1054,8 @@ class Check {
       liquids.replaceChildren(liquidsCard({ out: places.slice(0, -1), home: places.at(-1), to: trip.to, things, kind: this.kind, ml, onSize: show === "liquids" ? value => { ml = value; } : null }));
     };
     items.addEventListener("change", pack);
-    change.addEventListener("change", () => this.reroute());
+    change.addEventListener("change", () => { through.value = ""; this.reroute(); });
+    through.addEventListener("change", () => this.reroute());
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (photo && show === "liquids" && !this.packed.length) return liquids.scrollIntoView({ block: "center" });
@@ -1079,7 +1112,7 @@ class Check {
   showResult() {
     const places = this.route();
     const legs = places.slice(1).map((place, i) => `${i ? "then " : `${places[0].city} to `}${place.city}, ${(Math.round(kilometres(places[i], place) / 10) * 10).toLocaleString("en-GB")} km`);
-    const waits = trip.stop ? ` You ${trip.visit === "transit" ? "stay in the airport" : "go into the city"} in ${DESKS[trip.stop].city}.` : "";
+    const waits = trip.stop ? ` You ${trip.visit === "transit" ? "stay in the airport" : "go through passport control"} in ${DESKS[trip.stop].city}.` : "";
     const stops = trip.desks.map((entry) => ({ ...entry, asked: this.agreed.has(entry.desk), answer: this.answers[entry.desk] || null }));
     const cancelled = this.next === "again" && stops[0].answer ? { changes: changes(stops[0], this.before) } : null;
     const liquids = {

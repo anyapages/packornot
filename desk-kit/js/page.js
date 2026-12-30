@@ -5,6 +5,16 @@ import { checkPages } from "./live-check.js";
 import { RULES, SAVED } from "./rules.js";
 import { answer, pagesFor } from "./rules-desk.js";
 
+/** A card after the # leaves the address at once. The rest of this page does not wait for it. */
+function takeCard() {
+  const { hash } = location;
+  if (!hash.startsWith("#card=")) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  import("./card-check.js").then(({ openCard }) => openCard(hash));
+}
+takeCard();
+addEventListener("hashchange", takeCard);
+
 const list = document.querySelector("#rules");
 const ids = RULES.items.map((item) => item.id);
 const visits = [["enter", "Going through immigration"], ["transit", "Staying in the airport"]];

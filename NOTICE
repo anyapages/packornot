@@ -31,10 +31,9 @@ This repository includes third-party code under the Apache License 2.0:
 
 Contains public sector information licensed under the Open Government Licence v3.0.
 
-Short quotations appear with a link to each page. They come from the Health Sciences Authority
-of Singapore, the Narcotics Control Department and Customs of Japan, the Thai Food and Drug
-Administration, the Royal Thai Embassy in London, the UAE Embassy in Washington, the Government
-of Canada and the UK Foreign Office. These sites are not made or approved by any of them.
+Short quotations appear with a link to each page. They come from the official pages named in
+countries/, entry-rules/, airline-rules/ and airport-rules/. None of those bodies made or
+approved this project.
 
 For the checks only, not part of any site: tests/axe/ is axe-core 4.14.1 by Deque Systems,
 Mozilla Public License 2.0, unchanged. Licence in tests/axe/LICENSE.

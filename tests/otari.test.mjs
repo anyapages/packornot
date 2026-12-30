@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { OtariConnect } from "../vendor/agentify-website/runtime/otari-connect.js";
 import { TraceBus } from "../vendor/agentify-website/runtime/trace.js";
 import { LlmClient } from "../vendor/agentify-website/runtime/llm.js";
-import { showModelStatus } from "../traveller/js/model-status.js";
+import { creditNotice, showModelStatus } from "../traveller/js/model-status.js";
 
 function storage() {
   const data = new Map();
@@ -90,4 +90,18 @@ for (const region of ["us", "eu"]) test(`Otari ${region} decline, return and rep
   const holding = store => [...store.data].filter(([,v]) => v.includes(key)).map(([k]) => k).sort();
   assert.deepEqual(holding(localStorage), ["nsweb-byok-profiles-v1"]);
   assert.deepEqual(holding(sessionStorage), ["nsweb-byok-key", "nsweb-byok-tab-key"]);
+});
+
+test("Only a completed 402 shows credit choices and only Otari gets an account link", () => {
+  const call = { kind: "model_call", phase: "end", httpStatus: 402 };
+  for (const base of [OtariConnect.ROUTER, OtariConnect.EU_ROUTER]) {
+    const endpoint = base + "/chat/completions";
+    assert.deepEqual(creditNotice({ ...call, endpoint }, OtariConnect), {
+      message: "Your Otari account has no credit yet.", url: "https://otari.ai/dashboard#/keys",
+    });
+  }
+  assert.deepEqual(creditNotice({ ...call, endpoint: "https://other.test/chat/completions" }, OtariConnect),
+    { message: "Your provider account has no credit yet.", url: null });
+  assert.equal(creditNotice({ ...call, httpStatus: 429 }, OtariConnect), null);
+  assert.equal(creditNotice({ ...call, phase: "update" }, OtariConnect), null);
 });

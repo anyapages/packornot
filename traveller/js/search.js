@@ -1,17 +1,21 @@
 // The one field at the top: a country, a medicine, or a whole question. Matches come up as you
 // type. A close spelling is asked about, never assumed, and no match gives one next step.
+import { visitIn } from "./passage.js";
+import { plainSizes } from "./said.js";
 import { LIQUIDS_ABROAD, VISA_ABROAD } from "./abroad.js";
 import { LIQUIDS } from "./airport-rules.js";
 import { VISA } from "./desks.js";
 import { packingQuestion } from "./packing.js";
 import { node } from "./dom.js";
 import { asTyped, carried, find, makeIndex, medical, plain, UNSPACED } from "./find.js";
+import { inEnglish } from "./tongues.js";
 import { handSize, inHold, liquid, nextQuestion, ordinary, uncertainCodeine } from "./bag-questions.js";
 import { category, classOf, clash, medicineQuestion, itemParts, noteOnly } from "./kinds.js";
 import { groups, packetNames } from "./item-names.js";
 import { showKinds } from "./kind-options.js";
 import { atSecurity, departure } from "./security.js";
 import { DESKS, ITEMS, the } from "./trip.js";
+import { tripWords, withTo } from "./trip-words.js";
 
 const MOST = 7;
 /** Shown before anything is typed. */
@@ -22,9 +26,11 @@ const WIDELY = ["mexico", "thailand", "japan", "singapore", "united_kingdom", "u
 const THIS = /\b(this|these|that|it|them|(my|this) (bag|suitcase|case))\b/i;
 /** What an airport counts as a liquid. No desk rules on these, the airport does. */
 const LIQUID = liquid;
-const ABOUT_VISA = /\b(visas?|passports?)\b/i;
+const ABOUT_VISA = /\b(visas?|passports?(?! ?(?:controls?|checks?|desks?|inspections?|gates?|counters?|queues?|lines?)))\b/i;
 /** What may go on a plane is also up to the country it takes off in. */
 const ON_THE_PLANE = ["power-bank"];
+/** Airport security has a rule about these in a checked bag too. */
+const CABIN_ONLY = ["battery", "vape"];
 /** Words around a liquid that are no things of their own. */
 const AROUND_LIQUID = /^(full|size|sized|tubes?|bottles?|jars?|packs?|pots?|big|large|small|cabin|half|empty|used|pumped|ounces?|oz|litres?|liters?|ltr|label|flammable|uht|whole|baby|toddler|infant|\d+\w*)$/i;
 const packetGroups = new Set(["paracetamol-brand", ...Object.values(groups)]);
@@ -85,7 +91,28 @@ export class Search {
     const input = this.box.value;
     await this.load();
     if (input !== this.box.value) return;
-    const text = carried(input, this.index);
+    // Chinese, Japanese and Thai names are matched as they are. The other languages are put into plain English first.
+    const read = UNSPACED.test(input) ? input : inEnglish(input).replace(/\bunread-/g, "")
+      // "50 ml on the label, shampoo bottle" is a 50 ml shampoo bottle.
+      .replace(/(\d ?ml) (?:right |written |printed )?on (?:the|its|my) label[,;.] (?=(?:an? |my |the )?(?:\p{L}+ )?(?:bottle|tube|jar|container)\b)/giu, "$1 ");
+    const about = tripWords(read);
+    this.offer(read, about);
+    if (about.unboxed) this.told.append(this.told.textContent ? " " : "", "Some countries ask for the original box.");
+  }
+
+  /** Does a word belong to a thing or a place we know? Then it says nothing about passport control. */
+  understood(word) {
+    this.words ||= new Set([...this.index.flatMap(({ names }) => names), ...[...this.check.airports.values()].map(({ city }) => city)].flatMap((name) => plain(name).split(" ")));
+    return this.words.has(word) || this.words.has(word.replace(/s$/, ""));
+  }
+
+  /** Do plain words say that they stay before passport control? */
+  stays(input) { return visitIn(input, (word) => this.understood(word)) === "transit"; }
+
+  offer(input, about) {
+    // Read from what was typed: the trip words are taken out of the text below.
+    this.settled = !about.city && !about.separate && this.stays(input);
+    const text = withTo(carried(about.text, this.index), this.index);
     if (!text && input.trim()) {
       this.unheld = "";
       this.show([]);
@@ -94,6 +121,8 @@ export class Search {
     }
     const { things, rest } = atSecurity(text);
     const found = find(rest, this.index);
+    // Changing planes can still lead through passport control, so a stop is asked about unless plain words settle it.
+    if (found.via && !this.settled) found.clarify = true;
     if (packingQuestion(text) || ordinary.test(text)) {
       // "Tablets" can be medicine, "handbag" can just describe where something is packed.
       const reject = new Set();
@@ -133,8 +162,10 @@ export class Search {
     if (destination && !destination.desk && !this.aboutVisa(text) && found.countries.length <= 1) {
       this.unheld = "";
       document.body.removeAttribute("data-unknown");
-      this.show([this.country(destination)]);
-      this.told.textContent = destination.name + " is outside our 40 country desks.";
+      // Airport security where they take off can still have a rule, whatever the destination is.
+      const security = things.length > 0 && !medicineQuestion(text);
+      this.show([...(security ? [this.liquids(found, things)] : []), this.country(destination)]);
+      this.told.textContent = destination.name + " is outside our 40 country desks." + (security ? " We can still show airport security rules." : "");
       return;
     }
     if (uncertainCodeine(text)) found.items = found.items.filter(item => item.id !== "codeine");
@@ -143,7 +174,7 @@ export class Search {
       if (/^(?:pens?|shoes?|headphones?)$/i.test(text.trim())) found.hits = [];
     }
     const medicine = !things.length && medicineQuestion(text);
-    const wet = !inHold(text) && !medicine && (things.length > 0 || LIQUID.test(text) || holds(text, LIQUIDS_ABROAD));
+    const wet = !medicine && (things.some(id => CABIN_ONLY.includes(id)) || !inHold(text) && (things.length > 0 || LIQUID.test(text) || holds(text, LIQUIDS_ABROAD)));
     const sized = !wet && !medicine && !found.items.length && handSize(text);
     const unknown = found.unknown.filter(word => !found.items.length || !/^(?:x\d+|original|pharmacy|script|copy|bottle|tabs?|gave|alone|pls|pocket|handbag)$/i.test(word)).filter((word) => !wet || !(LIQUID.test(word) || AROUND_LIQUID.test(word))).map((word) => asTyped(text, word));
     // A thing nobody here holds a rule for is named again on the next screen, so it is never just dropped.
@@ -167,7 +198,7 @@ export class Search {
       return this.unknownItem(name, places);
     }
     if (!visa && (multiple || found.airportsOnly || found.clarify) && !found.vague.length && !parts.some(clash) && (!wet || found.items.length)) {
-      return this.routes(found, text, unknown, wet ? things : []);
+      return this.routes(found, text, unknown, wet ? things : [], about.separate);
     }
     const shortItem = destination && /^(?:[a-z]{1,2})\s+(?:to|into)\s/i.test(text.trim());
     const nothing = Boolean(text.trim()) && !wet && !found.hits.length && !found.items.length && !found.near.length && !found.vague.length && !(VISA && this.aboutVisa(text)) && (shortItem || unknown.length > 0 || !found.countries.length || category(text) || /\btablets?\b/i.test(text));
@@ -225,7 +256,7 @@ export class Search {
       + (missing.length ? ` We have no desk for ${list(missing)}.` : "");
   }
 
-  routes({ countries, from, via, airportsOnly, clarify, matched, items }, text, unknown, things) {
+  routes({ countries, from, via, airportsOnly, clarify, matched, items }, text, unknown, things, separate = false) {
     const options = countries.flatMap(place => {
       if (!place.desk) return [this.country(place)];
       const airportOnly = airportsOnly?.includes(place.id);
@@ -240,7 +271,7 @@ export class Search {
     document.body.toggleAttribute("data-unknown", choose);
     this.show(options.map(option => ({ ...option, pick: choose })), { unknown });
     const missing = countries.filter(place => !place.desk).map(place => place.name);
-    const question = clarify ? "Will you stay in the airport or enter the country?" : choose ? "Which country should we check first?" : "";
+    const question = clarify ? (separate ? "Ask your airlines if you must go through passport control. " : "") + "Will you stay in the airport or enter the country?" : choose ? "Which country should we check first?" : "";
     this.told.textContent = [question, missing.length ? `We have no desk for ${list(missing)}.` : "", this.told.textContent].filter(Boolean).join(" ");
   }
 
@@ -258,11 +289,11 @@ export class Search {
   /** :param things: What airport security has a rule of its own for, such as a snow globe. */
   liquids({ items = [], countries: [country], from, via, airport }, things, sentence = this.box.value) {
     const text = things.length ? `${list(things.map((id) => LIQUIDS.things[id].name))} at security` : "Liquids at departure";
-    const kind = inHold(sentence) ? "checked" : /\bhandbag\b/i.test(sentence) ? "handbag" : /\b(?:carry[ -]on|cabin|hand luggage)\b/i.test(sentence) ? "cabin" : "";
+    const kind = inHold(sentence) ? "checked" : /\bhandbag\b/i.test(sentence) ? "handbag" : /\b(?:carry[ -]on|cabin|hand luggage)\b/i.test(sentence) || things.length ? "cabin" : "";
     return { text, note: "Departure airport security", go: () => {
       if (kind) this.check.chooseBag(kind);
       if (airport && this.check.line) this.check.line.from.value = airport.code;
-      this.check.showBag({ ...(country?.desk ? { to: country.desk } : {}), from: airport?.country || from?.id, stop: via?.desk, items: items.map(({ id }) => id), show: "liquids", sentence, things });
+      this.check.showBag({ ...(country?.desk ? { to: country.desk } : {}), from: airport?.country || from?.id, stop: via?.desk, items: items.map(({ id }) => id), show: "liquids", sentence: plainSizes(sentence, (word) => this.understood(word)), things });
     } };
   }
 
@@ -276,7 +307,9 @@ export class Search {
   }
 
   /** A whole question in one press. It still asks before it contacts anyone. */
-  whole(items, country, sentence = "", { from, stop, things, airport, visit = "transit", airportOnly = false, matched = [] } = {}) {
+  whole(items, country, sentence = "", { from, stop, things, airport, visit = "", airportOnly = false, matched = [] } = {}) {
+    // A battery size goes along only when every word around it is understood.
+    const plainly = plainSizes(sentence, (word) => this.understood(word));
     const by = stop && stop !== country.desk ? stop : "";
     const exact = matched.length ? matched : items.filter(item => item.names.includes(plain(sentence))).map(item => ({ id: item.id, name: plain(sentence) }));
     const named = exact.filter(match => packetGroups.has(match.id) && items.some(item => item.id === match.id));
@@ -287,9 +320,9 @@ export class Search {
       const alias = named.find(match => match.id === item.id);
       return alias ? asTyped(sentence, alias.name) : item.name;
     });
-    const route = by ? `, ${visit === "transit" ? "changing in" : "entering"} ${the(by)}` : "";
+    const route = by ? `, ${visit === "enter" ? "entering" : "changing in"} ${the(by)}` : "";
     const text = `${list(labels)} ${airportOnly ? "in transit through" : "to"} ${the(country.desk)}${route}`;
-    return { text, note: by ? "Ask both sites" : "Ask its site", sure: true, go: () => this.check.ask({ items: items.map(({ id }) => id), to: country.desk, airport, from, stop: by, visit, airportOnly, names, ingredients, sentence, things }) };
+    return { text, note: by ? "Ask both sites" : "Ask its site", sure: true, go: () => this.check.ask({ items: items.map(({ id }) => id), to: country.desk, airport, from, stop: by, visit, airportOnly, names, ingredients, sentence: plainly, things }) };
   }
 
   /** Things without a country: the desks that have a rule for the first of them, to choose from. Nothing is chosen for the traveller. */
@@ -317,7 +350,7 @@ export class Search {
   }
 
   offers({ hits, matched, items: named, countries, near, vague, from, via, things, asks, airport }, sentence) {
-    const by = { matched, from: from?.id, stop: via?.desk, things, airport: airport?.code };
+    const by = { matched, from: from?.id, stop: via?.desk, visit: via && this.settled ? "transit" : "", things, airport: airport?.code };
     const packed = this.check.packed.map((id) => this.index.find((entry) => entry.kind === "item" && entry.id === id));
     const items = !named.length && !near.length && countries.length && THIS.test(sentence) ? packed : named;
     if (hits.length) {

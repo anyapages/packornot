@@ -14,6 +14,7 @@
     "ddc": {"name": "Thai Department of Disease Control", "url": "https://ddc.moph.go.th/brc/news.php?news=56704&deptcode=brc"}
   },
   "rules": {
+    "drone": {"verdict": "papers", "label": "Register it within 30 days, even if you don't fly it", "source": "ukfo", "words": "You must register your drone with Thailand’s National Broadcasting and Telecommunications Commission (NBTC) within 30 days of entering Thailand or purchasing a drone in Thailand even if you do not intend to fly it.", "also": ["The fine for an unregistered drone with the NBTC is 100,000 baht or five years imprisonment or both."], "note": "This is the UK's advice. It covers every drone, including those for fun."},
     "narcotic": {"verdict": "permission", "source": "fda", "words": "Travelers undergoing treatment with these medications are required to obtain a permit from the Food and Drug Administration at least 15 days before traveling to or out of Thailand.", "needs": ["guide"], "apply": {"days": 15, "words": "please apply online at https://permitfortraveler.fda.moph.go.th/nct_permit_main/ at least 15 days before your arrival or departure date."}, "bring": ["permit"], "also": ["provided the quantity does not exceed a 90-day supply as prescribed"], "note": "Up to a 90-day supply. Its guidance names codeine in narcotics category 2."},
     "psychotropic": {"verdict": "papers", "source": "fda", "words": "travelers under treatment are allowed to bring medications containing psychotropic substances in Schedule II, III, and IV for personal use, provided the quantity does not exceed a 30-day supply as prescribed and they carry a certificate or medical prescription from the prescribing physician.", "needs": ["guide"], "bring": ["certificate"]},
     "prohibited": {"verdict": "no", "source": "guide", "words": "Narcotic drugs of Category 1 and 5 under The Narcotics Act B.E. 2522( 1979) , e.g. Amphetamine, Dexamphetamine, etc. These substances are prohibited and have been determined to have no medical use in Thailand."},
@@ -55,6 +56,7 @@
     {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "enter": "?pain"},
     {"id": "diet-pills", "name": "Diet pills", "aliases": ["diet tablets", "slimming pills", "slimming tablets", "weight loss pills", "weight loss tablets"], "enter": "?diet"},
     {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "enter": "?brand", "transit": "?brand"},
+    {"id": "drone", "name": "Drone", "aliases": ["drones", "unmanned aircraft"], "enter": "drone"},
     {"id": "nicotine-pouches", "name": "Nicotine pouches", "aliases": ["nicotine pouch", "zyn", "velo", "snus"], "enter": "pouches"},
     {"id": "adhd-medicine", "name": "ADHD medicine", "aliases": ["adhd tablets", "adhd medication", "adhd pills"], "enter": "?adhd"}
   ]

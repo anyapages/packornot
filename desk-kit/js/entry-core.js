@@ -84,6 +84,7 @@ export function evidenceFor(RULES, HASHES) {
       const check = checks[source];
       const { name } = RULES.sources[source];
       if (!check?.checkedAt || !Number.isFinite(Date.parse(check.checkedAt))) return `We have no check of ${name}.`;
+      if (Date.parse(check.checkedAt) > now) return "The check is dated in the future. Check the date on your device.";
       const dated = reason => {
         const date = new Date(check.checkedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
         return `${reason} Last checked ${date}.`;

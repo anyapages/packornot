@@ -51,7 +51,7 @@ try {
   await click(".explore");
   await page.evaluate(`document.querySelector("#where").click()`);
   await click('[data-testid="own-trip"]');
-  for (const [name, value] of [["to", "japan"], ["stop", "singapore"]]) await page.evaluate(`(() => { const box = document.querySelector("[name=${name}]"); box.value = "${value}"; box.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+  for (const [name, value] of [["to", "japan"], ["stop", "singapore"], ["control", "transit"]]) await page.evaluate(`(() => { const box = document.querySelector("[name=${name}]"); box.value = "${value}"; box.dispatchEvent(new Event("change", { bubbles: true })); })()`);
   for (const id of ["nicotine-patch", "paracetamol"]) await click(`[value="${id}"]`);
   await click('[data-testid="check"]');
   for (const place of ["Singapore", "Japan"]) {

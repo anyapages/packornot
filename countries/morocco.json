@@ -4,18 +4,19 @@
   "code": "MA",
   "city": "Casablanca",
   "airport": {"code": "CMN", "icao": "GMMN", "timeZone": "Africa/Casablanca", "lat": 33.3675, "lon": -7.59},
-  "authority": "Moroccan Agency for Medicines and Health Products, with UK Foreign Office advice for Morocco",
+  "authority": "Moroccan Agency for Medicines and Health Products, with UK and French Foreign Ministry advice for Morocco",
   "contact": {"name": "Controlled Substances Unit, phone and email are on this form", "who": "the Controlled Substances Unit in Morocco", "url": "https://www.incb.org/incb/uploads/documents/Travellers/files/MOR_ENG_2026.pdf"},
   "sources": {
     "form": {"name": "Morocco's own form for travellers with controlled medicines, published by the UN drug control board", "url": "https://www.incb.org/incb/uploads/documents/Travellers/files/MOR_ENG_2026.pdf", "same": "8c5f398b8659ca7b48e3cb46440b8c196a90795548f7f74f180f5cf08157dd36", "stated": "2026-08-10"},
-    "ukfo": {"name": "UK Foreign Office, safety advice for Morocco", "url": "https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security", "by": "the United Kingdom"}
+    "ukfo": {"name": "UK Foreign Office, safety advice for Morocco", "url": "https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security", "by": "the United Kingdom"},
+    "france": {"name": "French Foreign Ministry, advice for Morocco, entry and stay (in French)", "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/maroc/conseils-aux-voyageurs-entree-sejour", "by": "France"}
   },
   "rules": {
     "controlled": {"verdict": "permission", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "also": ["Doctor’s certificate endorsed by the health authorities of the country of residence", "Valid medical prescription"], "note": "Morocco ticks this on its form, and gives no time for how long it takes. The form does not name medicines. The UN lists codeine as a narcotic drug, and amfetamine, methylphenidate and zolpidem as psychotropic substances.", "bring": ["certificate", "doctor", "prescription", "request", "release"]},
     "maybe": {"verdict": "ask", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "note": "The form is for medicines under UN control and does not name this one."},
     "ordinary": {"verdict": "ask", "note": "We found no rule on an official page we could read that names everyday medicines."},
     "airport": {"verdict": "ask", "source": "ukfo", "words": "You should expect a long jail sentence and heavy fines for these actions, including when transiting through the country.", "note": "This is about illegal drugs. We found no rule about prescribed medicines for people who stay inside the airport."},
-    "drone": {"verdict": "permission", "source": "ukfo", "words": "If you plan to bring a drone to Morocco, you must get permission from the Directorate General for Civil Aviation (in French) to fly a drone.", "also": ["If you do not, you risk fines and confiscation of your equipment."], "note": "The UK page says that without it you risk fines and losing the drone."},
+    "drone": {"verdict": "no", "label": "Not allowed, except for approved professional use", "source": "france", "words": "Il est totalement interdit de faire entrer un drone sur le territoire marocain (sauf autorisation préalable pour des besoins professionnels spécifiques).", "also": ["La découverte d’un drone dans les bagages expose son propriétaire à une amende et à la confiscation de l’appareil par les douanes."], "translation": "It is completely forbidden to bring a drone into Morocco (except with approval in advance for specific professional needs).", "note": "Customs can fine you and take a drone found in your bags. The UK Foreign Office also says you must get permission from Morocco's Directorate General for Civil Aviation if you plan to bring one.", "needs": ["ukfo"]},
     "cbd": {"verdict": "ask", "note": "We found no rule on an official page we could read that names CBD."},
     "vape": {"verdict": "ask", "note": "We found no rule on an official page we could read that names vapes."},
     "plastic": {"verdict": "ask", "note": "We found no rule on an official page we could read that names plastic bags in luggage."},

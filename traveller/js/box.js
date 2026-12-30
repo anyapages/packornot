@@ -50,7 +50,7 @@ function start(told = []) {
   };
   const yes = button("Yes, ask", "primary", () => send(told));
   yes.dataset.testid = "yes";
-  show(node("h2", `Shall I ask ${the(desk)}?`), node("p", `${recipient(desk)} This is all your agent sends.`), node("p", request(told), "words"), row(yes, button("No", "quiet", () => { turn += 1; show(); })));
+  show(node("h2", `Shall I ask ${the(desk)}?`), node("p", `${recipient(desk)} Only the words below are sent.`), node("p", request(told), "words"), row(yes, button("No", "quiet", () => { turn += 1; show(); })));
 }
 form.addEventListener("submit", (event) => { event.preventDefault(); start(); });
 form.addEventListener("change", () => { turn += 1; show(); });

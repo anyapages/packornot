@@ -1,9 +1,9 @@
-import { bankShare, bankSize } from "./bank-size.js";
+import { bankShare, bankSize, LIMITS } from "./bank-size.js";
 import { button, node } from "./dom.js";
 import { today } from "./words.js";
 
-function source(url) {
-  return Object.assign(node("a", "Read the IATA page"), { href: url, target: "_blank", rel: "noopener" });
+function source(url, label = "Read the IATA page") {
+  return Object.assign(node("a", label), { href: url, target: "_blank", rel: "noopener" });
 }
 
 function calculator() {
@@ -78,6 +78,13 @@ function calculator() {
     }
     const parts = [node("h2", result.title, result.allowed ? "" : "bank-no"), node("p", result.detail)];
     evidence.replaceChildren(node("summary", "Official sentence"), node("blockquote", result.words), source(result.url));
+    if (result.allowed) {
+      const china = node("blockquote", LIMITS.china.words);
+      china.lang = "zh";
+      parts.push(node("p", LIMITS.words));
+      evidence.append(node("blockquote", LIMITS.two.words), source(LIMITS.two.url), china,
+        node("p", "Our translation: " + LIMITS.china.translation), source(LIMITS.china.url, "Read China’s notice"));
+    }
     if (result.approval) {
       parts.push(node("p", "Flying before then? Ask your airline to approve it."));
       evidence.append(node("blockquote", result.approval.words), source(result.approval.url));

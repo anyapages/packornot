@@ -41,7 +41,7 @@ try {
     asked.push({ url: request.url, headers: request.headers, body });
     if (provider.gone && request.method === "POST") { await page.send("Fetch.failRequest", { requestId, errorReason: "ConnectionRefused" }); return; }
     const chat = request.url.endsWith("/chat/completions") && request.method === "POST";
-    const reply = !chat ? { status: 200, type: "application/json", body: "{\"data\":[]}" } : provider.status !== 200 ? { status: provider.status, type: "application/json", body: JSON.stringify({ error: { message: "made up for this check" } }) } : { status: 200, type: "text/event-stream", body: handleDemoRouter({ method: "POST", bodyText: body }).body.replaceAll("scripted-demo-1", "check-model") };
+    const reply = !chat ? { status: 200, type: "application/json", body: "{\"data\":[]}" } : provider.status !== 200 ? { status: provider.status, type: "application/json", body: JSON.stringify({ error: { message: provider.status === 402 ? "balance detail " + KEY : "made up for this check" } }) } : { status: 200, type: "text/event-stream", body: handleDemoRouter({ method: "POST", bodyText: body }).body.replaceAll("scripted-demo-1", "check-model") };
     if (chat && provider.kind) {
       // The simulated provider picks a schema value in its actual streamed tool call.
       reply.body = reply.body.split("\n").map(line => {
@@ -111,6 +111,73 @@ try {
     await page.click("#desk-choices button");
     await page.click("#desk-choices button");
     assert.match(await page.text("#desk-choices"), /active ingredient/);
+  });
+
+  const providerCalls = () => asked.filter(({ url }) => new URL(url).hostname === "api.otari.ai").length;
+  async function retryWithoutCredit(container) {
+    await page.waitFor(`!!document.querySelector("${container} .credit-choices button")`, "credit choices");
+    const message = "Your Otari account has no credit yet.";
+    assert.equal(await page.text("#assistant-status"), message);
+    assert.equal(await page.evaluate('document.querySelector("#assistant-status").getAttribute("aria-live")'), "off");
+    if (container === "#ns-msgs") {
+      assert.equal(await page.evaluate('document.querySelector("#ns-msgs").role'), "log");
+    } else {
+      assert.equal(await page.focused(), message);
+    }
+    const text = await page.text(container);
+    assert.equal(text.split(message).length, 2);
+    assert.ok(!text.includes(KEY) && !/balance detail|HTTP 402/.test(text));
+    assert.equal(await page.evaluate('document.querySelector(".credit-choices a").href'), "https://otari.ai/dashboard#/keys");
+    assert.ok(await page.evaluate(`[...document.querySelectorAll(".credit-choices > *")].every(el => {
+      const {left, right, width} = el.getBoundingClientRect();
+      return width > 0 && left >= 0 && right <= innerWidth && document.documentElement.scrollWidth <= innerWidth;
+    })`));
+    const calls = providerCalls();
+    await page.tabTo(/^Open your Otari account$/);
+    await page.press("Tab");
+    assert.equal(await page.focused(), "Ask again without AI");
+    await page.press("Enter");
+    await page.waitFor('document.querySelector("#assistant-status").textContent === "Scripted"', "script mode");
+    assert.ok(await page.evaluate(`Object.values(sessionStorage).some(value => value.includes("${KEY}"))`));
+    return calls;
+  }
+
+  await run("a desk repeats the question locally after a 402 at 320 px", async () => {
+    await page.send("Emulation.setDeviceMetricsOverride", { width: 320, height: 640, deviceScaleFactor: 1, mobile: false });
+    provider = { status: 402 };
+    await page.waitFor('document.querySelector(".ns-inputbar").dataset.turnActive === "false"', "desk ready");
+    await page.evaluate(`(() => {
+      const input = document.querySelector("#ns-input");
+      input.value = "Can I take Adderall?";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      document.querySelector("#ns-send").click();
+    })()`);
+    const calls = await retryWithoutCredit("#ns-msgs");
+    await page.waitFor('document.querySelector(".ns-inputbar").dataset.turnActive === "false" && document.querySelector("#ns-msgs .ns-msg:last-child").innerText.includes("Not allowed")', "script answer");
+    assert.equal((await page.text("#ns-msgs")).split("Can I take Adderall?").length, 3);
+    assert.equal(providerCalls(), calls);
+  });
+
+  await run("a guided question continues to consent after a 402", async () => {
+    await page.goto(sites.traveller + "/");
+    await page.waitFor('document.querySelector("#assistant-status")?.textContent === "Using your AI provider key." && !!document.querySelector(".explore")', "saved provider");
+    await page.click(".explore");
+    await page.click(at("pick-power-bank"));
+    const calls = await retryWithoutCredit("#check");
+    await page.waitFor(screen("consent"), "script consent");
+    assert.equal(providerCalls(), calls);
+  });
+
+  await run("a typed question returns to the script with the saved profile intact", async () => {
+    await page.goto(sites.traveller + "/");
+    await page.waitFor('document.querySelector("#assistant-status")?.textContent === "Using your AI provider key." && !!document.querySelector(".explore")', "saved profile");
+    await page.click(".explore");
+    await page.evaluate('document.querySelector("#ns-input").focus()');
+    await page.type("Can I take Adderall to Japan?");
+    await page.press("Enter");
+    const calls = await retryWithoutCredit("#ns-msgs");
+    await page.waitFor('document.querySelector(".ns-consent")?.innerText.includes("Japan")', "Japan consent");
+    assert.equal(providerCalls(), calls);
   });
 
   await run("the key went to the provider and to nobody else", async () => {

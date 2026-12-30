@@ -1,12 +1,25 @@
 // Run after tools/build.mjs. Intercept every request locally, including the font.
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
+import { findChrome } from "./cdp.mjs";
 import { siteServer } from "../tools/serve.mjs";
 import { profiles } from "../tools/operator.mjs";
 import { ROOT } from "../tools/build.mjs";
 
-const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || "playwright-core");
-const browser = await chromium.launch({ executablePath: process.env.CHROME, args: ["--single-process"] });
+const require = createRequire(import.meta.url);
+function playwright() {
+  if (process.env.PLAYWRIGHT_CORE) return require(process.env.PLAYWRIGHT_CORE);
+  let driver;
+  try { driver = require.resolve("playwright-core"); }
+  catch {
+    // Python Playwright also ships the Node driver used by tools/offline-caller.mjs.
+    driver = execFileSync("python3", ["-c", 'import pathlib,playwright;print(pathlib.Path(playwright.__file__).parent/"driver/package")'], { encoding: "utf8" }).trim();
+  }
+  return require(driver);
+}
+const executablePath = process.env.CHROME || findChrome() || undefined;
+const browser = await playwright().chromium.launch({ executablePath, args: ["--single-process"] });
 try {
   const server = siteServer(ROOT + "/dist/traveller");
   const page = await browser.newPage({ viewport: { width: 320, height: 640 } });

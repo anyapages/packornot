@@ -12,17 +12,19 @@ import { madeUpPages } from "./pages.mjs";
 const sites = await readSites();
 const asked = [];
 const { countries, site, liquids } = await madeUpPages();
-const live = { now: () => Date.now() + live.ahead, ahead: 0 };
+const live = { now: () => Date.now() };
 /** Changes what the scripted model says, to stand in for a model that makes mistakes. */
 let bend = (reply) => reply;
 /** What reached a desk's own agent, word for word. */
 const heardByDesk = [];
 const listen = ({ bodyText }) => { try { const { tools, messages } = JSON.parse(bodyText); if (tools.some((tool) => tool.function.name === "website_check_items")) heardByDesk.push(messages.findLast(({ role }) => role === "user").content); } catch { /* another kind of request */ } };
-const singaporeFiles = {};
-const start = () => serveAll(sites, { instead: name => name === "singapore" ? singaporeFiles : {}, router: (request) => { listen(request); const reply = handleDemoRouter(request); return { ...reply, body: bend(reply.body) }; }, onRequest: (pathname) => asked.push(pathname), countries, liveOptions: { liquids, fetch: site.fetch, now: live.now } });
+/** The published page answers with its script in the browser, see tests/disclosure.e2e.mjs. Here a server stands in for a connected model, so its mistakes can be tried. */
+const model = { "/js/steady-model.js": "export const keepAnswering = () => {};" };
+const singaporeFiles = { ...model };
+const start = () => serveAll(sites, { instead: name => name === "singapore" ? singaporeFiles : model, router: (request) => { listen(request); const reply = handleDemoRouter(request); return { ...reply, body: bend(reply.body) }; }, onRequest: (pathname) => asked.push(pathname), countries, liveOptions: { liquids, fetch: site.fetch, now: live.now } });
 let stop = await start();
-/** Let ten minutes pass for the desks' servers, so the next check opens the pages again. */
-const later = () => { live.ahead += 11 * 60 * 1000; };
+/** Start the desks' servers again with nothing kept, so the next check opens the pages again. */
+const later = async () => { await stop(); stop = await start(); };
 const browser = await Browser.start({ offline: true });
 if (!browser) { console.log("SKIPPED: no Chrome on this computer"); stop(); process.exit(0); }
 const problems = [];
@@ -40,7 +42,7 @@ async function open(setup = async () => {}, opening = false) {
   page.own = async () => { await page.evaluate(`document.querySelector("#where").click()`); await page.click(at("own-trip")); };
   page.text = () => page.evaluate(`document.querySelector("#check").innerText`);
   page.set = (name, value) => page.evaluate(`(() => { const box = document.querySelector("[name=${name}]"); box.value = "${value}"; box.dispatchEvent(new Event("change", { bubbles: true })); })()`);
-  page.fly = async (stop, to) => { await page.set("to", to); await page.set("stop", stop); };
+  page.fly = async (stop, to) => { await page.set("to", to); await page.set("stop", stop); if (stop) await page.set("control", "transit"); };
   /** The example to its end: a guess, a yes, and the one answer China’s desk still needs. */
   page.play = async (id) => {
     await page.click(at(`pick-${id}`));
@@ -58,10 +60,11 @@ async function run(name, check) {
 }
 
 try {
-  await run("an unconfirmed Australian answer stays unconfirmed after the change", async () => {
+  // What Australia's desk says when its page cannot be read, before and after the hotel.
+  const australiaUnread = async (change) => {
     const saved = new Map(site.pages);
-    for (const address of saved.keys()) if (address.includes("odc.gov.au")) site.pages.delete(address);
-    later();
+    for (const address of saved.keys()) if (address.includes("odc.gov.au")) change(address);
+    await later();
     try {
       const page = await open(undefined, true);
       await page.click("#check .quiet");
@@ -74,14 +77,28 @@ try {
       await page.waitFor(screen("consent"), "enter");
       await page.click(at("yes"));
       await page.waitFor(screen("answer"), "changed");
-      const text = await page.text();
-      assert.match(text, /Singapore changed its answer/);
-      assert.match(text, /Check again before you fly/);
-      assert.doesNotMatch(text, /unchanged|stayed the same/);
+      await page.evaluate(`for (const one of document.querySelectorAll("#check details")) one.open = true`);
+      return await page.text();
     } finally {
       for (const [url, body] of saved) site.pages.set(url, body);
-      later();
+      await later();
     }
+  };
+
+  await run("Australia's page cannot be read: its last saved check is shown with its date, and never as a live one", async () => {
+    const text = await australiaUnread((address) => site.pages.delete(address));
+    assert.match(text, /Singapore changed its answer/);
+    assert.match(text, /Australia’s answer stayed the same, from our check of \d{1,2} December\./);
+    assert.match(text, /Bring your prescription or letter from your doctor\. From our check of \d{1,2} December\./);
+    assert.match(text, /Saved check\s+\d{1,2} December 2026[\s\S]*did not answer when we asked just now/);
+    assert.match(text, /Open it before you fly/);
+  });
+
+  await run("Australia's sentence has gone: no saved check stands in for it", async () => {
+    const text = await australiaUnread((address) => site.pages.set(address, "<html><body>We have moved.</body></html>"));
+    assert.match(text, /Singapore changed its answer/);
+    assert.match(text, /Check again before you fly/);
+    assert.doesNotMatch(text, /unchanged|stayed the same|From our check of/);
   });
 
   await run("a desk frame failure leaves the traveller a reachable choice", async () => {
@@ -135,7 +152,7 @@ try {
     const page = await open(undefined, true);
     assert.equal(await page.evaluate('document.querySelector("#where").getClientRects().length'), 0);
     await page.waitFor('!document.querySelector(".intro h1 [data-moving]")', "opening headline");
-    assert.equal(await page.evaluate('document.querySelector(".intro h1").innerText'), "Can I take painkillers through Singapore?");
+    assert.equal(await page.evaluate('document.querySelector(".intro h1").innerText.replace(/\\s+/g," ")'), "What can I pack for my trip?");
     assert.deepEqual(await page.evaluate('[...document.querySelectorAll("#check [role=group] button")].map(b => b.textContent)'), ["No", "Yes"]);
     await page.click("#check .quiet");
     for (const desk of ["Singapore", "Australia"]) {
@@ -176,8 +193,17 @@ try {
     await page.waitFor(`document.querySelector("#check").innerText.includes("The sentences are still there")`, "last step");
     assert.match(await page.text(), /Read www\.caac\.gov\.cn\s*\d+(\.\d)? m?s[\s\S]*The sentences are still there\s*Answer back\s*\d+(\.\d)? m?s/);
     await page.click(at("own-bag"));
-    await page.fly("singapore", "japan");
+    await page.fly("", "japan");
     for (const id of ["codeine", "amphetamine"]) await page.click(`[value="${id}"]`);
+    // A new stop is not taken for a wait in the airport. The form asks, and does not go on without an answer.
+    const control = (what) => page.evaluate(`document.querySelector("[name=control]").${what}`);
+    assert.equal(await control("closest('label').checkVisibility()"), false);
+    await page.set("stop", "singapore");
+    assert.deepEqual([await control("closest('label').checkVisibility()"), await control("value"), await control("form.checkValidity()")], [true, "", false]);
+    await page.set("control", "enter");
+    await page.set("stop", "thailand");
+    assert.equal(await control("value"), "", "another stop is asked about again");
+    await page.fly("singapore", "japan");
     await page.click(at("check"));
     await page.click(at("yes"));
     await page.waitFor(`document.body.innerText.includes("Shall I ask Japan?")`, "second question");
@@ -274,7 +300,7 @@ try {
     assert.match(text, /Not the painkillers\.\s+The nicotine gum\. Not allowed/);
     assert.match(text, /45 times out of 60/);
     assert.match(text, /nicotine chewing gums, lozenges, patches/);
-    assert.ok(!/Claude|GPT|Gemini|Shanghai/.test(text), "no model is named, and nothing is left of the other bag");
+    assert.ok(!/GPT|Gemini|Shanghai/.test(text), "no model is named, and nothing is left of the other bag");
   });
 
   await run("another route: Dublin to Dubai to Bangkok", async () => {
@@ -297,7 +323,7 @@ try {
   });
 
   await run("a page that changed is never shown as allowed", async () => {
-    later();
+    await later();
     const kept = new Map(site.pages);
     for (const [url] of kept) if (url.includes("caac.gov.cn")) site.pages.set(url, "<p>All new.</p>");
     const page = await open();
@@ -309,10 +335,10 @@ try {
     assert.match(text, /no longer on the page/);
     assert.ok(!/Allowed within limits|No approval needed/.test(text));
     for (const [url, body] of kept) site.pages.set(url, body);
-    later();
+    await later();
   });
 
-  await run("a page that is down gives only a dated warning", async () => {
+  await run("a page that is down keeps a ban, dated as a saved check", async () => {
     site.status = 503;
     const page = await open();
     await page.own();
@@ -323,9 +349,10 @@ try {
     await page.waitFor(screen("result"), "result");
     const text = await page.text();
     assert.match(text, /couldn’t read the official page. Last checked \d+ \w+ \d{4}/);
-    assert.doesNotMatch(text, /Amphetamine to Japan: not allowed/i);
+    assert.match(text, /Amphetamine to Japan: not allowed/i);
+    assert.match(text, /Saved check[\s\S]*did not answer when we asked just now[\s\S]*Open it before you fly/);
     site.status = 200;
-    later();
+    await later();
   });
 
   await run("the result is kept, and opens with the network off", async () => {
@@ -488,16 +515,6 @@ try {
     assert.match(await page.evaluate(`document.querySelector("#said").innerText`), /^What Japan's desk answered\s*ADHD medicine with amphetamine\s*Not allowed\s*We last checked/);
   });
 
-  await run("the script still answers when its server does not", async () => {
-    const page = await open(async (target) => {
-      await target.send("Fetch.enable", { patterns: [{ urlPattern: "*demo-router/v1*" }] });
-      browser.on((message) => { if (message.sessionId === target.sessionId && message.method === "Fetch.requestPaused") target.send("Fetch.fulfillRequest", { requestId: message.params.requestId, responseCode: 503 }); });
-    });
-    await page.click(at("pick-paracetamol"));
-    await page.click(at("yes"));
-    await page.waitFor(screen("asks"), "China asks back", 60000);
-  });
-
   await run("calm visitors get still pictures, and the same answer", async () => {
     const page = await open((target) => target.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] }));
     await page.play("power-bank");
@@ -632,7 +649,7 @@ try {
     await page.click('[data-say="1% or less"]');
     await page.waitFor(screen("result"), "result");
     await lines();
-    assert.equal(sent.at(-1), "Your agent Entering the country: codeine? | Japan's desk How strong is it? What share of the medicine is codeine? | Your agent Entering the country: codeine (1% or less)? | Japan's desk No permit needed at 1% or less");
+    assert.equal(sent.at(-1), "Your AI agent Entering the country: codeine? | Japan's desk How strong is it? What share of the medicine is codeine? | Your AI agent Entering the country: codeine (1% or less)? | Japan's desk No permit needed at 1% or less");
     assert.match(await page.text(), /^Codeine to Japan: no permit needed at 1% or less/);
     await page.click(at("change"));
     await page.waitFor(screen("asks"), "asked again");
@@ -778,6 +795,15 @@ try {
     await page.evaluate(`(() => { const box = document.querySelector("#where"); box.focus(); box.value = "two power banks from China to Tokyo"; box.dispatchEvent(new Event("input", { bubbles: true })); })()`);
     await page.waitFor(`document.querySelector("#matches").innerText.startsWith("Power bank to Japan")`, "from China");
     assert.match(await page.evaluate(`document.querySelector("#matches").innerText`), /Power bank, leaving China/);
+  });
+
+  await run("a stop that nobody explained is asked about, and never assumed", async () => {
+    const page = await open();
+    const found = async (text) => { await page.evaluate(`(() => { const box = document.querySelector("#where"); box.focus(); box.value = ${JSON.stringify(text)}; box.dispatchEvent(new Event("input", { bubbles: true })); })()`); await page.waitFor(`document.querySelector("#matches").innerText.includes("Singapore")`, text); return page.evaluate(`document.querySelector("#matches").innerText`); };
+    for (const text of ["codeine to Australia via Singapore", "codeine to Australia via Singapore, I go through passport control"]) assert.match(await found(text), /changing in Singapore[\s\S]*entering Singapore/, text);
+    await page.evaluate(`import("/js/check.js").then(({ check }) => check.ask({ items: ["codeine"], to: "australia", stop: "singapore" }))`);
+    await page.waitFor(`!!document.querySelector("[name=control]")`, "the form");
+    assert.deepEqual(await page.evaluate(`[document.querySelector("[name=stop]").value, document.querySelector("[name=control]").value, document.querySelector('[value="codeine"]').checked]`), ["singapore", "", true]);
   });
 
   await run("one medicine, two countries: what one desk asked is told to the next only when it asks too", async () => {

@@ -84,13 +84,15 @@ try {
     assert.deepEqual(buttons, [true, true]);
     assert.equal(await page.text("#check .explore"), width <= 390 ? "Check my own bag" : "Check my bag");
     assert.match(await page.text(), /Do I need a visa\?/);
-    if (width <= 390) await page.click(".guide > details > summary");
-    assert.match(await page.text(".gum"), /Another one/);
-    await page.click(".gum summary");
-    assert.match(await page.text(".gum"), /150 ml bottle[\s\S]*Leaving the airport[\s\S]*Can Ava take chewing gum/);
-    await page.click(".gum .gum summary");
-    assert.match(await page.text(".gum"), /Singapore Customs lists ordinary chewing gum under Prohibited Goods/);
+    // The gum question is on the first screen, and its answer opens over it.
+    await page.click(".chewing");
+    assert.match(await page.text("dialog[open]"), /Can Ava take chewing gum to Singapore\?[\s\S]*Singapore Customs lists ordinary chewing gum under Prohibited Goods/);
     await check("gum", "opening");
+    await page.click("dialog[open] > button");
+    if (width <= 390) await page.click(".guide > details > summary");
+    assert.match(await page.text(".gum"), /More questions/);
+    await page.click(".gum summary");
+    assert.match(await page.text(".gum"), /150 ml bottle[\s\S]*Leaving the airport/);
     await page.click(".gum summary");
     if (width <= 390) await page.click(".guide > details > summary");
     await press("No");
@@ -104,7 +106,8 @@ try {
       assert.equal(await page.text("dialog[open] .airport-save button"), "Save card for the airport");
       assert.deepEqual(await page.evaluate('(() => { const r = document.querySelector("dialog").getBoundingClientRect(); return [r.left, r.right, r.bottom]; })()'), [0, width, 700]);
     }
-    assert.ok(await page.evaluate('!!document.querySelector(".primary.explore")'));
+    // One main button on the answer: the next step of this trip.
+    assert.deepEqual(await page.evaluate('[...document.querySelectorAll("#check .primary")].map((one) => one.textContent)'), ["Leave the airport"]);
     await press("Leave the airport");
     await check("ask-hotel", "consent");
     await page.click(at("yes"));
@@ -112,14 +115,12 @@ try {
     assert.match(await page.text(), /Australia’s answer stayed the same\.[\s\S]*at least 2 weeks/);
     await press("Check power bank");
     assert.ok(await check("dates", "answer") > 0);
-    for (const date of ["31 Dec 2026", "1 Jan 2027"]) {
-      const day = date.split(" ")[1];
-      await press(date);
-      assert.ok(await check(day, "answer") > 0);
-      await press("Official sentence");
-      await check(day + "-source", "answer");
-      await press("Dates");
-    }
+    const tops = await page.evaluate('[...document.querySelectorAll(".two-days section")].map((one) => one.getBoundingClientRect().top)');
+    assert.equal(tops.length, 2);
+    assert.equal(tops[0], tops[1], "both days stand side by side");
+    await page.evaluate('for (const one of document.querySelectorAll(".two-days details")) one.open = true');
+    assert.match(await page.text(".two-days"), /approval of the operator[\s\S]*are forbidden/);
+    await check("dates-sources", "answer");
     await press("Singapore");
     await page.click(".explore");
     await check("planner", "question");

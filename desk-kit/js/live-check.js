@@ -38,6 +38,9 @@ async function look(key) {
 
 /** Checks for each source key, all at once. */
 export async function checkPages(keys) {
-  const checks = Object.fromEntries(await Promise.all(keys.map(look)));
+  const checks = Object.fromEntries(await Promise.all(keys.map(async (key) => {
+    const [, check] = await look(key);
+    return [key, { check, at: performance.now() }];
+  })).then((all) => all.map(([key, { check, at }]) => [key, check.live ? { ...check, age: check.age + Math.ceil((performance.now() - at) / 1000) } : check])));
   return { checks, report };
 }

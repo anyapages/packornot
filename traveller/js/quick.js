@@ -7,6 +7,7 @@ import { issuer } from "./issuer.js";
 import { quote, source } from "./answers.js";
 import { airportButton, savedCard } from "./airport.js";
 import { focusQuickAnswer, quickEvidence } from "./phone.js";
+import { isOld } from "./keep.js";
 import { day } from "./words.js";
 import { countryPicker } from "./country-picker.js";
 
@@ -151,6 +152,16 @@ async function passport(check, choice) {
   }
 }
 
+/** The gum rule was put on the page when the site was made, with the day it was checked. */
+function chewingGum(saved) {
+  const box = panel("Chewing gum in Singapore");
+  const title = node("h2", saved.querySelector("summary").textContent);
+  const rule = [...saved.cloneNode(true).childNodes].filter(part => part.nodeName !== "SUMMARY");
+  box.append(title, ...(isOld(saved.dataset.checked) ? [node("p", "Check again before you fly", "next-step")] : []), ...rule);
+  box.showModal();
+  focusQuickAnswer(box);
+}
+
 export function quickChecks(check, choice, more) {
   check.kind ||= "checked";
   const picker = node("div", undefined, "bag-picker");
@@ -186,6 +197,8 @@ export function quickChecks(check, choice, more) {
     for (const type of ["pointerenter", "focus"]) visa.addEventListener(type, () => { import("./visas.js").catch(() => {}); }, { once: true });
     links.append(visa);
   }
+  const gum = document.querySelector("#another").content.querySelector(".gum");
+  if (gum) links.append(button("Chewing gum?", "plain chewing", () => chewingGum(gum)));
   links.append(button(`${Object.keys(DESKS).length} countries`, "plain compare", () => {
     check.leaveOpening();
     check.around.ask();

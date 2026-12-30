@@ -3,9 +3,13 @@
 // browser on its way back. This reads it there and changes nothing.
 import { KINDS } from "./kinds.js";
 import { LOOKS } from "./look.js";
-import { asSent, DESKS, ITEMS } from "./trip.js";
+import { asSent, DESKS, ITEMS, the } from "./trip.js";
 
 const VERDICTS = ["fine", "papers", "permission", "no", "ask", "asks", "again"];
+/** Things that a health office answers for. Everything else a desk holds no rule for is a question for customs. */
+const HEALTH = new Set(["metamizole", "cold-medicine", "sleeping-tablets", "painkillers", "diet-pills", "paracetamol-brand", "adhd-medicine", "dextromethorphan", "tadalafil", "prescription-medicine", "cannabis", "cbd", "tramadol", "pregabalin", "lenses", "ampoule", "antidepressant"]);
+/** A few customs addresses we hold are pages about medicine or money only. Then the office is named without a link. */
+const NARROW = /medic|leczni|changes/i;
 const ENTRY = ["visa", "free", "online", "ask", "again"];
 
 function resultOf(message) {
@@ -57,6 +61,11 @@ export function clean(result) {
   };
 }
 
+function customsOf(desk) {
+  const { place, customs = "" } = DESKS[desk] || {};
+  return place ? { open: `the customs service of ${the(desk)}, or its embassy`, openAt: NARROW.test(customs) ? "" : customs } : {};
+}
+
 /** What a desk said about these things, by our own names. A thing it holds no rule for gets that as its answer. */
 export function answersTo(items, heard) {
   // A desk may keep one rule under another name: asked about cheese, it answers for meat, milk and cheese.
@@ -65,7 +74,7 @@ export function answersTo(items, heard) {
   const none = items.filter((id) => !known.some(({ item }) => item === id)).flatMap((id) => {
     const { name } = ITEMS.find((item) => item.id === id);
     if (heard.vague.includes(asSent(id))) return [{ item: id, name, verdict: "ask", label: "Which one? Read the box", note: "That name covers many medicines. Ask again with the active ingredient printed on the box." }];
-    return heard.unknown.includes(asSent(id)) ? [{ item: id, name, verdict: "ask", label: "No rule here, so ask", note: "This desk has no rule for it." }] : [];
+    return heard.unknown.includes(asSent(id)) ? [{ item: id, name, verdict: "ask", label: "No rule here, so ask", note: "This desk has no rule for it.", ...(HEALTH.has(id) ? {} : customsOf(heard.desk)) }] : [];
   });
   return [...known, ...none];
 }

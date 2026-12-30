@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { at, screen } from "./stand.mjs";
-import { local, choose, out } from "./photo-fixtures.mjs";
+import { local, choose, out as defaultOut } from "./photo-fixtures.mjs";
 
+const out = process.env.PHOTO_ROUTE_OUTPUT ? process.env.PHOTO_ROUTE_OUTPUT + "/" : defaultOut;
+await mkdir(out, {recursive:true});
 const axe = await readFile("tests/axe/axe.min.js","utf8");
 const { open, stop, problems, browser } = await local();
 const checks = [];
@@ -39,13 +41,47 @@ try {
       checks.push({width,name,fit,violations});
     };
     await page.evaluate(axe+";0");
-    if (width === 390) await page.evaluate('navigator.permissions.query=async()=>({state:"prompt"});navigator.mediaDevices.enumerateDevices=async()=>[{kind:"videoinput"}]');
+    await page.evaluate(`(() => {
+      navigator.permissions.query = async () => ({state:"prompt"});
+      navigator.mediaDevices.enumerateDevices = async () => [{kind:"videoinput"}];
+      window.cameraStarts = 0;
+      navigator.mediaDevices.getUserMedia = () => { cameraStarts++; throw Error("Unexpected camera request"); };
+      // Some headless browsers report no pointer. Model a desktop mouse at the wide size.
+      const media = window.matchMedia.bind(window);
+      if (innerWidth === 1280 && !media("(pointer: fine)").matches)
+        window.matchMedia = query => media(query.replace("(pointer: fine)", "(min-width: 1px)"));
+      window.pickers = [];
+      document.addEventListener("click", event => {
+        if (!event.target.matches('#check input[type="file"]')) return;
+        event.preventDefault();
+        pickers.push(event.target.hasAttribute("capture") ? "camera" : "file");
+      }, true);
+    })()`);
+    const show = async () => {
+      // Read the clicks before the first promise settles. A later click loses the original tap.
+      const immediate = await page.evaluate(`(() => {
+        pickers.length = 0;
+        document.querySelector('.tool[aria-label="Show it"]').click();
+        return pickers.slice();
+      })()`);
+      assert.deepEqual(immediate, width === 1280 ? ["file"] : []);
+    };
+    const checkOptions = async (camera, hint) => {
+      await page.waitFor(`document.querySelector('#check [role="status"]')?.textContent.includes(${JSON.stringify(hint)})`, hint);
+      const file = ["Choose photo", "primary", null];
+      const take = ["Take a photo", "quiet", "environment"];
+      const expected = !camera ? [file] : width === 390
+        ? [[take[0],"primary",take[2]], [file[0],"quiet",null]] : [file,take];
+      assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('#check label')].map(label =>
+        [label.innerText.trim(), label.className, label.querySelector('input[type="file"][accept="image/*"]').getAttribute("capture")])`), expected);
+      assert.equal(await page.text("#check .plain"), "Type it");
+      assert.deepEqual(await page.evaluate("pickers"), width === 1280 ? ["file"] : []);
+      assert.equal(await page.evaluate("cameraStarts"), 0);
+    };
     await page.send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
     await snap("01-bag");
-    await click('.tool[aria-label="Show it"]');
-    await page.waitFor('!!document.querySelector("input[capture]")',"camera option");
-    assert.deepEqual(await page.evaluate('[...document.querySelectorAll("#check label")].map(label => [label.innerText.trim(),label.className])'),
-      [[width === 390 ? "Take a photo" : "Choose photo", "primary"], [width === 390 ? "Choose photo" : "Take a photo", "quiet"]]);
+    await show();
+    await checkOptions(true,"For medicine");
     await snap("02-choose");
     recording = [];
     await choose(page,["Power bank","30000 mAh","3.7 V"],"plain",false);
@@ -60,7 +96,7 @@ try {
     assert.match(await page.text(),/148 Wh/);
     await snap("06-review");
     await click(at("confirm-label"));
-    await set("from","DUB"); await set("to","australia"); await set("stop","singapore");
+    await set("from","DUB"); await set("to","australia"); await set("stop","singapore"); await set("control","transit");
     await snap("07-trip");
     await click(at("check"));
     assert.equal((await page.text()).match(/148 Wh/g)?.length,2);
@@ -134,13 +170,35 @@ try {
     await click('.tool[aria-label="Show it"]');
     await snap("offline");
     await page.evaluate('delete navigator.onLine; navigator.permissions.query=async()=>({state:"denied"})');
-    await click('.tool[aria-label="Show it"]');
-    await page.waitFor('document.querySelector("#check").innerText.includes("Camera blocked")',"permission help");
+    await show();
+    await checkOptions(false,"Camera blocked");
     await snap("blocked");
     await page.evaluate('navigator.permissions.query=async()=>({state:"prompt"});navigator.mediaDevices.enumerateDevices=async()=>[]');
-    await click('.tool[aria-label="Show it"]');
+    await show();
+    await checkOptions(false,"No camera available");
     await snap("no-camera");
+    await page.evaluate('navigator.mediaDevices.enumerateDevices=async()=>[{kind:"audioinput"}]');
+    await show();
+    await checkOptions(false,"No camera available");
+    await page.evaluate('navigator.mediaDevices.enumerateDevices=async()=>{throw new DOMException("Blocked","NotAllowedError")}');
+    await show();
+    await checkOptions(false,"Camera blocked");
+    await page.evaluate('navigator.permissions.query=async()=>{throw new TypeError()}; navigator.mediaDevices.enumerateDevices=undefined');
+    await show();
+    await checkOptions(true,"For medicine");
+    await page.evaluate('navigator.mediaDevices.enumerateDevices=async()=>{throw new DOMException("Unsupported","NotSupportedError")}');
+    await show();
+    await checkOptions(true,"For medicine");
+    // Returning to typing while a device check or file chooser is open must stick.
+    await page.evaluate('window.oldCamera=document.querySelector("#check input[capture]"); navigator.mediaDevices.enumerateDevices=()=>new Promise(resolve=>{ window.resumeDevices=resolve })');
+    await show();
+    await page.waitFor('typeof window.resumeDevices === "function"',"pending enumeration");
+    await page.evaluate('window.oldRow=document.querySelector("#check .buttons")');
     await click("#check .plain");
+    await page.evaluate('resumeDevices([{kind:"videoinput"}]); oldCamera.dispatchEvent(new Event("cancel")); oldCamera.dispatchEvent(new Event("change"))');
+    assert.equal(await page.evaluate('oldRow.querySelector("input[capture]") === null'),true);
+    assert.equal(await page.evaluate('document.activeElement.id'),"where");
+    assert.equal(await page.evaluate("cameraStarts"), 0);
     await snap("typing");
   }
   await writeFile(out+"access.json",JSON.stringify(checks,null,2));

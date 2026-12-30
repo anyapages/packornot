@@ -4,3 +4,9 @@ dist/
 *.log
 .env
 .env.*
+BRIEF-*.md
+review-*/
+/desk.png
+/draft.png
+/reply.png
+/small.png

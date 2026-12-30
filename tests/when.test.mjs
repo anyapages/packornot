@@ -1,6 +1,6 @@
 // Rules that change on a day: the day of the trip picks the rule, and it is never sent.
 import assert from "node:assert/strict";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test, { after } from "node:test";
@@ -10,7 +10,8 @@ import { howMany, wattHours } from "../desk-kit/js/said.js";
 import { asOf, dayIn } from "../desk-kit/js/when.js";
 import { build, readCountries, readSites, ROOT } from "../tools/build.mjs";
 
-const NOW = Date.parse("2026-12-26T12:00:00Z");
+// After the last saved check, still before the January rule change.
+const NOW = Date.parse("2026-12-30T20:00:00Z");
 const countries = await readCountries();
 const out = await mkdtemp(path.join(tmpdir(), "bag-when-"));
 await build({ sites: await readSites(path.join(ROOT, "sites.json"), countries), countries, out });
@@ -147,31 +148,28 @@ test("one cabin power bank uses the stored capacity, date, sentence and source",
   for (const date of ["2026-12-31", "2027-01-01"]) assert.equal(bankOn(date, edited).words, undefined);
 });
 
-test("opening places alternate regions and include Antarctica once near the end", async () => {
+test("opening tour spans seven continents with three Asian stops and no repeats", async () => {
   const { placeOrder } = await traveller("places.js");
   const groups = [
-    ["Egypt", "Ghana", "Kenya", "Morocco", "Nigeria", "Rwanda", "Senegal", "Tunisia"],
-    ["China", "India", "Japan", "Malaysia", "Qatar", "Thailand", "Dubai", "Vietnam"],
-    ["Finland", "Iceland", "Ireland", "Italy", "Poland", "London"],
-    ["the US", "Mexico"],
-    ["Australia", "Auckland"],
-    ["Antarctica"],
+    ["Egypt", "Ghana", "Kenya", "Morocco", "Senegal"],
+    ["Singapore", "Thailand", "Japan"],
+    ["Finland", "Iceland", "Ireland", "Italy", "Poland"],
+    ["the US", "Mexico"], ["Australia", "New Zealand"],
+    ["Peru", "Chile", "Brazil", "Argentina"], ["Antarctica"],
   ];
-  const first = placeOrder(() => 0);
-  assert.deepEqual(placeOrder(() => 0), first);
-  assert.notDeepEqual(placeOrder(() => 0.99), first);
+  assert.notDeepEqual(placeOrder(() => 0), placeOrder(() => 0.99));
   for (let seed = 1; seed <= 100; seed++) {
     let state = seed;
     const names = placeOrder(() => (state = state * 48271 % 2147483647) / 2147483647);
-    assert.equal(names.length, 14);
+    assert.equal(names.length, 9);
     assert.equal(new Set(names).size, names.length);
-    assert.equal(names.at(-2), "Antarctica");
-    assert.ok(names.includes("Mexico"));
-    assert.doesNotMatch(names.join(", "), /Taiwan|Hong Kong|Singapore/);
+    assert.equal(names[0], "Singapore", "the question below is about Singapore");
+    assert.equal(names.at(-1), "Antarctica");
+    for (const country of groups[1]) assert.ok(names.includes(country));
     const regions = names.map(name => groups.findIndex(group => group.includes(name)));
     assert.ok(!regions.includes(-1));
+    assert.equal(new Set(regions).size, 7);
     for (let i = 1; i < regions.length; i++) assert.notEqual(regions[i], regions[i - 1]);
-    for (let i = 0; i < 5; i++) assert.ok(regions.filter(region => region === i).length >= 2);
   }
 });
 
@@ -182,46 +180,45 @@ test("opening guesses and airline screens stay separate and within 25 words", as
     addEventListener(type, fn) { this[type] = fn; },
   });
   const list = { ...element("ul"), replaceChildren() {}, remove() {} };
-  globalThis.document = { body: { dataset: { opening: "" } }, createElement: element, querySelector: selector => selector === "#another" ? { content: { cloneNode: () => ({ ...element("details"), querySelector: () => null }) } } : list };
+  globalThis.document = { body: { dataset: { opening: "" } }, createElement: element, querySelector: selector => selector === "#another" ? { content: { querySelector: () => element("details") } } : list };
   t.after(() => { delete globalThis.document; });
   const { check } = await traveller("check.js");
   let nodes;
-  check.show = (parts) => { nodes = parts.flatMap((part) => part.tag === "div" ? part.children : [part]); };
+  check.show = (parts) => { nodes = parts.flatMap((part) => part.tag === "div" && part.className !== "two-days" ? part.children : [part]); };
   check.words = [[{}]];
   check.startTrip();
   assert.equal(list.ariaHidden, "false");
-  assert.equal(check.words[0][0].textContent, "Can I take painkillers through Singapore?");
+  assert.equal(check.words[0][0].textContent, "What can I pack for my trip?");
   assert.deepEqual(nodes.filter((n) => n.className === "quiet").map((n) => n.textContent), ["No", "Yes"]);
   const fold = nodes.find(n => n.tag === "details");
-  assert.equal(fold.children[0].textContent, "Another one");
+  assert.equal(fold.children[0].textContent, "More questions");
   assert.equal(fold.children[1].children.find(n => n.textContent === "Leaving the airport?").href, "/?demo=hotel");
   assert.equal(fold.children[1].children.find(n => n.textContent === "Can my power bank fly?").href, "#power-bank");
   const { DESKS } = await traveller("trip.js");
   const compare = `${Object.keys(DESKS).length} countries`;
-  assert.deepEqual(nodes.filter(n => n.className?.includes("plain")).map(n => n.textContent), ["Check my bag", "Do I need a visa?", compare]);
+  assert.deepEqual(nodes.filter(n => n.className?.includes("plain")).map(n => n.textContent), ["Check my bag", "Do I need a visa?", "Chewing gum?", compare]);
   const ask = t.mock.method(check.around, "ask", () => {});
   nodes.find(n => n.textContent === compare).click();
   assert.equal(ask.mock.callCount(), 1);
   assert.deepEqual(ask.mock.calls[0].arguments, []);
   assert.ok(nodes.findIndex(n => n.tag === "details") > nodes.findLastIndex(n => n.className === "quiet"));
   const press = (label) => nodes.find((n) => n.textContent === label).click();
-  const withinLimit = () => {
-    const text = nodes.map((n) => n.textContent).join(" ");
-    assert.ok(text.split(/\s+/).length <= 25, text);
-    assert.doesNotMatch(text, /\u2014/);
-  };
   check.tripAnswer();
   press("Check power bank");
-  for (const [label, day] of [["31 Dec 2026", "2026-12-31"], ["1 Jan 2027", "2027-01-01"]]) {
-    withinLimit();
-    press(label);
-    withinLimit();
-    assert.match(nodes[1].textContent, day === "2026-12-31" ? /31 December 2026.*111 Wh.*approval/ : /1 January 2027.*forbids.*111 Wh/);
-    press("Official sentence");
-    withinLimit();
-    assert.equal(nodes[1].textContent, bankOn(day).words);
-    assert.equal(nodes[2].href, bankOn(day).url);
-    press("Dates");
+  // Both days stand on one screen. Each quotation is folded under its own day.
+  const [title, size, columns] = nodes.filter((n) => ["h2", "p"].includes(n.tag) || n.className === "two-days");
+  assert.equal(title.textContent, "Banned from 1 January");
+  const days = columns.children;
+  assert.deepEqual(days.map(({ children }) => [children[0].textContent, children[1].textContent]),
+    [["31 Dec 2026", "Needs airline approval"], ["1 Jan 2027", "Not allowed"]]);
+  const text = [title, size, ...days.flatMap(({ children }) => children.slice(0, 2))].map((n) => n.textContent).join(" ");
+  assert.ok(text.split(/\s+/).length <= 25, text);
+  assert.doesNotMatch(text, /\u2014/);
+  for (const [i, day] of ["2026-12-31", "2027-01-01"].entries()) {
+    const [summary, words, link] = days[i].children[2].children;
+    assert.equal(summary.textContent, "Official sentence");
+    assert.equal(words.textContent, bankOn(day).words);
+    assert.equal(link.href, bankOn(day).url);
   }
   press("Singapore");
   assert.ok(nodes.some((n) => n.textContent === "Leave the airport"));
@@ -242,7 +239,8 @@ test("only the entry desk gets a passport code and residence stays local", async
   }
 });
 
-const { bankSize, bankShare } = await traveller("bank-size.js");
+const { bankSize, bankShare, LIMITS } = await traveller("bank-size.js");
+const CHINA = JSON.parse(await readFile(new URL("../countries/china.json", import.meta.url), "utf8"));
 const before = "2026-12-31";
 const afterChange = "2027-01-01";
 
@@ -310,8 +308,17 @@ test("power bank answers follow saved changes and require a readable source", ()
   }
 });
 
+test("a yes for the size names the two limits it does not cover", () => {
+  assert.match(LIMITS.words, /Two at most for each person\..*inside China.*CCC mark/);
+  assert.match(LIMITS.two.words, /no more than 2 power banks/);
+  assert.equal(LIMITS.two.url, AIRLINE.sources.iata.url);
+  assert.equal(LIMITS.china.words, CHINA.rules.bankNo.words, "the same sentence as China's desk");
+  assert.equal(LIMITS.china.translation, CHINA.rules.bankNo.translation);
+  assert.equal(LIMITS.china.url, CHINA.sources.caac.url);
+});
+
 test("power bank share text includes only the result and the fixed link", () => {
   const link = "https://packornot.vercel.app/#power-bank";
-  assert.equal(bankShare(bankSize(100, "Wh", before)), "Mine can fly. Check yours: " + link);
+  assert.equal(bankShare(bankSize(100, "Wh", before)), "Mine is within the airline size limit. Check yours: " + link);
   assert.equal(bankShare(bankSize(30000, "mAh", before)), "Mine can't fly from 1 January. Check yours: " + link);
 });

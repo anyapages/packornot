@@ -4,7 +4,7 @@
 import { button, node } from "./dom.js";
 
 const STEPS = [
-  "Pick the thing you think is banned. Your agent will ask that country's own site here.",
+  "Pick the thing you think is banned. Your agent will ask the desk for that country here.",
   "Nothing is sent yet. The box holds every word I will send. You decide.",
   "The sentence is the authority's own. The first date is our check. The second is the date on its page.",
   "Now yours. Type a country, a medicine or a whole question.",

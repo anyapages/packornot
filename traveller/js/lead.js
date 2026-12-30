@@ -7,7 +7,7 @@ export const bag = { codeine: { text: "Painkillers" }, "power-bank": { text: "Po
 export const leadTrip = () => ({ items: ["codeine"], from: "LHR", to: "australia", stop: "singapore", visit: "transit", example: true });
 export const voltage = "3.7 V";
 const capacity = `30,000 mAh at ${voltage}`;
-export const cabin = `Power bank (cabin bag), ${capacity} (≈${wattHours(capacity)} Wh)`;
+export const cabin = `Cabin power bank, ${capacity} (≈${wattHours(capacity)} Wh)`;
 
 // Only the tablets go into trip.items. Apply the same capacity and date checks locally.
 export function bankChanges(day, airline, size) {

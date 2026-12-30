@@ -77,28 +77,167 @@ test("list changed: a file that is not the one we read needs a person again", as
   assert.equal((await ask("paracetamol")).verdict, "fine", "an answer that does not rest on the list stays");
 });
 
-test("page down: only the last check date survives", async () => {
+test("page down: a recent ban stays, marked as a saved check", async () => {
   const { ask, site, clock } = await setUp();
-  await ask("codeine");
+  const before = await ask("nicotine-patch");
+  assert.equal(before.verdict, "no");
   clock.now += KEEP_MS + 1000;
   site.status = 503;
-  const answer = await ask("codeine");
-  assert.equal(answer.verdict, "again");
-  assert.equal(answer.words, undefined);
-  assert.match(answer.note, /couldn’t read.*26 December 2026/);
+  const answer = await ask("nicotine-patch");
+  assert.equal(answer.verdict, "no");
+  assert.equal(answer.words, before.words);
+  assert.equal(answer.url, before.url);
+  assert.match(answer.note, /couldn’t read.*26 December 2026.*Open it before you fly/);
   assert.equal(answer.live, false);
   assert.equal(answer.checkedAt, "2026-12-26T12:00:00.000Z");
   assert.equal(answer.saved, "did not answer");
 });
 
-test("even recent saved checks cannot settle a failed live request", async () => {
+test("page down: a saved check never says something is allowed", async () => {
   const { ask, site, clock, country } = await setUp();
   site.status = 500;
-  const saved = (days) => ({ same: true, pageDate: "", found: Object.keys(country.rules), checkedAt: new Date(clock.now - days * DAY_MS).toISOString() });
-  assert.equal((await ask("paracetamol", { saved: saved(29) })).verdict, "again");
-  const old = await ask("paracetamol", { saved: saved(31) });
-  assert.equal(old.verdict, "again");
-  assert.match(old.note, /couldn’t read.*25 November 2026/);
+  const saved = (days, more = {}) => ({ same: true, pageDate: "", found: Object.keys(country.rules), checkedAt: new Date(clock.now - days * DAY_MS).toISOString(), ...more });
+  const fine = await ask("paracetamol", { saved: saved(1) });
+  assert.equal(fine.verdict, "again");
+  assert.equal(fine.words, undefined);
+  assert.equal((await ask("nicotine-patch", { saved: saved(29) })).verdict, "no");
+  assert.equal((await ask("nicotine-patch", { saved: saved(30) })).verdict, "no");
+  for (const [why, last] of [["future date", saved(-1)], ["past the boundary", saved(30+1/DAY_MS)], ["too old", saved(31)], ["page had changed", saved(1, { same: false })], ["sentence was gone", saved(1, { found: [] })]]) {
+    const answer = await ask("nicotine-patch", { saved: last });
+    assert.equal(answer.verdict, "again", why);
+    assert.equal(answer.words, undefined, why);
+    const text = desk.lines({ answers: [answer] });
+    assert.ok(text.includes(HSA));
+    assert.ok(text.includes(answer.note));
+    assert.doesNotMatch(text, /Saved check|Checked on the official pages|Not allowed/);
+  }
+});
+
+/** One desk's checks: every page read a moment ago, except those named, which did not open. */
+async function deskWith(name, down, now = Date.parse("2026-12-30T10:00:00Z"), last = {}) {
+  const { RULES } = await import(path.join(out, `${name}/js/rules.js`));
+  const { answer, lines } = await import(path.join(out, `${name}/js/rules-desk.js`));
+  const found = [...Object.keys(RULES.rules), ...Object.keys(RULES.questions || {}).map((key) => `question:${key}`), ...RULES.items.map(({ id }) => `item:${id}`), ...Object.keys(RULES.papers || {}).map((key) => `paper:${key}`), ...Object.keys(RULES.changes || {}).map((key) => `change:${key}`), "change:trial"];
+  const checks = Object.fromEntries(Object.keys(RULES.sources).map((key) => [key, { same: true, pageDate: "", found, ...(down.includes(key)
+    ? { live: false, why: "did not answer", checkedAt: "2026-12-26T09:00:00.000Z", ...last } : { live: true, age: 0, checkedAt: new Date(now).toISOString() }) }]));
+  return { RULES, lines, ask: (asked) => answer({ visit: "enter", ...asked }, checks, now) };
+}
+
+test("two pages behind one rule: if either did not open, the answer is a saved check", async () => {
+  const { ask, lines } = await deskWith("japan", ["list"]);
+  const result = ask({ items: ["codeine"], told: new Map([["codeine", "more than 1%"]]) });
+  const [answer] = result.answers;
+  assert.equal(answer.verdict, "permission");
+  assert.equal(answer.live, false);
+  assert.equal(answer.checkedAt, "2026-12-26T09:00:00.000Z");
+  assert.doesNotMatch(lines(result), /Checked on the official pages/);
+  assert.match(lines(result), /couldn’t open the official page just now\. This is our check of 2026-12-26[\s\S]*Saved check, 2026-12-26 09:00 UTC/);
+});
+
+test("a permit rule on a saved check keeps its papers and its note", async () => {
+  const { ask, lines } = await deskWith("georgia", ["mfa"]);
+  const result = ask({ items: ["codeine"] });
+  const [answer] = result.answers;
+  assert.match(lines(result), /papers in English and a customs declaration/);
+  assert.equal(answer.verdict, "permission");
+  assert.equal(answer.live, false);
+  assert.match(answer.note, /couldn’t read.*papers in English and a customs declaration/);
+  assert.equal(answer.papers.length, 3);
+});
+
+test("a rule that names the papers to bring stands on a recent saved check, and says so", async () => {
+  const asked = { items: ["codeine"] };
+  const { ask, lines } = await deskWith("australia", ["odc"]);
+  const result = ask(asked);
+  const [answer] = result.answers;
+  assert.equal(answer.verdict, "papers");
+  assert.equal(answer.live, false);
+  assert.equal(answer.saved, "did not answer");
+  assert.equal(answer.checkedAt, "2026-12-26T09:00:00.000Z");
+  assert.match(answer.words, /You need a prescription or letter from your doctor/);
+  assert.match(answer.url, /odc\.gov\.au/);
+  assert.match(answer.note, /couldn’t read.*Open it before you fly/);
+  assert.match(lines(result), /This is our check of 2026-12-26/);
+  assert.doesNotMatch(lines(result), /Checked on the official pages/);
+  const now = Date.parse("2026-12-30T10:00:00Z");
+  for (const [why, last] of [
+    ["over 30 days old", { checkedAt: new Date(now - 30 * DAY_MS - 1000).toISOString() }],
+    ["dated in the future", { checkedAt: new Date(now + 1000).toISOString() }],
+    ["the page had changed", { same: false }], ["the sentence was gone", { found: [] }],
+  ]) {
+    const old = (await deskWith("australia", ["odc"], now, last)).ask(asked).answers[0];
+    assert.equal(old.verdict, "again", why);
+    assert.equal(old.words, undefined, why);
+  }
+});
+
+test("Australia's page is slow, refuses or hangs up: the dated check is shown each time, never as a live one", async () => {
+  for (const why of ["was too slow", "refused to be read by a program", "closed the connection", "did not answer"]) {
+    const { ask, lines } = await deskWith("australia", ["odc"], undefined, { why });
+    const result = ask({ items: ["codeine"] });
+    const [answer] = result.answers;
+    assert.equal(answer.verdict, "papers", why);
+    assert.equal(answer.live, false, why);
+    assert.equal(answer.saved, why);
+    assert.equal(answer.checkedAt, "2026-12-26T09:00:00.000Z");
+    assert.match(lines(result), /couldn’t open the official page just now\. This is our check of 2026-12-26/, why);
+  }
+  // In the same state, a plain yes from the same page is not given.
+  const { ask } = await deskWith("australia", ["odc"], undefined, { why: "closed the connection" });
+  assert.equal(ask({ items: ["paracetamol"] }).answers[0].verdict, "again");
+});
+
+test("a site that hangs up is named as such and left alone for a minute", async () => {
+  let asked = 0;
+  let now = Date.parse("2026-12-30T10:00:00Z");
+  const pages = new OfficialPages({ country: (await readCountries()).find(({ desk }) => desk === "australia"), now: () => now, fetch: async () => {
+    asked += 1;
+    throw Object.assign(new TypeError("fetch failed"), { cause: { code: "ECONNRESET" } });
+  } });
+  const seen = await pages.read("odc");
+  assert.deepEqual([seen.state, seen.why, seen.code, seen.refused], ["unread", "closed the connection", "ECONNRESET", true]);
+  now += 59 * 1000;
+  await pages.read("odc");
+  assert.equal(asked, 1);
+});
+
+test("a papers rule with nothing to bring is still no answer on a saved check", async () => {
+  const { RULES, ask } = await deskWith("australia", ["goods"]);
+  const plain = RULES.items.filter(({ enter }) => RULES.rules[enter]?.verdict === "papers" && RULES.rules[enter].source === "goods" && !RULES.rules[enter].bring?.length);
+  assert.ok(plain.length);
+  for (const { id } of plain) assert.equal(ask({ items: [id] }).answers[0].verdict, "again", id);
+});
+
+test("a dated change makes a saved rule stricter, never softer", async () => {
+  const { RULES, ask } = await deskWith("australia", ["goods"]);
+  const eggs = RULES.items.find(({ id }) => id === "eggs");
+  try {
+    for (const [verdict, expected] of [["no", "no"], ["fine", "permission"]]) {
+      RULES.changes = { ...RULES.changes, trial: { from: "2026-12-29", source: "arrival", words: "Trial.", say: "Trial", verdict, label: "Trial" } };
+      eggs.changes = ["trial"];
+      const [answer] = ask({ items: ["eggs"] }).answers;
+      assert.equal(answer.verdict, expected);
+      assert.equal(answer.live, false);
+    }
+    // A saved ban outranks a permit rule that starts on a day.
+    RULES.changes.trial = { ...RULES.changes.trial, verdict: "permission" };
+    const kept = RULES.rules.eggs.verdict;
+    RULES.rules.eggs.verdict = "no";
+    try { assert.equal(ask({ items: ["eggs"] }).answers[0].verdict, "no"); } finally { RULES.rules.eggs.verdict = kept; }
+  } finally { delete eggs.changes; delete RULES.changes.trial; }
+});
+
+test("a page that was down may be asked again after 8 seconds, a refusal after a minute", async () => {
+  for (const [status, waits] of [[503, 8], [403, 60]]) {
+    const { pages, site, clock } = await setUp();
+    site.status = status;
+    assert.equal((await pages.read("hsa")).state, "unread");
+    site.status = 200;
+    clock.now += waits * 1000 - 1;
+    assert.equal((await pages.read("hsa")).state, "unread", `${status} just before`);
+    clock.now += 2;
+    assert.equal((await pages.read("hsa")).state, "read", `${status} after`);
+  }
 });
 
 test("slow page: the check gives up in time and says why", async () => {

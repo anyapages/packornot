@@ -55,8 +55,19 @@ export function bankSize(raw, unit, today, airline = AIRLINE) {
   }
 }
 
+/** Two limits the size on the label does not answer. IATA sets the first, China’s aviation authority the second. */
+export const LIMITS = {
+  words: "Two at most for each person. Flights inside China also need a CCC mark on it.",
+  two: { words: "Passengers and crew are limited to no more than 2 power banks", url: official },
+  china: {
+    words: "自6月28日起禁止旅客携带没有3C标识、3C标识不清晰、被召回型号或批次的充电宝乘坐境内航班。",
+    translation: "From 28 June passengers may not take a power bank with no 3C (CCC) mark, an unclear 3C mark, or a recalled model or batch on flights inside China.",
+    url: "https://www.caac.gov.cn/xwzx/mhyw/art/2025/art_912097263.html",
+  },
+};
+
 export function bankShare(answer) {
   if (typeof answer.allowed !== "boolean") return "";
-  const result = answer.allowed ? "Mine can fly." : `Mine can't fly from ${answer.date.replace(/ \d{4}$/, "")}.`;
+  const result = answer.allowed ? "Mine is within the airline size limit." : `Mine can't fly from ${answer.date.replace(/ \d{4}$/, "")}.`;
   return `${result} Check yours: https://packornot.vercel.app/#power-bank`;
 }

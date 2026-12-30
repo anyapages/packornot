@@ -71,18 +71,20 @@ test("bottles use container capacity and only the applicable hand luggage rule",
   const general = limitAt("SIN");
   assert.equal(general.own, false);
   assert.equal(capacity("a bottle of shampoo"), null);
+  for (const text of ["100 ml tube and a half full bottle", "big shampoo bottle with only 50ml in it", "my shampoo bottle only has 50ml in it", "large bottle of shampoo containing 50ml", "a shampoo bottle with 50 ml", "there is 50 ml of shampoo in it", "shampoo bottle down to 50ml", "shampoo bottle, 50ml inside", "shampoo bottle that's got 50ml inside", "I put 50ml of shampoo into a bigger bottle", "shampoo bottle is a quarter full, about 50ml", "I poured 50ml of shampoo into a regular bottle", "shampoo bottle, 50ml of shampoo still inside", "shampoo bottle - 50ml in the bottom", "50 ml of shampoo from a big bottle", "my bottle has about 50 ml", "shampoo bottle, 50ml out of 250", "shampoo bottle, 50 ml at most inside", "large shampoo bottle, 50ml max inside", "big shampoo bottle, 50ml or so inside", "shampoo bottle, 50 ml of it", "big shampoo bottle, 50ml is all it has", "shampoo bottle, 50ml on the bottom", "shampoo bottle, 50ml is all it contains", "shampoo bottle, 50ml is all that remains", "shampoo bottle, 50 ml and the rest is empty", "big shampoo bottle, 50ml to use up", "big shampoo bottle, 50ml to go", "shampoo bottle, 50ml for the flight, rest is empty", "shampoo bottle, 50 ml to finish", "shampoo bottle, 50ml to transfer", "shampoo bottle, 50ml for refilling", "shampoo bottle, 50ml in"]) assert.equal(capacity(text), null, text);
+  for (const text of ["100ml shampoo bottle", "a bottle of shampoo, 100 ml", "I have 100 ml of shampoo", "a large 100 ml bottle", "a 100 ml bottle with shampoo in it", "shampoo bottle is 100ml", "a 100ml plastic travel bottle", "shampoo bottle (100 ml)", "100 ml shampoo", "shampoo bottle, 100 ml, in my cabin bag", "a bottle of shampoo 100ml to Dubai"]) assert.equal(capacity(text), 100, text);
   assert.equal(comparison(general, null, "handbag"), "");
-  for (const [text, ml] of [["100 ml",100], ["101ml",101], ["150 ml",150], ["half-empty 200 ml bottle",200], ["1.5 litres",1500]]) {
+  for (const [text, ml] of [["100 ml",100], ["101ml",101], ["150 ml",150], ["half-empty 200 ml bottle",200], ["100ml bottle half full of shampoo",100], ["1.5 litres",1500]]) {
     assert.equal(capacity(text), ml);
     for (const kind of ["handbag","cabin"]) {
-      assert.equal(comparison(general,ml,kind), ml <= 100 ? "Within general guidance." : "Over general guidance.");
-      for (const code of ["DUB","FCO","LHR"]) assert.equal(comparison(limitAt(code),ml,kind), "Within the container limit.");
+      assert.equal(comparison(general,ml,kind), `A ${ml} ml container is ${ml <= 100 ? "within" : "over"} general guidance.`);
+      for (const code of ["DUB","FCO","LHR"]) assert.equal(comparison(limitAt(code),ml,kind), `A ${ml} ml container is within the container limit.`);
     }
     assert.equal(comparison(general,ml,"checked"), "");
   }
-  assert.equal(comparison(limitAt("DUB"),2001,"handbag"),"Over the container limit.");
+  assert.equal(comparison(limitAt("DUB"),2001,"handbag"),"A 2001 ml container is over the container limit.");
   for (const code of ["FRA","MUC"]) assert.match(comparison(limitAt(code),150,"handbag"), /checkpoint/);
-  assert.equal(comparison(limitAt("DXB"),150,"cabin"),"Over the container limit.");
+  assert.equal(comparison(limitAt("DXB"),150,"cabin"),"A 150 ml container is over the container limit.");
   const london = {code:"LHR"}, sydney = {code:"SYD"}, singapore = {code:"SIN",desk:"singapore"};
   const route = out => legs(out,sydney,"australia").map(({code,to})=>limitAt(code,to).maxMl);
   assert.deepEqual(route([london]),[100,100]);
@@ -107,7 +109,7 @@ test("every security quotation including supporting lines has a saved date and f
 
 test("container size is per bottle and never converted from weight or guessed across items", async () => {
   const {capacity} = await js("liquids.js");
-  for (const [text,ml] of [["six bottles 0,1 L each",100],[".5 litre",500],["10-cl perfume",100],["400g jar",null],["250ml shampoo and 150ml gel",null],["1L water",1000],["-3ml",null]]) assert.equal(capacity(text),ml,text);
+  for (const [text,ml] of [["six bottles 0,1 L each",100],[".5 litre",500],["10-cl perfume",100],["400g jar",null],["250ml shampoo and 150ml gel",null],["1L water",1000],["-3ml",null],["1,000 ml bottle of shampoo",1000],["1 000 ml of shampoo",1000],["50 ml of shampoo in an 8 oz bottle",null],["3.4 oz shampoo",null],["1,500 ml bottle of shampoo",1500],["1.500 ml of shampoo",1500],["50ml of shampoo in a half litre bottle",null],["50ml of shampoo in a one-litre bottle",null],["half a litre of water",500],["a litre of water",1000],["1/2 litre of water",500],["a pint bottle with 50 ml",null],["50ml shampoo left in a full size bottle",null],["50ml of shampoo in a 250mls bottle",null],["50ml of shampoo in a half L bottle",null],["50ml of shampoo in a two litre bottle",null],["50 ml of shampoo in a big bottle",null],["shampoo in a 100 ml bottle",100],["100 ml bottle of shampoo in my hand luggage",100],["100ml shampoo in my cabin bag",100],["100 mls shampoo",100]]) assert.equal(capacity(text),ml,text);
 });
 
 test("medical equipment and exceptions are separate from sewing and ordinary limits", async () => {

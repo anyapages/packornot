@@ -21,6 +21,7 @@ const POLICY = [
   // Visitors choose their own AI provider, and the traveller's page reads the desks' agent files.
   "connect-src 'self' https:", "frame-src https:", "worker-src 'self' blob:", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
 ].join("; ");
+/** Other sites may put the small box and the desks' bridge in a frame. Every other page refuses one. */
 const open = [{ key: "Access-Control-Allow-Origin", value: "*" }];
 // Include the header on all paths, including shared files and host rewrites.
 function hostSettings(quiet = true) {
@@ -28,8 +29,9 @@ function hostSettings(quiet = true) {
   return {
     rewrites: [{ source: "/demo-router/v1/chat/completions", destination: "/api/demo-router" }, { source: "/live/:source", destination: "/api/live?source=:source" }],
     headers: [
-      { source: "/(.*)", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }, { key: "Referrer-Policy", value: "no-referrer" }, { key: "Content-Security-Policy", value: POLICY }, ...robots] },
-      { source: "/", headers: [{ key: "X-Frame-Options", value: "DENY" }] },
+      { source: "/(.*)", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }, { key: "Referrer-Policy", value: "no-referrer" }, ...robots] },
+      { source: "/((?!box\\.html$|bridge/).*)", headers: [{ key: "Content-Security-Policy", value: `${POLICY}; frame-ancestors 'none'` }, { key: "X-Frame-Options", value: "DENY" }] },
+      { source: "/(box\\.html|bridge/.*)", headers: [{ key: "Content-Security-Policy", value: POLICY }] },
       { source: "/(.*).json", headers: open },
       { source: "/.well-known/ai-catalog.json", headers: [{ key: "Content-Type", value: "application/ai-catalog+json" }] },
       { source: "/runtime/(.*)", headers: open },

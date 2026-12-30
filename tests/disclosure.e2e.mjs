@@ -38,6 +38,8 @@ try {
     }
     await page.waitFor(`document.querySelector("#check h2")?.textContent === "Shall I ask ${country}?"`, country);
     const origin = sites[country.toLowerCase()];
+    const posted = () => page.requests.filter(({ method }) => method !== "GET");
+    assert.deepEqual(posted(), [], "nothing about the bag leaves before the yes");
     const received = `calls.filter(call => call.origin === "${origin}").map(call => call.request)`;
     assert.deepEqual(await page.evaluate(received), []);
     const text = await page.text("#sent");
@@ -50,6 +52,8 @@ try {
     assert.deepEqual(await page.evaluate(received), [{
       user_message: { type: 2, text }, sly_data: {}, chat_filter: { chat_filter_type: "MINIMAL" },
     }]);
+    await page.waitFor(`!(${screen("consent")}) || document.querySelector("#check h2")?.textContent === "Shall I ask Australia?"`, "an answer or the next question");
+    assert.deepEqual(posted(), [], "and the script needs no server after it");
     assert.deepEqual(problems, []);
     console.log("PASS", line, text);
   }

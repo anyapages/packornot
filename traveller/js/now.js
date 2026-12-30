@@ -81,6 +81,8 @@ export function nowCard({ desks, adviceOf }) {
     if (!asked.has(name)) asked.set(name, feed(name).then((body) => { if (!body) asked.delete(name); return body; }));
     asked.get(name).then((body) => fill(line, body ? words(body, from) : [], from, body));
   }
+  // When nothing answers, one line says so.
+  Promise.all(reads.map(({ name }) => asked.get(name))).then((all) => { if (all.length && !all.some(Boolean)) list.replaceChildren(node("li", "No live travel news answered just now.")); });
   box.append(node("h3", "Right now"), list, node("p", "News, not a promise. None of this says that a flight will leave or a place is safe.", "note"));
   return box;
 }

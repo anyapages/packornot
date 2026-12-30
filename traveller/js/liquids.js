@@ -94,11 +94,12 @@ export function comparison(limit, ml, kind, things = []) {
   const max = limit.maxMl;
   if (!max) return "";
   const basis = !limit.own ? "general guidance" : limit.say.includes("checkpoints") ? "the conventional checkpoint limit" : "the container limit";
-  return ml > max ? `Over ${basis}.` : `Within ${basis}.`;
+  // The size may have been read from a sentence, so the answer says which container it is about.
+  return `A ${ml} ml container is ${ml > max ? "over" : "within"} ${basis}.`;
 }
 
 export function sizeField(ml, update) {
-  const label = node("label", ml ? "Size (ml)" : "What size is the container in ml?", "capacity");
+  const label = node("label", ml ? "Container size (ml)" : "What size is the container in ml?", "capacity");
   const input = Object.assign(node("input"), { type: "number", min: "0.001", step: "any", inputMode: "decimal", value: ml || "", autocomplete: "off" });
   input.addEventListener("input", () => update(input.valueAsNumber > 0 ? input.valueAsNumber : null));
   label.append(input);

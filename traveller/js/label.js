@@ -12,7 +12,7 @@ export function readLabel(text) {
     const derived = mah.length === 1 && v.length === 1 && mah[0] * v[0] / 1000;
     if (wh.length > 1 || (derived && wh.length && Math.abs(derived - wh[0]) > 0.01)) return null;
     const value = wh[0] ?? derived;
-    if (value > 0 && value <= 10000) return { kind: "bank", value: Number(value.toFixed(6)), basis: wh.length ? "" : mah[0] + " mAh × " + v[0] + " V ÷ 1,000" };
+    if (value > 0 && value <= 10000) return { kind: "bank", value: wh[0] ?? Number(value.toFixed(6)), basis: wh.length ? "" : mah[0] + " mAh × " + v[0] + " V ÷ 1,000" };
   } else if (ml.length === 1 && ml[0] > 0 && /\b(shampoo|conditioner|lotion|perfume|water|shower gel|mouthwash)\b/i.test(clean) && !/\b(mg|dose|medicine|syrup|prescription|injection)\b/i.test(clean)) {
     return { kind: "bottle", value: ml[0] };
   }

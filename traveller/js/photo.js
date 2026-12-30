@@ -176,10 +176,13 @@ export class Photo {
     input.addEventListener("change", () => {
       const [file] = input.files;
       input.value = "";
+      if (!input.isConnected) return;
       if (file) this.look(file);
       else this.fail("No photo taken. Choose a saved one.");
     });
-    if (camera) input.addEventListener("cancel", () => this.fail("Camera closed or blocked. Choose a saved photo."));
+    if (camera) input.addEventListener("cancel", () => {
+      if (input.isConnected) this.fail("Camera closed or blocked. Choose a saved photo.");
+    });
     label.append(input);
     return label;
   }
@@ -200,17 +203,33 @@ export class Photo {
     if (!navigator.onLine) return this.fail(offline);
     const choices = row(this.chooser("Choose photo"), this.type());
     const hint = node("p", "No camera? Choose a saved photo or type it.", "note");
+    hint.setAttribute("role", "status");
     this.show(node("h2", "Show it"), node("p", "Fill the frame with one label. Leave faces, cards and passports out."), choices, hint,
       node("p", privacy() + " The label reader needs about 6 MB the first time.", "note"));
     // On a computer the file window is the only way in, so open it with the same tap.
     if (matchMedia("(min-width: 961px) and (pointer: fine)").matches) choices.querySelector("input").click();
-    try {
-      if ((await navigator.permissions?.query({ name: "camera" }))?.state === "denied") {
-        hint.textContent = "Camera blocked. Choose a saved photo or type it.";
+    let permission, devices;
+    try { permission = await navigator.permissions?.query({ name: "camera" }); }
+    catch { /* Some browsers cannot query camera permission. */ }
+    if (!choices.isConnected) return;
+    const blocked = "Camera blocked. Choose a saved photo or type it.";
+    if (permission?.state === "denied") {
+      hint.textContent = blocked;
+      return;
+    }
+    try { devices = await navigator.mediaDevices?.enumerateDevices?.(); }
+    catch (error) {
+      if (error?.name === "NotAllowedError" || error?.name === "SecurityError") {
+        if (choices.isConnected) hint.textContent = blocked;
         return;
       }
-    } catch { /* Some phones only offer the native chooser. */ }
+      // The phone's native chooser can still work when enumeration is unsupported.
+    }
     if (!choices.isConnected) return;
+    if (devices && !devices.some(device => device.kind === "videoinput")) {
+      hint.textContent = "No camera available. Choose a saved photo or type it.";
+      return;
+    }
     const camera = this.chooser("Take a photo", true);
     if (matchMedia("(max-width: 600px), (max-width: 960px) and (pointer: coarse)").matches) {
       choices.firstElementChild.className = "quiet";

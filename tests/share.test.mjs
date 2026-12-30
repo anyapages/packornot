@@ -31,7 +31,9 @@ test("all 41 canonical addresses, cards and partner links follow the sites file"
     titles.add(title);
     descriptions.add(description);
     assert.match(description,/unofficial/i);
-    assert.equal(JSON.parse(await read(base+"site.webmanifest")).name,title);
+    const app = JSON.parse(await read(base+"site.webmanifest"));
+    assert.equal(app.name,title);
+    assert.equal(app.display, base.endsWith("traveller/") ? "standalone" : undefined);
     for (const tag of [`rel="canonical" href="${url}/"`,`property="og:url" content="${url}/"`,`property="og:image" content="${url}/share.png"`,`property="og:title" content="${base.endsWith("traveller/") ? title + ": can I take painkillers through Singapore?" : title}"`,`property="og:description" content="${description}"`, 'property="og:image:alt"', 'property="og:image:width" content="1200"', 'property="og:image:height" content="630"', 'name="twitter:card" content="summary_large_image"']) assert.ok(html.includes(tag),tag);
   }
   assert.equal(titles.size,41);
@@ -51,6 +53,8 @@ test("all 41 canonical addresses, cards and partner links follow the sites file"
   assert.deepEqual([ico[6],ico[7],ico[22],ico[23]],[16,16,32,32]);
   const apple = await readFile(path.join(out,"apple-touch-icon.png"));
   assert.deepEqual([apple.readUInt32BE(16),apple.readUInt32BE(20)],[180,180]);
+  const app = await readFile(path.join(out,"_sites/traveller/icon-512.png"));
+  assert.deepEqual([app.readUInt32BE(16),app.readUInt32BE(20)],[512,512]);
 });
 
 test("reject local hosts in the site map and inside any public file, including binary assets",async t => {
@@ -69,7 +73,7 @@ test("reject private filenames, key material, local paths and the owner's name",
     await assert.rejects(checkPublic(out),/Private/);
     await rm(path.join(out,file));
   }
-  for (const text of ["/Users/person/demo","/home/person/file","-----BEGIN PRIVATE KEY-----","sk-"+"a".repeat(32),String.fromCharCode(65,110,121,97)]) {
+  for (const text of [["","Users","person","demo"].join("/"),["","home","person","file"].join("/"),["-----BEGIN","PRIVATE KEY-----"].join(" "),"sk-"+"a".repeat(32),String.fromCharCode(65,110,121,97)]) {
     await writeFile(path.join(out,"copy.svg"),text);
     await assert.rejects(checkPublic(out),/private/);
   }

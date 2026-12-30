@@ -32,7 +32,7 @@ test("the gum hook quotes the dated Customs exception and keeps nicotine gum sep
   const [gum] = ask("singapore", ["chewing-gum"], "enter").answers;
   assert.match(gum.words, /excluding Health Sciences Authority approved oral dental and medicinal chewing gum/);
   assert.ok(page.includes(gum.words) && page.includes(gum.url));
-  assert.match(page, /Updated 24 February 2026 · Checked 29 December 2026/);
+  assert.match(page, /Updated 24 February 2026 · Checked 30 December 2026/);
   assert.equal(sent("singapore", "Entering the country: nicotine chewing gum?"), "nicotine-patch no");
 });
 
@@ -69,7 +69,7 @@ const FOUND = [
   ["japan", "vape (it has nicotine)", "vape fine", /60 cartridges, or 120 ml/],
   ["japan", "vape (no nicotine)", "vape ask", /not regulated by this law/],
   ["japan", "vape (not sure)", "vape ask", /count it as a medicine/],
-  ["turkiye", "vape", "vape fine", /cut the 10 disposables to 3/],
+  ["turkiye", "vape", "vape fine", /“up to 10 disposable e-cigarettes” have been changed to “up to 3/],
   ["united_states", "vape", "vape papers", /declare all tobacco and vape products/],
   ["georgia", "vape", "vape ask", /50 ml/],
   ["poland", "vape", "vape ask", /50 millilitres/],
@@ -394,6 +394,19 @@ test("a ban with exceptions for where a thing comes from counts as a ban only fo
   assert.equal(standing(ask("china", ["meat"], "enter").answers[0], "IE"), "no");
 });
 
+test("only a desk that was silent or whose page was slow or down is asked twice", async () => {
+  const { worthAnother } = await import(path.join(out, "traveller/js/around.js"));
+  const heard = (stands, saved) => ({ answers: [{ stands: "no", saved: "" }, { stands, saved }] });
+  assert.ok(worthAnother({ answers: [] }));
+  assert.ok(worthAnother(heard("again", "was too slow")));
+  assert.ok(worthAnother(heard("again", "did not answer")));
+  assert.ok(!worthAnother(heard("again", "refused to be read by a program")), "a refusal is respected");
+  assert.ok(!worthAnother(heard("again", "closed the connection")), "so is a site that hangs up");
+  assert.ok(!worthAnother(heard("again", "asks automated readers to stay away")), "robots.txt is respected");
+  assert.ok(!worthAnother(heard("again", "")), "a page that changed stays changed");
+  assert.ok(!worthAnother(heard("no", "did not answer")), "a recent saved ban is an answer");
+});
+
 test("the way around the world passes every place once and is no longer than going to the nearest one each time", async () => {
   const { roundTrip } = await import(path.join(out, "traveller/js/around.js"));
   const places = countries.map(({ desk, airport }) => ({ desk, lat: airport.lat, lon: airport.lon }));
@@ -473,6 +486,51 @@ test("a model saying yes cannot change China's ban on an unmarked power bank", a
   await model.chat({ messages: [tool, { role: "assistant", content: reply.content }] });
   assert.deepEqual(received.map(a => [a.item, a.verdict]), [["power-bank", "no"]]);
   assert.match(received[0].label, /not allowed/i);
+});
+
+test("the Philippines: thirty days is not enough to know, the total counts as well", () => {
+  const said = (text) => { const asked = desks.philippines.readRequest(`Entering the country: ${text}?`); return desks.philippines.answer({ ...asked, visit: "enter" }, checks.philippines, NOW).answers[0]; };
+  const total = /total quantities of the dangerous drugs, in base form, shall exceed the maximum threshold limit set by the INCB/;
+  for (const medicine of ["codeine", "zolpidem", "methylphenidate", "amphetamine", "painkillers (morphine)", "sleeping tablets (diazepam)", "ADHD medicine (methylphenidate)", "prescription medicine (a narcotic medicine)"]) {
+    const known = medicine.endsWith(")") ? medicine.slice(0, -1) + ", " : `${medicine} (`;
+    const days = said(`${known}up to 30 days)`);
+    assert.equal(days.verdict, "asks", medicine);
+    assert.match(days.question.ask, /total over the INCB limit/, medicine);
+    assert.match(days.question.words || days.words, total);
+    const within = said(`${known}up to 30 days, within the limit)`);
+    assert.equal(within.verdict, "papers", medicine);
+    const over = said(`${known}up to 30 days, over the limit)`);
+    assert.equal(over.verdict, "permission", medicine);
+    assert.match(over.words, total);
+    assert.match(over.note, /home country[\s\S]*Philippine drug agency/);
+    for (const unknown of ["no limit listed", "not sure"]) assert.equal(said(`${known}up to 30 days, ${unknown})`).verdict, "ask", `${medicine}: ${unknown}`);
+  }
+  const long = said("codeine (more than 30 days)");
+  assert.equal(long.verdict, "permission");
+  assert.match(long.note, /certificate from the drug authority of your home country/);
+  assert.deepEqual(long.papers.map(({ name }) => /home country|Philippine Drug/.test(name)).filter(Boolean).length, 2);
+});
+
+test("a rule that turns on a total amount says so", () => {
+  const first = (desk, text) => { const asked = desks[desk].readRequest(`Entering the country: ${text}?`); return desks[desk].answer({ ...asked, visit: "enter" }, checks[desk], NOW).answers[0]; };
+  for (const medicine of ["zolpidem", "methylphenidate"]) {
+    const japan = first("japan", medicine);
+    assert.match(japan.label, /up to the total in its table/);
+    assert.match(japan.note, /Over that total[\s\S]*certificate from your doctor/);
+  }
+  assert.match(first("ghana", "codeine").note, /UN tables set the most you may bring/);
+  assert.match(first("united_states", "codeine").note, /at most 50 dosage units in total/);
+});
+
+test("a thing without a rule is a question for customs, and a medicine is not", async () => {
+  const { answersTo } = await import(path.join(out, "traveller/js/desk-answers.js"));
+  const about = (desk, id, name) => answersTo([id], { desk, answers: [], vague: [], unknown: [name] })[0];
+  const cigarettes = about("ireland", "cigarettes", "cigarettes");
+  assert.equal(cigarettes.verdict, "ask");
+  assert.equal(cigarettes.open, "the customs service of Ireland, or its embassy");
+  assert.match(cigarettes.openAt, /^https:\/\/www\.revenue\.ie\//);
+  assert.equal(about("finland", "goods", "goods")?.openAt ?? "", "", "a page about medicines is no page about presents");
+  assert.equal(about("australia", "tadalafil", "tadalafil")?.open, undefined);
 });
 
 test("the five reviewed entry answers stay within their saved passages", () => {

@@ -176,7 +176,7 @@ async function common(folder) {
   const links = Object.entries(cities).map(([code, city]) => ({ code, city, url: sources[code].url }));
   await writeFile(path.join(folder, "js/airport-links.js"), `export const LINKS = ${JSON.stringify(links)};\n`);
   // How the desks read everyday words and amounts. The page reads a typed question the same way.
-  for (const name of ["chat-voice.js", "packing.js", "classes.js", "kinds.js", "entry-core.js", "everyday.js", "said.js", "when.js"]) await cp(path.join(ROOT, "desk-kit/js", name), path.join(folder, "js", name));
+  for (const name of ["passage.js", "chat-voice.js", "packing.js", "classes.js", "kinds.js", "entry-core.js", "everyday.js", "said.js", "supply.js", "tongues.js", "when.js"]) await cp(path.join(ROOT, "desk-kit/js", name), path.join(folder, "js", name));
 }
 
 async function writeJson(folder, files) {
@@ -233,7 +233,7 @@ export async function build({ sites, countries, codeLink = false, out = path.joi
   const tries = await json(path.join(ROOT, "evidence/ai-tries.json"));
   // Where each desk lives and its airport. No rules: this site has none.
   const desks = Object.fromEntries(countries.map((country) => [country.desk, { customs: customsPage(country), ids: country.items.map(item => item.id), tool: slug(country), place: country.country, city: country.city, airport: country.airport.code, timeZone: country.airport.timeZone, lat: country.airport.lat, lon: country.airport.lon, code: country.code, origin: new URL(sites[country.desk]).origin }]));
-  await writeFile(path.join(traveller, "js/desks.js"), `// Made by tools/build.mjs from countries/ and the sites file.\nexport const DESKS = ${JSON.stringify(desks, null, 2)};\n\n// Do the desks answer about visas?\nexport const VISA = ${visa};\n\n// Things that only some desks have a rule for.\nexport const MORE = ${JSON.stringify(moreItems(countries, MEDICINES).map(({ id, name, short, aliases }) => ({ id, name, short, aliases })))};\n\n// From the saved comparison.\nexport const AI_TRIES = ${JSON.stringify({ model: tries.model, asked: tries.asked, times: tries.answers.length, allowed: tries.patchAllowed })};\n`);
+  await writeFile(path.join(traveller, "js/desks.js"), `// Made by tools/build.mjs from countries/ and the sites file.\nexport const DESKS = ${JSON.stringify(desks, null, 2)};\n\n// Do the desks answer about visas?\nexport const VISA = ${visa};\n\n// Things that only some desks have a rule for.\nexport const MORE = ${JSON.stringify(moreItems(countries, MEDICINES).map(({ id, name, short, aliases }) => ({ id, name, short, aliases })))};\n\n// From the saved comparison.\nexport const AI_TRIES = ${JSON.stringify({ asked: tries.asked, times: tries.answers.length, allowed: tries.patchAllowed })};\n`);
   const liquids = await readLiquids();
   const airportChecks = (await json(path.join(ROOT, "countries/checks.json"))).airports || {};
   await writeFile(path.join(traveller, "js/airport-rules.js"), `// Made by tools/build.mjs from airport-rules/liquids.json.\nexport const LIQUIDS = ${JSON.stringify({ sources: liquids.sources, rules: liquids.rules, things: liquids.things })};\n\n// The last time tools/check-words.mjs found these words on the airports' pages.\nexport const SAVED = ${JSON.stringify(airportChecks)};\n${hashTable(liquids, airportChecks)}\n`);

@@ -82,7 +82,7 @@ try {
     await page.set("passport", passport);
     await page.evaluate(`document.querySelector("#where").click()`);
     await page.click(at("own-trip"));
-    await page.set("stop", other);
+    await page.set("stop", other); await page.set("control", "transit");
     await page.click('[value="paracetamol"]');
     await page.click(at("check"));
     await page.waitFor(screen("consent"), "the first question");
@@ -107,7 +107,7 @@ try {
     await page.set("passport", "FJ");
     await page.evaluate(`document.querySelector("#where").click()`);
     await page.click(at("own-trip"));
-    await page.set("stop", first.desk);
+    await page.set("stop", first.desk); await page.set("control", "transit");
     await page.click('[value="paracetamol"]');
     await page.click(at("check"));
     await page.click(at("yes"));

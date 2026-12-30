@@ -23,7 +23,7 @@ export class Talk {
   }
 
   /** :param text: Every word of the request, as it is sent. */
-  agent(text) { return this.line("agent", "Your agent", [text]); }
+  agent(text) { return this.line("agent", "Your AI agent", [text]); }
 
   desk({ desk, answers, entry = null }) {
     const open = answers.filter(({ question }) => question);
@@ -43,6 +43,6 @@ export class Talk {
 /** The words that wait for a yes, in the same shape as the lines that were sent. */
 export function draft(text) {
   const talk = new Talk();
-  talk.line("agent", "Your agent", [text], "sent").dataset.draft = "true";
+  talk.line("agent", "Your AI agent sends", [text], "sent").dataset.draft = "true";
   return talk.list;
 }

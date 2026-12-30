@@ -56,6 +56,17 @@ export function noteOnly(value) {
     || /^(?:(?:x\s*)?\d+(?:[.,]\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|a few)(?:\s*(?:x|mg|mcg|g|kg|ml|cl|l|oz|wh|units?|packs?|boxes|bottles?|pieces?|tabs?|tablets?|caps?|capsules?|pills?|days?|weeks?|months?|supply|each|only|total|left|spares?))*[.?!]*$/i.test(text);
 }
 
+// Words that name no item. "A refill", "my old packet" and "what is left from last month" are more of the thing before them.
+const NAMES_NOTHING = new Set(("a an the my our his her their its your this that these those another other others second third extra more additional spare few some any couple bit little lot lots several half whole rest last first next new old opened open unopened loose separate different same small big full empty "
+  + "one two three four five six seven eight nine ten eleven twelve fifteen twenty thirty dozen "
+  + "box boxes pack packs packet packets strip strips blister blisters bottle bottles tablet tablets pill pills capsule capsules dose doses supply supplies refill refills backup buffer reserve reserves leftover leftovers top-up "
+  + "day days week weeks wk wks month months mth mths year years what whats is are was were left remaining from of for in on at with as well too also just about maybe case later before over home it them has have had got i we he she they me him us wife husband partner mum mom dad mother father son daughter child friend emergency emergencies delay delays bag suitcase handbag luggage pocket").split(" "));
+const CONTAINERS = /\b(?:box(?:es)?|packs?|packets?|strips?|blisters?|bottles?|tablets?|pills?|capsules?|doses?|suppl(?:y|ies)|refills?|backups?|buffer|reserves?|leftovers?|top-up|days?|weeks?|wks?|months?|mths?|left|same|some|few|more|extra|rest|others?)\b/i;
+function namesNothing(tail) {
+  const said = tail.split(/[,;\n+&.?!]|\b(?:and|plus|to|into)\b/i)[0].toLowerCase().replace(/[’']/g, "").match(/[\p{L}\p{N}-]+/gu) || [];
+  return said.length > 0 && CONTAINERS.test(said.join(" ")) && said.every(word => NAMES_NOTHING.has(word) || /^\d+(?:d|wks?|mths?)?$/.test(word));
+}
+
 // Split lists outside details in brackets. Keep decimals, quantities and named combinations intact.
 export function itemParts(text) {
   const parts = [];
@@ -67,8 +78,21 @@ export function itemParts(text) {
     if (depth || join.includes(" ") || (join === "+" && !text[at+1]) || (join === "," && /\d/.test(text[at-1]) && /\d/.test(text[at+1]))) continue;
     const tail = text.slice(at + join.length).trim();
     if (join === "," && /^or\b/i.test(tail)) continue;
+    if (namesNothing(tail)) continue;
     if (noteOnly(tail.split(/[,;\n+&]|\band\b/i)[0])) continue;
     if (!tail || /^(?:without|no|not|neither)\b/i.test(tail)) continue;
+    // "2 in my carry-on and 1 in my bag" counts the same thing twice. It names nothing new.
+    if (/^(?:about |another )?(?:[$€£] ?)?(?:\d[\d,. ]*|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|another|a second)(?: ?(?:k|thousand|grand|hundred))? ?(?:more |days? |days’ )?(?:in|inside|with|for|on|at)\b/i.test(tail)) continue;
+    // "plus a few extra days", "and some spare tablets", "plus 2 wks extra": more of the same, however it is counted.
+    if (/^(?:(?:about|around|maybe|perhaps|another|a|an|the|some|any|few|couple|of|further|several|many|one|two|three|four|five|six|seven|eight|nine|ten|\d+) )*(?:(?:spare|extra|more|additional|other|leftover) )*(?:days?|wks?|weeks?|fortnights?|mths?|months?|yrs?|years?)\b/i.test(tail)) continue;
+    if (/^(?:(?:about|maybe|another|a|an|the|some|few|couple|of|several|\d+|one|two|three|four|five) )*(?:spare|extra|more|additional|leftover)\b(?: (?:tablets?|pills?|capsules?|packs?|packets?|box(?:es)?|bottles?|cartons?|cans?|ones?|doses?|strips?|cigarettes?|cash|money))?(?! (?:of|\p{L}))/iu.test(tail) || /^(?:(?:another|a|some|few|couple|of|several) )+(?:spare|extra|more|additional|leftover) (?:tablets?|pills?|capsules?|packs?|packets?|box(?:es)?|bottles?|cartons?|cans?|doses?|strips?)\b/i.test(tail)) continue;
+    // "and some extra to Switzerland", "and a bit more", "and another box".
+    if (/^(?:(?:about|maybe|perhaps|possibly|just|spare|extra|more|additional|another|a|an|the|my|some|any|few|bit|little|couple|lot|of|several|\d+|one|two|three|four|five) )*(?:spares?|extras?|more|additional|leftovers?|reserves?|box(?:es)?|packs?|packets?|strips?|doses?|tablets?|pills?|capsules?)(?=$|[.?!]| (?:in|for|with|to|into|at|on|just|as|if|too|from|left)\b)/i.test(tail)) continue;
+    // "plus a few for emergencies", "and some for my wife", "plus a backup", "plus a blister pack", "plus 2wks".
+    if (/^(?:(?:about|maybe|perhaps|just|another|a|an|the|my|spare|extra|small|little|emergency) )*(?:few|some|couple|bit|little|buffer|backups?|back-up|reserves?|top-up|(?:blister|emergency) (?:packs?|strips?|supply)|blisters?|supply)(?=$|[.?!]| (?:in|for|with|to|into|at|on|just|as|if|too|from|left)\b)/i.test(tail) || /^(?:about |another |maybe |an extra )*\d+ ?(?:d|days?|wks?|weeks?|mths?|months?)\b/i.test(tail)) continue;
+    // "plus 20 days just in case" and "and a month in my suitcase" say more about the thing before them.
+    if (/^(?:about |another |a further )?(?:\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten|fourteen|fifteen|twenty|thirty)[- ](?:more |extra )?(?:days?|weeks?|fortnights?|months?|years?)\b/i.test(tail)) continue;
+    if (/^(?:a|an|one|my|another)? ?(?:spares?|more|extra)(?: (?:one|bottle|packs?|packets?|box|carton|can))?(?=$|[.?!]| (?:in|for|with|to|into|at|on)\b)/i.test(tail)) continue;
     if (/^(?:copy of|another \d+[- ](?:day|week|month)|\d+ spares?\b)/i.test(tail)) continue;
     if (join === "," && /^(?:the .+ ones?|and|in|for|to|from|via|with|only|it|is|i|can|worth|original|prescribed|each|still|must|doctor|was|maybe|copy of|[\d.]+\s*(?:ml|g|kg|bottles?|jars?|tabs?|sheets?|days?|weeks?|months?))\b/i.test(tail)) continue;
     const part = text.slice(start, at).trim();
@@ -76,8 +100,25 @@ export function itemParts(text) {
     if (part) parts.push(part);
     start = at + join.length;
   }
-  return [...parts, text.slice(start).trim()].filter(Boolean);
+  // After a supply of medicine for so many days, a part that names no known thing may be more of that medicine:
+  // "plus what's in my pill organiser". It stays with the supply, and the desk asks.
+  const kept = [];
+  for (const part of [...parts, text.slice(start).trim()].filter(Boolean)) {
+    const before = kept.at(-1);
+    // "I have a spare strip, plus 30 days of codeine": the strip is codeine too, as far as anyone can tell.
+    const opening = before?.replace(/^(?:(?:hi|hello|so|well|i|i['’]?ve|i['’]?m|we|we['’]?ve|have|got|also|can|may|could|take|bring|carry|taking|bringing|carrying|there['’]?s|there is)[ ,]+)+/i, "");
+    if (before && (onlyMore(opening) || namesNothing(opening) || (/\b(?:days?|weeks?|months?)['’]?s?(?: (?:worth|supply))? of \p{L}/iu.test(part) && ((!clash(before) && !category(before)) || /\b(?:(?:some|few|more|others?)(?= (?:in|at|from|left|with|on|already)\b|$)|pills?|tablets?|capsules?|strips?|organi[sz]er)\b/i.test(opening)))) && LASTS.test(part) && category(part) === KINDS[1]) { kept[kept.length - 1] = `${before} plus ${part}`; continue; }
+    if (before && LASTS.test(before) && category(before) === KINDS[1] && (/\b(?:pill|tablet|medicine) ?(?:box|case|organi[sz]er|tin|bag|pot)\b/i.test(part) || onlyMore(part) || (!clash(part) && !category(part)))) kept[kept.length - 1] = `${before} plus ${part}`;
+    else kept.push(part);
+  }
+  return kept;
 }
+// "The old prescription's tablets" are medicine, but no other medicine by name.
+const onlyMore = (part) => {
+  const said = part.split(/\b(?:to|into)\b/i)[0].toLowerCase().replace(/[’']s?\b/g, "").match(/[\p{L}\p{N}-]+/gu) || [];
+  return said.length > 0 && said.every(word => NAMES_NOTHING.has(word) || /^(?:prescriptions?|medicines?|medications?|meds|painkillers?|tabs|caps)$/.test(word));
+};
+const LASTS = /\b(?:\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten|fourteen|fifteen|twenty|thirty)[- ]?(?:days?|d|wks?|weeks?|fortnights?|mths?|months?)\b/i;
 
 const food = new Set(["fruit","meat","cheese","eggs","fish","snacks","alcohol","flowers","seeds"].flatMap(id => [one(id), ...SAME[id]]).concat(ANY_MEAT, "butter", "cream", "honey", "jam", "coffee", "tea", "juice", "water", "sugar", "rice", "bread", "food", "milk", "chocolate", "salt", "pepper", "oil", "soup", "sauce"));
 // Only menu routing is shared across countries. These terms never become aliases

@@ -1,5 +1,8 @@
 const Listener = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition;
 const LANGUAGE = "en-GB";
+// Listen in the language of the phone, when the search can read it. Everything is still read aloud in the language it is written in.
+const HEARD = navigator.languages?.find((one) => /^(?:en|es|fr|pt|de|id|sw|ru|ar|hi|th|zh)\b/.test(one)) || LANGUAGE;
+const HEARS = /^en\b/.test(HEARD) ? LANGUAGE : HEARD;
 const TROUBLE = {
   "not-allowed": "This page may not use the microphone. Type instead.",
   "service-not-allowed": "Voice input is unavailable. Type instead.",
@@ -69,7 +72,7 @@ export class Speech {
     let listener, local = false;
     try { listener = new Listener(); } catch { this.note(TROUBLE["service-not-allowed"]); return; }
     try {
-      if ("processLocally" in listener && await Listener.available?.({ langs: [LANGUAGE], processLocally: true }) === "available") {
+      if ("processLocally" in listener && await Listener.available?.({ langs: [HEARS], processLocally: true }) === "available") {
         listener.processLocally = true;
         local = listener.processLocally === true;
       }
@@ -92,7 +95,7 @@ export class Speech {
 
   listen(listener, local, token) {
     if (token !== this.pending || this.listener) return;
-    Object.assign(listener, { lang: LANGUAGE, interimResults: true, maxAlternatives: 6 });
+    Object.assign(listener, { lang: HEARS, interimResults: true, maxAlternatives: 6 });
     this.listener = listener;
     this.press.ariaPressed = "true";
     this.note(local ? "Listening… Your voice stays on this device. Tap again to stop." : "Listening… Speak now. Tap again to stop.");

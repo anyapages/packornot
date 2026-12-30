@@ -4,9 +4,18 @@
 
 Can I take painkillers through Singapore? Your agent asks each country's desk and brings back the official sentence, its link and its date.
 
-There are 40 country desks. We run them, not the governments, and each one quotes its country's official pages.
+Forty country desks, each its own website with its own agent, quoting its country's official pages. Type it, say it or show it. Photos are read on your device.
 
-Type it, say it or show it. Photos are read on your device.
+| | |
+|---|---|
+| **37% to 2%** | wrong “go ahead” answers from three open AI models in our test, before and after seeing the desk's answer |
+| **839 of 839** | quoted passages found on 195 official pages, 30 December 2026 |
+| **29 seconds** | for 38 of 40 desks to answer about one bag |
+| **1,200+ tests** | and 19 suites that use the sites in a real browser |
+
+## Why it matters
+
+Travel and tourism added [$11.6 trillion](https://reports.weforum.org/docs/WEF_Travel_and_Tourism_Development_Index_2026.pdf) to the world economy in 2025. Every border has its own rules, and getting one wrong is expensive. IATA [asked 49 airlines](https://www.iata.org/en/pressroom/2026-releases/10-30-iata-calls-for-fairer-approach-to-inadmissible-passengers/): one passenger refused at the border in Europe costs an airline about $14,000 on average. For a traveller, it can cost the medicine or the flight.
 
 ## One question, one answer
 
@@ -17,6 +26,20 @@ Type it, say it or show it. Photos are read on your device.
 >
 > [Health Sciences Authority, Singapore](https://www.hsa.gov.sg/travelling-with-medication-and-medical-devices/personal-medications/). Page updated 23 October 2026.
 
+## Right words, wrong trip
+
+Ava changes her mind and books a hotel in Singapore. Now she must apply for approval first. But she still has the old sentence, and it is a real quote.
+
+Press **Try it on Singapore's site** under the new answer. Singapore's desk opens at its own address and asks one thing: “Will you go through passport control in Singapore with this medicine?”
+
+- **You change planes and stay inside.** No. The sentence fits.
+- **You have two tickets, so you collect your bag and check in again.** Yes. “Right words, wrong trip”, with the sentence that applies.
+- **You go into the city on a long stop.** Yes, the same. The desk also shows what the authority says about leaving the medicine behind.
+- **A delay turns into a hotel night.** Yes, if the hotel is past passport control.
+- **You don't know.** The desk tells you what to ask your airline.
+
+The desk compares the sentence with its latest check of the official page and shows the time. That check can be up to ten minutes old. An open card reads the page again after that. If only an older saved check is left, the desk says it can't tell. This needs no AI model and no key. It checks the words and the trip, not the person or the bag.
+
 ## Run it
 
 You need Node 22 or later. There is nothing to install.
@@ -25,6 +48,8 @@ You need Node 22 or later. There is nothing to install.
 node tools/build.mjs
 node tools/serve.mjs
 ```
+
+Before you put a copy online, write your own name and contact in `tools/operator.mjs`, and your own privacy notice and terms.
 
 Open http://127.0.0.1:4900/. Each of the 40 desks gets its own port right after it.
 
@@ -45,9 +70,17 @@ flowchart LR
 
 Each desk is a separate website with its own agent and `agent-manifest.json`, so other agents can ask it too. The desk's code picks the rule. The AI never does.
 
-Most pages are read live. A few refuse programs, so a person reads them and the answer shows that date. Visa answers use a dated copy too. If a page changed, cannot be read or was last checked over 30 days ago, you see “Check again before you fly”.
+Most answers use a check of the page made when you ask, or in the ten minutes before. If a page cannot be read, the desk shows its last saved check with the date, or tells you to ask. A saved check never says that something is allowed. If the wording has changed or the check is over 30 days old, you see “Check again before you fly”. The visa shortcut uses dated copies.
 
 Until you connect a real AI model, the chat follows a built-in script. In the chat, choose **Set up Otari** to sign in and set a spending limit, or open **AI model settings** to use your own key.
+
+## 66,000 questions
+
+40 countries × 75 things × 2 kinds of trip × 11 languages. That is 66,000 questions, before anyone makes a typo. Nobody knows all of them. Somebody who lives there knows one country very well.
+
+- **Know one country?** Add its desk.
+- **Got a wrong answer?** [Report a problem](../../issues/new/choose). Paste what you typed and what came back.
+- **Did it save something from the airport bin?** Give it a star, so the next traveller finds it.
 
 ## Add your country
 
@@ -87,7 +120,7 @@ The last two open Chrome. Set `CHROME` to its path if they cannot find it.
 
 There are 40 countries and 75 things, from chewing gum to drones, and no desk has a rule for all of them. Where a desk has none, it says “No rule confirmed” and names who to ask.
 
-The rules were read in December 2026. This is not legal or medical advice.
+The rules were read in December 2026 with AI help. This is an unofficial guide, not legal or medical advice.
 
 ## Thank you
 

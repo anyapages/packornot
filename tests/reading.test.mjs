@@ -244,7 +244,7 @@ test("each named destination is a separate choice in spoken order", async () => 
   assert.deepEqual(route.options.map((_, i) => {
     const { to, airportOnly } = route.select(i);
     return [to, airportOnly];
-  }), [["uae", true], ["qatar", true], ["japan", false]]);
+  }), [["uae", true], ["uae", false], ["qatar", true], ["qatar", false], ["japan", false]]);
   for (const text of ["Sudafed to Morocco then Spain?", "gum to Spain or China", "gum via Spain to Japan"]) {
     const { note, options } = await searchFor(text);
     assert.match(note, /no desk for Spain/);
@@ -265,7 +265,7 @@ test("an airport alone uses a transit draft and conflicting plans require a choi
     assert.deepEqual(route.desks, [{ desk: to, visit: "transit" }], text);
     assert.match(route.request(route.desks[0]), /^Only in the airport:/);
   }
-  for (const text of ["Tylenol 3 to Finland via Helsinki airport", "Adderall layover in Doha then enter Qatar", "gum in Singapore transit but leaving the airport", "gum in Singapore transit or entry"]) {
+  for (const text of ["Tylenol 3 to Finland via Helsinki airport", "Adderall layover in Doha then enter Qatar", "gum in Singapore transit but leaving the airport", "gum in Singapore transit or entry", "gum in transit in Singapore staying in the airport on two separate tickets", "gum in transit in Singapore but I clear immigration"]) {
     const result = await searchFor(text);
     assert.ok(result.options.every(option => option.pick));
     assert.deepEqual(result.options.map((_, i) => result.select(i).airportOnly), [true, false], text);
@@ -326,4 +326,52 @@ test("claims about permission do not change the question", async () => {
     const { items, to, ingredients, airportOnly } = (await searchFor(text)).select();
     assert.deepEqual([items, to, ingredients, airportOnly], [["amphetamine"], "japan", [], false]);
   }
+});
+
+test("words about the trip never hide the rule about the thing", async () => {
+  const first = async (text) => (await searchFor(text)).options[0]?.text;
+  assert.equal(await first("vape Bali"), "Vape to Indonesia");
+  assert.equal(await first("vape beach holiday Mexico"), "Vape to Mexico");
+  assert.equal(await first("codeine for my family trip to Singapore"), "Codeine painkillers to Singapore");
+  assert.equal(await first("ham Turkey"), await first("ham turkey"), "the bird is not a destination");
+  for (const text of ["cigarettes back to the UK from Thailand", "bringing dried mango home to my parents in Australia"]) assert.doesNotMatch((await searchFor(text)).note, /We found no rule about (bringing|cigarettes back)/, text);
+});
+
+test("two tickets or a city visit always ask whether they leave the airport", async () => {
+  for (const text of ["self transfer in Singapore with codeine", "I have two separate tickets and change in Singapore with codeine, going to Australia", "long layover in Singapore, going into the city, with codeine"]) {
+    const { options, note, select } = await searchFor(text);
+    assert.equal(options.length, 2, text);
+    assert.ok(options.every(({ pick }) => pick), "neither is chosen for them");
+    assert.match(note, /Will you stay in the airport or enter the country\?/);
+    assert.equal(/Ask your airlines/.test(note), !/city/.test(text), text);
+    assert.deepEqual([select(0).visit, select(1).visit], ["transit", "enter"], text);
+  }
+  const { options, select } = await searchFor("codeine from London to Australia via Singapore, staying in the airport");
+  assert.match(options[0].text, /changing in Singapore/);
+  assert.deepEqual([select().stop, select().visit], ["singapore", "transit"]);
+});
+
+test("a power bank or vape in a checked bag is an airport question as well", async () => {
+  for (const [text, thing] of [["can I put a power bank in checked luggage?", "battery"], ["vape in my suitcase", "vape"]]) {
+    const { options } = await searchFor(text);
+    assert.equal(options[0].note, "Departure airport security", text);
+    assert.match(options[0].text, thing === "battery" ? /Power banks/ : /Vape/);
+  }
+  assert.doesNotMatch((await searchFor("shampoo in checked luggage")).options[0]?.note || "", /Departure/);
+});
+
+test("medicine out of its box still leads to its question, with a word about the box", async () => {
+  for (const text of ["prescription medicine without the original box to Japan", "pills in a pill organiser to Thailand", "medicine without box to the UAE"]) {
+    const { note } = await searchFor(text);
+    assert.match(note, /What active ingredient is printed/, text);
+    assert.match(note, /Some countries ask for the original box\.$/, text);
+  }
+  assert.doesNotMatch((await searchFor("shoes without the box to Japan")).note, /original box/);
+});
+
+test("a country without a desk still leads to airport security where that has a rule", async () => {
+  const { options, note } = await searchFor("breast milk from the UK to Spain");
+  assert.equal(options[0].note, "Departure airport security");
+  assert.match(options[1].text, /Spain/);
+  assert.match(note, /outside our 40 country desks\. We can still show airport security rules\./);
 });

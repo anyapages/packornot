@@ -37,7 +37,7 @@ export function sentences(part, open = false) {
   const box = node("details", undefined, "said");
   box.open = open;
   box.append(node("summary", "Official sentence"));
-  for (const said of [part.local, part].filter(Boolean)) box.append(...(said.words ? quote(said) : [node("p", "This sentence has changed since we read it. Read the page.")]), source(said));
+  for (const said of [part.local, part].filter(Boolean)) box.append(...(said.words ? quote(said) : [node("p", "We could not confirm this sentence just now. Read the page.")]), source(said));
   box.append(...airportButton(part.name ? `What does the authority require for ${part.name}?` : "What does the authority require?", [part]));
   return box;
 }

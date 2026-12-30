@@ -4,7 +4,7 @@ let phone;
 export function watchPhone() {
   phone = matchMedia("(max-width: 600px), (max-width: 960px) and (max-height: 500px)");
   phone.addEventListener("change", arrangeOpening);
-  document.querySelector(".intro h1").after(node("p", "London → Singapore → Sydney", "phone-route"));
+  document.querySelector(".intro h1").after(node("p", "Ava’s trip · London → Singapore → Sydney", "phone-route"));
 }
 
 // Move the real controls so keyboard and reading order follow the picture on rotation.
@@ -13,7 +13,7 @@ export function arrangeOpening() {
   const opening = document.body.dataset.screen === "opening";
   const compact = phone.matches && opening;
   const check = document.querySelector("#check");
-  const shortcuts = document.querySelectorAll('.quick-links .compare, .guide > .compare, [aria-controls="assistant"]');
+  const shortcuts = document.querySelectorAll('.quick-links .chewing, .guide > .chewing, .quick-links .compare, .guide > .compare, [aria-controls="assistant"]');
   const fold = document.querySelector("details.gum");
   const below = document.querySelector(".below");
   const explore = check.querySelector(".plain.explore");
@@ -47,10 +47,11 @@ export function arrangeOpening() {
 }
 
 // Keep the quotation, its source and the save control together in reading order.
-export function sheetEvidence(parts, answer, hotel) {
+export function sheetEvidence(parts, answer, hotel, scored) {
   if (!phone.matches) return;
   const heading = parts.shift();
-  if (answer.verdict === "fine" && !hotel) heading.textContent = answer.label;
+  // A guess keeps the heading that says whether it was right.
+  if (answer.verdict === "fine" && !hotel && !scored) heading.textContent = answer.label;
   if (answer.verdict === "permission" && hotel) heading.textContent = "Approval needed to leave the airport";
   const reason = node("p", hotel ? "Ava would clear immigration with medicine that contains codeine."
     : "Ava stays in transit with medicine that contains codeine.", "sheet-reason");

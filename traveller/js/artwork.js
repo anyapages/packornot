@@ -54,7 +54,7 @@ void main(){
 
     vec2 q=gl_FragCoord.xy/uDots;
     float slant=smoothstep(.30,.40,abs(fract((q.x+q.y)/8.)-.5)), cross=max(slant,smoothstep(.30,.40,abs(fract((q.x-q.y)/8.)-.5))), dots=1.-smoothstep(1.1,1.9,length(fract(q/7.)*7.-3.5)), bars=smoothstep(.30,.40,abs(fract(q.y/8.)-.5));
-    vec3 fill=level==1.?mix(vec3(.760,.300,.110),vec3(.610,.190,.030),cross):level==2.?mix(vec3(.230,.390,.540),vec3(.090,.196,.302),slant):level==3.?mix(vec3(.360,.570,.730),vec3(.90,.95,.98),dots):level==4.?mix(vec3(.965,.850,.560),vec3(.800,.620,.250),bars):level==5.?vec3(.540,.735,.865):level==6.?mix(vec3(.930,.950,.962),vec3(.560,.645,.705),slant):c;
+    vec3 fill=level==1.?mix(vec3(.760,.300,.110),vec3(.610,.190,.030),cross):level==2.?mix(vec3(.230,.390,.540),vec3(.090,.196,.302),slant):level==3.?mix(vec3(.360,.570,.730),vec3(.90,.95,.98),dots):level==4.?mix(vec3(.965,.850,.560),vec3(.800,.620,.250),bars):level==5.?vec3(.540,.735,.865):level==6.?mix(vec3(.930,.950,.962),vec3(.560,.645,.705),slant):level==7.?mix(vec3(.985,.985,.985),vec3(.330,.400,.460),dots):c;
     fill*=mix(.90,1.,light);
     c=mix(c,mix(c,fill,land*step(.5,id)),uWorld);
     float share=uPicked>0.?part(uv,uPicked,-m.g):0., mine=smoothstep(.42,.58,share)*land;
