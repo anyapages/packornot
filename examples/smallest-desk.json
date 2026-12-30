@@ -1,0 +1,27 @@
+{
+  "desk": "smallest",
+  "country": "Singapore",
+  "code": "SG",
+  "city": "Singapore",
+  "airport": {"code": "SIN", "icao": "WSSS", "timeZone": "Asia/Singapore", "lat": 1.35, "lon": 103.99},
+  "authority": "Health Sciences Authority",
+  "contact": {"name": "Find a Singapore mission near you", "url": "https://www.mfa.gov.sg/i-need-help-overseas/find-an-overseas-mission/"},
+  "sources": {
+    "hsa": {
+      "name": "Health Sciences Authority, Singapore",
+      "url": "https://www.hsa.gov.sg/travelling-with-medication-and-medical-devices/personal-medications/",
+      "dated": "Last updated on (\\d{1,2} \\w+ \\d{4}) On this page"
+    }
+  },
+  "rules": {
+    "nicotine": {
+      "verdict": "no",
+      "source": "hsa",
+      "words": "Medications containing Nicotine that are obtained outside Singapore, including Nicotine Replacement Therapies* (e.g. nicotine chewing gums, lozenges, patches, sprays, inhalers)",
+      "also": ["Personal imports of the following are not permitted under any circumstances"]
+    }
+  },
+  "items": [
+    {"id": "nicotine-patch", "name": "Nicotine patch", "aliases": ["nicotine patches", "nicorette"], "enter": "nicotine"}
+  ]
+}

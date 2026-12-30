@@ -1,0 +1,60 @@
+{
+  "desk": "tunisia",
+  "country": "Tunisia",
+  "code": "TN",
+  "city": "Tunis",
+  "airport": {"code": "TUN", "icao": "DTTA", "timeZone": "Africa/Tunis", "lat": 36.851, "lon": 10.2272},
+  "authority": "Tunisian Customs and Tunisia's Ministry of Public Health",
+  "contact": {"name": "The health ministry, address and phone are on this form", "who": "the health ministry of Tunisia", "url": "https://www.incb.org/documents/Travellers/files/TUN_ENG_2017.pdf"},
+  "sources": {
+    "customs": {"name": "Tunisian Customs, medicines, in French", "url": "https://www.douane.gov.tn/medicaments/"},
+    "banned": {"name": "Tunisian Customs, prohibited goods, in French", "url": "https://www.douane.gov.tn/prohibitions-et-restrictions/"},
+    "form": {"name": "Tunisia's own form for travellers with controlled medicines, published by the UN drug control board", "url": "https://www.incb.org/documents/Travellers/files/TUN_ENG_2017.pdf", "same": "9e55e530a85572d3bf8e76ce1bcd11469920e05b04b7cc653cb140d583f649cb", "stated": "2017-12-12"},
+    "ukfo": {"name": "UK Foreign Office, entry rules for Tunisia", "url": "https://www.gov.uk/foreign-travel-advice/tunisia/entry-requirements", "by": "the United Kingdom"},
+    "ukhealth": {"name": "UK Foreign Office, health advice for Tunisia", "url": "https://www.gov.uk/foreign-travel-advice/tunisia/health", "by": "the United Kingdom"}
+  },
+  "rules": {
+    "controlled": {"verdict": "permission", "source": "form", "words": "Travellers are required to submit to the Tunisian embassy in their country of residence a circumstantiated report from their physician indicating the duration of their stay in Tunisia as well as a medical prescription covering this duration, in order to receive authorization to carry their medications into the country.", "also": ["Authorization is given on the condition that the traveller is not an addict and is not on a substitution treatment.", "28 days for narcotics taken orally"], "note": "Up to 28 days of narcotic medicines by mouth, 14 days by injection, and 3 months of psychotropic medicines. The form gives no time for how long it takes. The form does not name medicines. The UN lists codeine as a narcotic drug, and amfetamine, methylphenidate and zolpidem as psychotropic substances.", "bring": ["certificate", "prescription", "box"]},
+    "maybe": {"verdict": "ask", "source": "banned", "words": "Les stupéfiants et autres produits psychotropes.", "note": "Customs lists these as goods nobody may bring in. We found no page that says whether this medicine counts as one.", "translation": "Narcotics and other psychotropic products."},
+    "ordinary": {"verdict": "papers", "source": "customs", "words": "Les médicaments sont admis aux contrôles douaniers lorsqu’ils sont importés pour un usage personnel, c’est-à-dire en quantités correspondant à la durée de séjour en Tunisie, sous réserve de présenter au service des douanes un certificat médical délivré par un médecin.", "note": "The page makes no exception for medicines sold without a prescription.", "bring": ["doctor", "box"], "translation": "Medicines are admitted at customs when they are imported for personal use, that is, in amounts matching the length of the stay in Tunisia, provided a medical certificate from a doctor is shown to customs."},
+    "drone": {"verdict": "permission", "source": "ukfo", "words": "It is illegal to bring drones into Tunisia without authorisation.", "also": ["Any drones detected will be confiscated and stored until your departure."], "note": "The UK page says a drone found without it is kept until you leave."},
+    "cbd": {"verdict": "ask", "note": "We found no rule on an official page we could read that names CBD."},
+    "vape": {"verdict": "ask", "note": "We found no rule on an official page we could read that names vapes."},
+    "plastic": {"verdict": "ask", "note": "We found no rule on an official page we could read that names plastic bags in luggage."},
+    "binoculars": {"verdict": "ask", "note": "We found no rule on an official page we could read that names binoculars."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "form", "words": "Travellers are required to submit to the Tunisian embassy in their country of residence a circumstantiated report from their physician indicating the duration of their stay in Tunisia as well as a medical prescription covering this duration, in order to receive authorization to carry their medications into the country.", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "form", "words": "Travellers are required to submit to the Tunisian embassy in their country of residence a circumstantiated report from their physician indicating the duration of their stay in Tunisia as well as a medical prescription covering this duration, in order to receive authorization to carry their medications into the country.", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."}
+  },
+  "questions": {
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Travellers are required to submit to the Tunisian embassy in their country of residence a circumstantiated report from their physician indicating the duration of their stay in Tunisia as well as a medical prescription covering this duration, in order to receive authorization to carry their medications into the country.", "options": [{"say": "codeine", "enter": "controlled"}, {"say": "pseudoephedrine", "enter": "ordinary"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "sleep": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Travellers are required to submit to the Tunisian embassy in their country of residence a circumstantiated report from their physician indicating the duration of their stay in Tunisia as well as a medical prescription covering this duration, in order to receive authorization to carry their medications into the country.", "options": [{"say": "zolpidem", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Travellers are required to submit to the Tunisian embassy in their country of residence a circumstantiated report from their physician indicating the duration of their stay in Tunisia as well as a medical prescription covering this duration, in order to receive authorization to carry their medications into the country.", "options": [{"say": "codeine", "enter": "controlled"}, {"say": "tramadol", "enter": "maybe"}, {"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "brand": {"ask": "Is paracetamol the only active ingredient?", "help": "Paracetamol is also called acetaminophen. The same brands sell cold, night and extra-strong versions with more in them.", "source": "form", "words": "Travellers are required to submit to the Tunisian embassy in their country of residence a circumstantiated report from their physician indicating the duration of their stay in Tunisia as well as a medical prescription covering this duration, in order to receive authorization to carry their medications into the country.", "options": [{"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "something else too", "enter": "?cold"}, {"say": "not sure", "enter": "notSure"}]}
+  },
+  "papers": {
+    "certificate": {"name": "The authorisation, through the Tunisian embassy where you live", "source": "form", "words": "Certificate issued by the health authorities of the country of destination"},
+    "prescription": {"name": "Your prescription, for the whole stay", "source": "form", "words": "Valid medical prescription"},
+    "doctor": {"name": "A medical certificate from a doctor", "source": "customs", "words": "un certificat médical délivré par un médecin"},
+    "box": {"name": "The original box and a doctor's note", "source": "ukhealth", "words": "keep them in the original packaging and carry a note from your GP confirming the medication has been prescribed to you."}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "controlled"},
+    {"id": "tramadol", "name": "Tramadol", "aliases": ["tramadol painkillers", "ultram", "tramal"], "enter": "maybe"},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "ordinary", "note": "It does not name nicotine patches."},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "ordinary"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "maybe"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "controlled"},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "controlled"},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "controlled"},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cannabidiol", "cbd gummies"], "enter": "cbd"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "ordinary"},
+    {"id": "plastic-bag", "name": "Plastic carrier bag", "aliases": ["plastic bag", "plastic bags", "carrier bag", "shopping bag"], "enter": "plastic"},
+    {"id": "drone", "name": "Drone", "aliases": ["drones", "unmanned aircraft"], "enter": "drone"},
+    {"id": "binoculars", "name": "Binoculars", "aliases": ["binocular", "field glasses"], "enter": "binoculars"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "enter": "?sleep"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "enter": "?pain"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "enter": "?brand"}
+  ]
+}

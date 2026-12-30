@@ -1,0 +1,14 @@
+{
+ "desk": "tunisia",
+ "code": "TN",
+ "country": "Tunisia",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["TN"],
+ "sources": {
+
+ },
+ "groups": [],
+ "everyoneElse": {"answer":"ask_first","note":"This needs an answer from the authority itself. Ask before you book."},
+ "why": "The official visa page was not found on the check date.",
+ "apply": {"url":"https://www.diplomatie.gov.tn/","name":"Tunisia's Ministry of Foreign Affairs"}
+}

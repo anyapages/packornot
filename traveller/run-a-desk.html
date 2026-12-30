@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run a desk for your country. %NAME%</title>
+  <meta name="description" content="One JSON file makes a website and an agent that answers for one country, in its authority's own words.">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap desk">
+    <p><a href="./"><img class="case-mark" src="logo.svg" alt="" width="24" height="24">%NAME%</a> · Back to the bag</p>
+    <h1>Run a desk for your country</h1>
+    <p>A desk is a small website with its own agent. It answers for one country, in its authority's own words, and any traveller's agent can ask it. You write one file.</p>
+
+    <section>
+      <h2>1. Start the file</h2>
+      <pre tabindex="0"><code>node tools/desk.mjs new portugal</code></pre>
+      <p>It makes a file with every gap marked, and names two pages to begin with. Find the authority's own page and copy its sentence exactly. If the page does not settle it, write “ask”. That is a good answer.</p>
+    </section>
+
+    <section>
+      <h2>2. Check it</h2>
+      <pre tabindex="0"><code>node tools/desk.mjs check countries/portugal.json</code></pre>
+      <p>It lists what is still missing. Then it opens each official page and looks for every sentence. A sentence that is not there word for word is a FAIL, and it tells you which one.</p>
+    </section>
+
+    <section>
+      <h2>3. Try it</h2>
+      <pre tabindex="0"><code>node tools/desk.mjs try countries/portugal.json</code></pre>
+      <p>That makes the finished desk and opens it on your computer: the website, the agent, and the live check. No key and nothing to install but Node 22. Once the file is added, your country gets its colour on the globe.</p>
+    </section>
+
+    <section>
+      <h2>A complete file</h2>
+      <p>This one holds one page, one rule and one thing.</p>
+      <pre tabindex="0"><code>%EXAMPLE%</code></pre>
+      <dl class="fields">
+        <dt>sources</dt><dd>The official pages. “dated” finds the date that the page states for itself. Leave it out if there is none.</dd>
+        <dt>words</dt><dd>The sentence, copied exactly. Without it, a firm answer is refused.</dd>
+        <dt>also</dt><dd>Other sentences on that page that the rule rests on.</dd>
+        <dt>verdict</dt><dd>“no”, “permission”, “papers”, “fine” or “ask”. Use “ask” when the page does not settle it.</dd>
+        <dt>items</dt><dd>What people carry, the names they use for it, and the rule for entering. Add “transit” if the page has a rule for staying in the airport.</dd>
+      </dl>
+      <p>The file countries/README.md explains every other field, and countries/WANTED.md has ten countries to begin with.</p>
+    </section>
+
+    <section id="box">
+      <h2>Or put a small box on your own site</h2>
+      <p>For a hotel, a school or a travel site. Paste this one line where the box should stand.</p>
+      <pre tabindex="0"><code>%BOX%</code></pre>
+      <p>Change “japan” to another country, such as “thailand” or “united_kingdom”. Your visitor picks one thing, sees the exact words, and only a yes sends them to that country’s desk. The box stands in a frame, so it cannot read your page. The whole page is in examples/your-site.html.</p>
+    </section>
+
+    <section id="ask">
+      <h2>Or ask a desk from your own page</h2>
+      <p>Every desk answers any site. This asks Japan’s, with no key and nothing to install. Set JAPAN_DESK_ORIGIN to the verified origin of the Japan desk, then put this in a module script on your page.</p>
+      <pre tabindex="0"><code>%ASK%</code></pre>
+      <p>You get JSON: a verdict, the official sentence, its link and when it was last checked. “asks” means the desk needs one more detail: add one of its answers in brackets, as in “power bank (clear CCC mark)?”. The whole page is in examples/ask-a-desk.html.</p>
+    </section>
+
+    <section>
+      <h2>What a person checks before it is added</h2>
+      <ul>
+        <li>The website belongs to the authority. A program cannot tell, so a person opens it.</li>
+        <li>The sentence says what the rule says, and nothing sounds like a yes when the page does not say yes.</li>
+        <li>The file is only data. The check refuses anything else.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What the desk does for you</h2>
+      <ul>
+        <li>It opens the official page when someone asks, and shares the reading for ten minutes.</li>
+        <li>It keeps “we last checked” apart from “page last updated”.</li>
+        <li>If a sentence disappears, it stops giving that answer and says “Check again before you fly”.</li>
+        <li>It keeps to robots.txt, and never goes round a page that refuses programs.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

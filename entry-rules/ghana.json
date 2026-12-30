@@ -1,0 +1,14 @@
+{
+ "desk": "ghana",
+ "code": "GH",
+ "country": "Ghana",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["GH"],
+ "sources": {
+
+ },
+ "groups": [],
+ "everyoneElse": {"answer":"ask_first","note":"This needs an answer from the authority itself. Ask before you book."},
+ "why": "The Foreign Ministry site was under maintenance on the check date.",
+ "apply": {"url":"https://mfa.gov.gh/","name":"Ghana's Ministry of Foreign Affairs"}
+}

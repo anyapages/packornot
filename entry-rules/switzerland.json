@@ -1,0 +1,16 @@
+{
+ "desk": "switzerland",
+ "code": "CH",
+ "country": "Switzerland",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["CH"],
+ "uses": "schengen",
+ "sources": {
+  "free": {"name":"Agreement between the EU and Switzerland on the free movement of persons, Annex I, Article 1","url":"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:22002A0430(01)","dated":"2002-04-30","readAt":"2026-12-26","read":"https://publications.europa.eu/resource/celex/22002A0430%2801%29"}
+ },
+ "groups": [
+  {"answer":"no_visa","months":3,"stayWords":"A person receiving services within the meaning of Article 5(3) of this Agreement shall not require a residence permit for a period of residence of three months or less.","source":"free","words":"No entry visa or equivalent requirement may be demanded save in respect of members of the family and posted workers within the meaning of Article 17 of this Annex who do not have the nationality of a Contracting Party.","passports":["AT","BE","BG","CY","CZ","DE","DK","EE","ES","FI","FR","GR","HR","HU","IE","IT","LT","LU","LV","MT","NL","PL","PT","RO","SE","SI","SK"]},
+  {"answer":"ask_first","note":"This agreement is with the EU. The matching text for Iceland, Liechtenstein and Norway did not open.","source":"free","words":"No entry visa or equivalent requirement may be demanded save in respect of members of the family and posted workers within the meaning of Article 17 of this Annex who do not have the nationality of a Contracting Party.","passports":["IS","LI","NO"]}
+ ],
+ "apply": {"url":"https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en","note":"The country’s own visa page did not open on the check date, so this is the European Commission’s page.","name":"European Commission, how to apply for a Schengen visa"}
+}

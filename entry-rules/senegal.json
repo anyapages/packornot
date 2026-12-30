@@ -1,0 +1,14 @@
+{
+ "desk": "senegal",
+ "code": "SN",
+ "country": "Senegal",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["SN"],
+ "sources": {
+
+ },
+ "groups": [],
+ "everyoneElse": {"answer":"ask_first","note":"This needs an answer from the authority itself. Ask before you book."},
+ "why": "The official pages did not open on the check date.",
+ "apply": {"url":"https://www.diplomatie.gouv.sn/","name":"Senegal's Ministry of Foreign Affairs"}
+}

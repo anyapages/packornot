@@ -1,0 +1,15 @@
+{
+ "desk": "georgia",
+ "code": "GE",
+ "country": "Georgia",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["GE"],
+ "sources": {
+  "ordinance": {"name":"Ordinance 255 of the Government of Georgia","url":"https://gc-pfiles.mfa.gov.ge/DocFiles/2026/10/29/LegalAct/36/ee578457-0c45-47e0-ba36-8b67c90e3932.pdf","dated":"2017-01-26","readAt":"2026-12-26","note":"The Ministry of Foreign Affairs file is from 29 October 2026. The last change noted in the text is from January 2017.","same":"5e7fc40fd7ac78e2b728033b5c736986fd99f94a96a5feccf7e3ffd5c821d120"}
+ },
+ "groups": [
+  {"answer":"no_visa","days":365,"source":"ordinance","words":"Citizens of the countries listed in the annex may enter and stay in Georgia without visa for one full year.","passports":["AD","AE","AG","AL","AM","AR","AT","AU","AZ","BA","BB","BE","BG","BH","BN","BR","BS","BW","BY","BZ","CA","CH","CO","CR","CY","CZ","DE","DK","DO","EC","EE","ES","FI","FR","GB","GR","HN","HR","HU","IE","IL","IS","IT","JO","JP","KG","KR","KW","KZ","LB","LI","LT","LU","LV","MC","MD","ME","MT","MU","MX","MY","NL","NO","NZ","OM","PA","PL","PT","QA","RO","RS","RU","SA","SC","SE","SG","SI","SK","SM","SV","TH","TJ","TM","TR","UA","US","UZ","VA","VC","ZA"]}
+ ],
+ "everyoneElse": {"answer":"ask_first","note":"Separate agreements with other countries are not in this list."},
+ "apply": {"url":"https://www.evisa.gov.ge/GeoVisa/","name":"Georgia's e-Visa portal"}
+}

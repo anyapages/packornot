@@ -1,0 +1,8 @@
+{
+  "airline-first": "Ask your airline first",
+  "over-limit": "Over 100 Wh: the airline rule says no",
+  "bank-unconfirmed": "Power bank is not confirmed",
+  "bank-banned": "Power bank is not allowed",
+  "missing": "Part of the answer is missing",
+  "no-rule": "I found no rule."
+}

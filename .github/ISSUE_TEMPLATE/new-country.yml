@@ -1,0 +1,25 @@
+name: Add my country
+description: Know an official page? Send it here. No code needed.
+title: "New country: "
+body:
+  - type: input
+    id: country
+    attributes: { label: "Which country?" }
+    validations: { required: true }
+  - type: input
+    id: thing
+    attributes: { label: "What are you bringing?", description: "One thing is enough, such as medicine, food or a drone." }
+    validations: { required: true }
+  - type: input
+    id: page
+    attributes: { label: The official page, description: "Customs, a ministry or the medicines agency. Its address, starting with https" }
+    validations: { required: true }
+  - type: textarea
+    id: words
+    attributes: { label: The sentence that gives the rule, description: "Copied exactly, in its own language" }
+    validations: { required: true }
+  - type: textarea
+    id: english
+    attributes: { label: What it says in English, description: "If you can. Tell us if a machine translated it." }
+  - type: markdown
+    attributes: { value: "Please leave out anything private, such as your name, passport or prescription. Everybody can read this." }

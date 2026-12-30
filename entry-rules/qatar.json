@@ -1,0 +1,16 @@
+{
+ "desk": "qatar",
+ "code": "QA",
+ "country": "Qatar",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["QA"],
+ "sources": {
+  "hayya": {"name":"Hayya, visa to Qatar","url":"https://hayya.qa/en/visa-inquiry","dated":null,"readAt":"2026-12-26"}
+ },
+ "groups": [
+  {"answer":"no_visa","days":null,"daysNote":"The page gives no number of days.","source":"hayya","words":"All GCC nationals are welcome to visit Qatar without a visa. All you need is your passport or GCC ID","passports":["AE","BH","KW","OM","SA"]}
+ ],
+ "everyoneElse": {"answer":"ask_first","note":"The official page answers when you choose your nationality there."},
+ "why": "The page asks for the nationality in a form. We did not find the full list as text.",
+ "apply": {"url":"https://hayya.qa/en/visa-inquiry","name":"Hayya, visas for Qatar"}
+}

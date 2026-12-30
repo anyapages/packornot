@@ -1,0 +1,61 @@
+{
+  "desk": "south_africa",
+  "country": "South Africa",
+  "code": "ZA",
+  "city": "Johannesburg",
+  "airport": {"code": "JNB", "icao": "FAOR", "timeZone": "Africa/Johannesburg", "lat": -26.1401, "lon": 28.2468},
+  "authority": "South African Revenue Service and South African Health Products Regulatory Authority",
+  "contact": {"name": "South African Health Products Regulatory Authority, head office", "who": "the South African Health Products Regulatory Authority", "url": "https://www.sahpra.org.za/head-office/"},
+  "sources": {
+    "sars": {"name": "South African Revenue Service, guide for travellers", "url": "https://www.sars.gov.za/guide-to-duty-free-allowances-for-travellers/"},
+    "form": {"name": "South Africa's own form for travellers with controlled medicines, published by the UN drug control board", "url": "https://www.incb.org/documents/Travellers/files/SAF-2025-ENG.pdf", "same": "5dd302011e2f1e2dca4b611e84a9998a035c12e116a065ca3a18f79026b7449f", "stated": "2025-01-13"},
+    "sahpra": {"name": "South African Health Products Regulatory Authority", "url": "https://www.sahpra.org.za/sahpra-clarifies-process-for-importation-of-medicines/", "dated": "Pretoria, (\\d{1,2} \\w+ \\d{4})"},
+    "ukfo": {"name": "UK Foreign Office, safety advice for South Africa", "url": "https://www.gov.uk/foreign-travel-advice/south-africa/safety-and-security", "by": "the United Kingdom"}
+  },
+  "rules": {
+    "controlled": {"verdict": "permission", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "also": ["Valid medical prescription", "Copy of passport and itinerary"], "note": "The official pages differ. This form asks for a certificate from South Africa and says 30 days. The regulator names one month, a prescription and a certificate. Customs names three months and a prescription. Follow the shortest limit and ask the regulator first. The form does not name medicines. The UN lists codeine, amfetamine, methylphenidate and zolpidem as controlled.", "needs": ["sahpra", "sars"], "bring": ["certificate", "prescription", "passport"]},
+    "maybe": {"verdict": "ask", "source": "sahpra", "words": "any person entering or departing from the Republic of South Africa may be in possession, for personal medicinal use, of a quantity of a Schedule 3, Schedule 4, Schedule 5 or 6 substance which shall not exceed a quantity required for use for a period of one month;", "note": "The page does not say which schedule this medicine is in, and customs gives a different limit."},
+    "ordinary": {"verdict": "papers", "source": "sars", "words": "Travellers may import their personal medicines provided it is for not more than three (3) months’ use. This must be accompanied by a prescription issued by a medical doctor.", "note": "The page makes no exception for medicines sold without a prescription.", "bring": ["doctor"]},
+    "airport": {"verdict": "ask", "source": "ukfo", "words": "You should expect a long jail sentence and heavy fines for possessing, using or smuggling illegal drugs, including when transiting through the airport.", "note": "This is about illegal drugs. Customs says travellers in transit to countries outside its customs union need not go through customs formalities. Neither page has a rule for prescribed medicines inside the airport.", "needs": ["sars"]},
+    "airportother": {"verdict": "ask", "source": "sars", "words": "Travellers in transit to countries outside SACU, who have been booked from an airport outside the SACU member countries, are not required to comply with Customs formalities in South Africa.", "note": "That is about customs formalities. It names no medicine."},
+    "cbd": {"verdict": "ask", "note": "We found no rule on an official page we could read that names CBD."},
+    "vape": {"verdict": "ask", "note": "We found no rule on an official page we could read that names vapes."},
+    "plastic": {"verdict": "ask", "note": "We found no rule on an official page we could read that names plastic bags in luggage."},
+    "drone": {"verdict": "ask", "note": "We found no rule on bringing a drone in."},
+    "binoculars": {"verdict": "ask", "note": "We found no rule on an official page we could read that names binoculars."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."}
+  },
+  "questions": {
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "options": [{"say": "codeine", "enter": "controlled"}, {"say": "pseudoephedrine", "enter": "maybe"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "sleep": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "options": [{"say": "zolpidem", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "options": [{"say": "codeine", "enter": "controlled"}, {"say": "tramadol", "enter": "maybe"}, {"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "brand": {"ask": "Is paracetamol the only active ingredient?", "help": "Paracetamol is also called acetaminophen. The same brands sell cold, night and extra-strong versions with more in them.", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "options": [{"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary", "transit": "airportother"}, {"say": "something else too", "enter": "?cold", "transit": "?cold"}, {"say": "not sure", "enter": "notSure", "transit": "notSure"}]}
+  },
+  "papers": {
+    "certificate": {"name": "A certificate from South Africa's health authorities", "source": "form", "words": "Certificate issued by the health authorities of the country of destination"},
+    "prescription": {"name": "The original prescription, to show at customs", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination"},
+    "passport": {"name": "A copy of your passport and your travel plan", "source": "form", "words": "Copy of passport and itinerary"},
+    "doctor": {"name": "The doctor's prescription", "source": "sars", "words": "This must be accompanied by a prescription issued by a medical doctor."}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "controlled", "transit": "airport"},
+    {"id": "tramadol", "name": "Tramadol", "aliases": ["tramadol painkillers", "ultram", "tramal"], "enter": "maybe", "transit": "airport"},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "ordinary", "transit": "airportother", "note": "It does not name nicotine patches."},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "maybe", "transit": "airport"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "maybe", "transit": "airport"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "controlled", "transit": "airport"},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "controlled", "transit": "airport"},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "controlled", "transit": "airport"},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cannabidiol", "cbd gummies"], "enter": "cbd", "transit": "airport"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "ordinary", "transit": "airportother"},
+    {"id": "plastic-bag", "name": "Plastic carrier bag", "aliases": ["plastic bag", "plastic bags", "carrier bag", "shopping bag"], "enter": "plastic"},
+    {"id": "drone", "name": "Drone", "aliases": ["drones", "unmanned aircraft"], "enter": "drone"},
+    {"id": "binoculars", "name": "Binoculars", "aliases": ["binocular", "field glasses"], "enter": "binoculars"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "transit": "airport", "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "transit": "airport", "enter": "?sleep"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "transit": "airport", "enter": "?pain"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "transit": "?brand", "enter": "?brand"}
+  ]
+}

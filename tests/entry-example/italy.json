@@ -1,0 +1,35 @@
+{
+ "desk": "italy",
+ "home": [
+  "IT"
+ ],
+ "uses": "schengen",
+ "sources": {
+  "eu": {
+   "name": "Invented page for tests, Italy, European passports",
+   "url": "https://example.org/italy/eu",
+   "readAt": "2026-12-26"
+  }
+ },
+ "groups": [
+  {
+   "answer": "no_visa",
+   "months": 3,
+   "source": "eu",
+   "words": "Inventato per i test: nessun visto fino a tre mesi.",
+   "translation": "Invented for tests: no visa for up to three months.",
+   "passports": [
+    "IE",
+    "PL"
+   ]
+  }
+ ],
+ "slots": {
+  "source": "eu",
+  "words": "Invented for tests: an appointment costs nothing."
+ },
+ "apply": {
+  "name": "Invented visa office, for tests",
+  "url": "https://example.org/italy/apply"
+ }
+}

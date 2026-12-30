@@ -1,0 +1,58 @@
+{
+  "desk": "taiwan",
+  "country": "Taiwan",
+  "code": "TW",
+  "city": "Taipei",
+  "airport": {"code": "TPE", "icao": "RCTP", "timeZone": "Asia/Taipei", "lat": 25.0777, "lon": 121.233},
+  "authority": "Taiwan Customs and Taiwan Food and Drug Administration",
+  "contact": {"name": "Taiwan Food and Drug Administration, controlled drugs for travellers", "who": "the Taiwan Food and Drug Administration", "url": "https://www.fda.gov.tw/eng/newsContent.aspx?id=31314"},
+  "sources": {
+    "customs": {"name": "Taiwan Customs, Kaohsiung, what passengers may carry", "url": "https://web.customs.gov.tw/ekaohsiung/singlehtml/47162cfe8dc340c19aae0fa7758a7db3?cntId=596b8756c6714918aa786f2f773d9dc1"},
+    "tfda": {"name": "Taiwan Food and Drug Administration", "url": "https://www.fda.gov.tw/eng/newsContent.aspx?id=31314"},
+    "list": {"name": "Taiwan FDA schedules of controlled drugs", "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?mID=172&id=50709", "same": "e4820e37104e3fa278ba60e3fe503077ad9d80c32fa8fe0ac10728a6b067dd22", "stated": "2017-12-13"},
+    "vapes": {"name": "Taiwan Customs, e-cigarettes", "url": "https://web.customs.gov.tw/en/singlehtml/3457?cntId=cus16_175758_3457"},
+    "ukfo": {"name": "UK Foreign Office, advice for Taiwan", "url": "https://www.gov.uk/foreign-travel-advice/taiwan/health", "by": "the United Kingdom"}
+  },
+  "rules": {
+    "controlled": {"verdict": "papers", "source": "customs", "words": "Passengers or crews carrying controlled medicine shall present prescriptions (or supporting documents) of their own and the amount carried shall not exceed the amount stated on the prescriptions (or the diagnosis papers) or that for over 6 months use.", "bring": ["prescription"], "needs": ["list"]},
+    "ordinary": {"verdict": "fine", "label": "Up to 12 boxes of one kind", "source": "customs", "words": "A passengers may carry up to 12 bottles (boxes, cans, bars, sticks) of one kind of non- prescription medicine and a total amount of 36 bottles (boxes, cans, bars, sticks) is allowed for one passenger."},
+    "cold": {"verdict": "ask", "source": "customs", "words": "A passengers may carry up to 12 bottles (boxes, cans, bars, sticks) of one kind of non- prescription medicine and a total amount of 36 bottles (boxes, cans, bars, sticks) is allowed for one passenger.", "note": "The list names pseudoephedrine only as a raw material. We found no page that says cold tablets with it count as non-prescription medicine in Taiwan.", "needs": ["list"]},
+    "nicotine": {"verdict": "ask", "note": "We found no rule that names nicotine patches or gum."},
+    "vapeEnter": {"verdict": "no", "source": "vapes", "words": "Therefore, passengers are NOT allowed to carry e-cigarettes and e-liquids into Taiwan."},
+    "vapeTransit": {"verdict": "papers", "label": "Declare it on a short layover", "source": "vapes", "words": "People who are heading to other countries as next destinations and have short-term layover in Taiwan carrying such items must proceed to the \"Goods to Declare\" counter (Red Lane) and declare to customs upon arrival.", "also": ["In that way, such items could be deposited at the bonded luggage counter and be retrieved on departure."], "note": "Staying airside? Ask Customs. The passage doesn’t cover that detail."},
+    "cbd": {"verdict": "no", "source": "ukfo", "words": "You cannot bring cannabis oil or cannabis-derived medication into Taiwan, even if it’s legally prescribed elsewhere.", "note": "The page does not name CBD. It names cannabis oil and medicines made from cannabis."},
+    "lenses": {"verdict": "fine", "label": "Up to 60 of one strength", "source": "customs", "words": "A passenger may carry up to 60 pieces of contact lens with the same refractive power for each eye and a total of 120 pieces of the same brand is allowed."},
+    "ampoule": {"verdict": "no", "source": "customs", "words": "Neither the use of glass ampoule as cosmetics packaging nor the import of glass ampoule cosmetics are allowed in Taiwan according to the announcement of the competent authority."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "customs", "words": "Passengers or crews carrying controlled medicine shall present prescriptions (or supporting documents) of their own and the amount carried shall not exceed the amount stated on the prescriptions (or the diagnosis papers) or that for over 6 months use.", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "customs", "words": "Passengers or crews carrying controlled medicine shall present prescriptions (or supporting documents) of their own and the amount carried shall not exceed the amount stated on the prescriptions (or the diagnosis papers) or that for over 6 months use.", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."}
+  },
+  "questions": {
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "customs", "words": "Passengers or crews carrying controlled medicine shall present prescriptions (or supporting documents) of their own and the amount carried shall not exceed the amount stated on the prescriptions (or the diagnosis papers) or that for over 6 months use.", "options": [{"say": "pseudoephedrine", "enter": "cold"}, {"say": "codeine", "enter": "controlled"}, {"say": "dihydrocodeine", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "sleep": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "customs", "words": "Passengers or crews carrying controlled medicine shall present prescriptions (or supporting documents) of their own and the amount carried shall not exceed the amount stated on the prescriptions (or the diagnosis papers) or that for over 6 months use.", "options": [{"say": "zolpidem", "enter": "controlled"}, {"say": "zopiclone", "enter": "controlled"}, {"say": "triazolam", "enter": "controlled"}, {"say": "flunitrazepam", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "customs", "words": "Passengers or crews carrying controlled medicine shall present prescriptions (or supporting documents) of their own and the amount carried shall not exceed the amount stated on the prescriptions (or the diagnosis papers) or that for over 6 months use.", "options": [{"say": "codeine", "enter": "controlled"}, {"say": "tramadol", "enter": "controlled"}, {"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "diet": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "customs", "words": "Passengers or crews carrying controlled medicine shall present prescriptions (or supporting documents) of their own and the amount carried shall not exceed the amount stated on the prescriptions (or the diagnosis papers) or that for over 6 months use.", "options": [{"say": "phentermine", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "brand": {"ask": "Is paracetamol the only active ingredient?", "help": "Paracetamol is also called acetaminophen. The same brands sell cold, night and extra-strong versions with more in them.", "source": "customs", "words": "Passengers or crews carrying controlled medicine shall present prescriptions (or supporting documents) of their own and the amount carried shall not exceed the amount stated on the prescriptions (or the diagnosis papers) or that for over 6 months use.", "options": [{"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "something else too", "enter": "?cold"}, {"say": "not sure", "enter": "notSure"}]}
+  },
+  "papers": {
+    "prescription": {"name": "A doctor's prescription or a diagnosis certificate", "source": "tfda", "words": "they should carry a diagnosis certificate or a doctor's prescription from a medical institution to facilitate customs clearance."}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "controlled"},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "nicotine"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "cold"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "controlled"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "controlled"},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "controlled"},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "controlled"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "transit": "vapeTransit", "enter": "vapeEnter"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "ordinary"},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cbd oil", "cbd cream", "cannabidiol", "hemp oil"], "enter": "cbd"},
+    {"id": "lenses", "name": "Contact lenses", "aliases": ["contact lens", "contacts", "daily lenses"], "enter": "lenses"},
+    {"id": "ampoule", "name": "Skincare in glass ampoules", "aliases": ["ampoule", "ampoules", "glass ampoule", "vitamin c ampoules"], "enter": "ampoule"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "enter": "?sleep"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "enter": "?pain"},
+    {"id": "diet-pills", "name": "Diet pills", "aliases": ["diet tablets", "slimming pills", "slimming tablets", "weight loss pills", "weight loss tablets"], "enter": "?diet"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "enter": "?brand"}
+  ]
+}

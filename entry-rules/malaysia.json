@@ -1,0 +1,19 @@
+{
+ "desk": "malaysia",
+ "code": "MY",
+ "country": "Malaysia",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["MY"],
+ "sources": {
+  "imi": {"name":"Immigration Department of Malaysia, visa requirement by country","url":"https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/","dated":null,"readAt":"2026-12-26","part":{"from":"Countries required to apply for a visa to enter Malaysia (List of involved countries)","to":"sitor'sPass(TemporaryEmp","same":"3b2e475ea7ed2a1a27f304940f8cba1a59f9c58dfda45d2b9f9319701e5f2dc3"}}
+ },
+ "groups": [
+  {"answer":"visa_needed","source":"imi","words":"Countries required to apply for a visa to enter Malaysia (List of involved countries)","passports":["AF","AO","BD","BF","BI","BT","CF","CG","CI","CM","CO","DJ","ER","ET","GH","GQ","GW","LK","LR","ME","ML","MM","MZ","NE","NG","NP","PK","RS","RW"]},
+  {"answer":"no_visa","days":null,"daysNote":"The page gives no number of days.","until":"2026-12-31","source":"imi","words":"India** citizen: visa exempts until 31st December 2026.","passports":["IN"]},
+  {"answer":"no_visa","days":null,"daysNote":"The page gives no number of days.","source":"imi","words":"EXCEPT for the following countries which do not require a visa for any purpose of entry:","passports":["AG","AU","BB","BN","BS","BW","BZ","CA","CH","CY","DM","FJ","GB","GD","GM","GY","IE","JM","KE","KI","KN","LC","LI","LS","MT","MU","MV","MW","NA","NL","NR","NZ","PG","SB","SC","SG","SL","SM","SZ","TO","TT","TV","TZ","UG","VC","VU","WS","ZA","ZM","ZW"]},
+  {"answer":"no_visa","months":1,"stayWords":"less than one (1) month","source":"imi","words":"Visa is not required for a stay of less than one (1) month for ASEAN nationals except Myanmar.","passports":["ID","KH","LA","PH","TH","VN"]},
+  {"answer":"ask_first","note":"The page names this country on both lists.","source":"imi","words":"ZAIRE","passports":["CD"]}
+ ],
+ "everyoneElse": {"answer":"ask_first","note":"The page does not say what happens for passports on neither list."},
+ "apply": {"url":"https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/","name":"Immigration Department of Malaysia"}
+}

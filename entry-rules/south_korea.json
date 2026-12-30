@@ -1,0 +1,31 @@
+{
+ "desk": "south_korea",
+ "code": "KR",
+ "country": "South Korea",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["KR"],
+ "sources": {
+  "keta": {"name":"K-ETA, eligible countries and period of stay","url":"https://www.k-eta.go.kr/portal/guide/viewetaalification.do","dated":null,"readAt":"2026-12-26","part":{"from":"You can apply for K-ETA if you hold a passport from countries or regions listed below.","to":"0DaysApplicant01Foreigne","same":"bb2f9feef9324f8e0aedd8b30711614691997d93536ecbf2a20c75bfdc443465"}},
+  "notice": {"name":"K-ETA, notice on the extension of the temporary exemption","url":"https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884","dated":"2026-11-23","readAt":"2026-12-26"},
+  "exempt": {"name":"Embassy of the Republic of Korea in Switzerland, list of exempt countries","url":"https://overseas.mofa.go.kr/ch-en/brd/m_23429/view.do?seq=22","dated":null,"readAt":"2026-12-26","manual":"Our reader cannot check this site's certificate."},
+  "irish": {"name":"Embassy of the Republic of Korea in Ireland, K-ETA","url":"https://overseas.mofa.go.kr/ie-en/brd/m_23773/view.do?seq=761699","dated":null,"readAt":"2026-12-26","manual":"Our reader cannot check this site's certificate."}
+ },
+ "groups": [
+  {"answer":"no_visa","days":90,"until":"2027-12-31","also":{"source":"notice","words":"The exemption will remain in effect until December 31, 2027 (KST)."},"source":"exempt","words":"Countries/regions eligible for K-ETA temporary exemption ( until 31. December, 2027)","passports":["AT","AU","DE","DK","ES","FI","FR","GB","HK","IT","JP","MO","NO","PL","SE","SG","TW","US"]},
+  {"answer":"no_visa","months":3,"until":"2027-12-31","also":{"source":"notice","words":"The exemption will remain in effect until December 31, 2027 (KST)."},"source":"exempt","words":"Countries/regions eligible for K-ETA temporary exemption ( until 31. December, 2027)","passports":["BE","CH","LI","NL","NZ"]},
+  {"answer":"no_visa","months":6,"until":"2027-12-31","also":{"source":"notice","words":"The exemption will remain in effect until December 31, 2027 (KST)."},"source":"exempt","words":"Countries/regions eligible for K-ETA temporary exemption ( until 31. December, 2027)","passports":["CA"]},
+  {"answer":"no_visa","days":90,"until":"2027-12-31","source":"irish","words":"Irish nationals are exempt from K-ETA for entry to Korea until 31 December 2027.","passports":["IE"]},
+  {"answer":"online_permission","name":"K-ETA","days":30,"per":180,"most":60,"source":"keta","words":"You can apply for K-ETA if you hold a passport from countries or regions listed below.","passports":["KZ"]},
+  {"answer":"online_permission","name":"K-ETA","days":30,"source":"keta","words":"You can apply for K-ETA if you hold a passport from countries or regions listed below.","passports":["AD","AL","BA","BH","BN","CY","FJ","FM","GY","HN","KI","MC","ME","MH","MU","NR","OM","PW","PY","SA","SB","SC","SM","SZ","TN","TO","TV","VA","WS","ZA"]},
+  {"answer":"online_permission","name":"K-ETA","days":60,"per":180,"most":90,"source":"keta","words":"You can apply for K-ETA if you hold a passport from countries or regions listed below.","passports":["RU"]},
+  {"answer":"online_permission","name":"K-ETA","days":60,"source":"keta","words":"You can apply for K-ETA if you hold a passport from countries or regions listed below.","passports":["LS"]},
+  {"answer":"online_permission","name":"K-ETA","days":90,"per":180,"most":90,"source":"keta","words":"You can apply for K-ETA if you hold a passport from countries or regions listed below.","passports":["PT"]},
+  {"answer":"online_permission","name":"K-ETA","days":90,"source":"keta","words":"You can apply for K-ETA if you hold a passport from countries or regions listed below.","passports":["AE","AG","AR","BB","BG","BR","BS","BW","CL","CO","CR","CZ","DM","DO","EC","EE","GD","GT","HR","HT","HU","IL","IS","JM","KN","KW","LC","LT","LV","MA","MT","NI","PA","PE","QA","RO","RS","SI","SK","SV","TH","TR","TT","UY","VC","VE"]},
+  {"answer":"online_permission","name":"K-ETA","months":3,"source":"keta","words":"You can apply for K-ETA if you hold a passport from countries or regions listed below.","passports":["GR","LU","MX","MY","SR"]}
+ ],
+ "everyoneElse": {"answer":"visa_needed","source":"irish","words":"Foreigners without either a K-ETA or a valid Visa will not be permitted to board a plane to Korea.","basis":"Not on the K-ETA list.","list":"K-ETA list"},
+ "exceptions": [
+  {"effect":"No K-ETA application is needed.","source":"keta","words":"Those who are 17 years old and younger or 65 years old and older (on the date of entry)","passports":"online_permission"}
+ ],
+ "apply": {"url":"https://overseas.mofa.go.kr/","note":"For a visa, ask the Korean embassy or consulate.","name":"Korean embassies and consulates","online":{"name":"K-ETA, the official site","url":"https://www.k-eta.go.kr/"}}
+}

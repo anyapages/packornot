@@ -1,0 +1,14 @@
+{
+ "desk": "morocco",
+ "code": "MA",
+ "country": "Morocco",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["MA"],
+ "sources": {
+
+ },
+ "groups": [],
+ "everyoneElse": {"answer":"ask_first","note":"This needs an answer from the authority itself. Ask before you book."},
+ "why": "The official page refuses automated reading.",
+ "apply": {"url":"https://www.consulat.ma/en/ordinary-visas-and-electronic-visas","name":"Consulates of Morocco"}
+}

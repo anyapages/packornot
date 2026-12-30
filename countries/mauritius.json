@@ -1,0 +1,61 @@
+{
+  "desk": "mauritius",
+  "country": "Mauritius",
+  "code": "MU",
+  "city": "Port Louis",
+  "airport": {"code": "MRU", "icao": "FIMP", "timeZone": "Indian/Mauritius", "lat": -20.4302, "lon": 57.6836},
+  "authority": "Mauritius Ministry of Health and Wellness and Mauritius Revenue Authority, with UK Foreign Office advice",
+  "contact": {"name": "Ministry of Health and Wellness, Mauritius", "who": "the Ministry of Health and Wellness of Mauritius", "url": "https://health.govmu.org/health/"},
+  "sources": {
+    "tobacco": {"name": "Mauritius tobacco regulations 2022", "url": "https://health.govmu.org/health/wp-content/uploads/2023/03/Public-Health-Restrictions-on-Tobacco-Products-Regulations-2022.pdf", "same": "27321ecd37483fb113b373d1c6b316bc808750974ac1041747481605a8a2ddc3", "stated": "2022-06-10"},
+    "customs": {"name": "Mauritius Revenue Authority, customs questions", "url": "https://www.mra.mu/index.php/faqs/custom"},
+    "ukhealth": {"name": "UK Foreign Office, health advice for Mauritius", "url": "https://www.gov.uk/foreign-travel-advice/mauritius/health", "by": "the United Kingdom"},
+    "ukfo": {"name": "UK Foreign Office, safety advice for Mauritius", "url": "https://www.gov.uk/foreign-travel-advice/mauritius/safety-and-security", "by": "the United Kingdom"}
+  },
+  "rules": {
+    "strong": {"verdict": "permission", "source": "ukhealth", "words": "Tranquillisers, hypnotics, narcotics and other strong painkillers will require prior authorisation.", "note": "The page gives no time for how long it takes.", "bring": ["prescription"]},
+    "psychotropic": {"verdict": "permission", "source": "customs", "words": "Restricted goods may be imported to Mauritius subject to a permit duly approved by competent authority.", "also": ["Drugs and Psychotropic substances (Restricted)"], "note": "Customs lists psychotropic substances as restricted goods. The page does not name this medicine. The UN lists amfetamine and methylphenidate as psychotropic.", "bring": ["prescription"]},
+    "maybe": {"verdict": "ask", "source": "customs", "words": "A passenger under medical treatment is allowed to bring along his medicines provided it is supported by a valid prescription issued by a medical practitioner.", "note": "The page does not say whether this medicine also needs a permit.", "bring": ["prescription"]},
+    "ordinary": {"verdict": "papers", "source": "ukhealth", "words": "You can bring common medicines for your own use but you must carry a copy of the prescription.", "bring": ["prescription"]},
+    "nicotine": {"verdict": "ask", "source": "tobacco", "words": "any other product containing nicotine and any device used for its consumption, that may be manufactured or marketed to replace or imitate a tobacco product, other than such product as a medical practitioner may prescribe as nicotine replacement therapy;", "note": "This is on the list of things nobody may import. It leaves out nicotine replacement a doctor may prescribe, so carry a prescription and ask."},
+    "vape": {"verdict": "no", "source": "tobacco", "words": "No person shall manufacture, import, distribute, sell or offer for sale in Mauritius –", "also": ["ENDS or ENNDS;", "e-liquids, devices and accessories sold or marketed for use in or with ENDS/ENNDS;"], "note": "The list under this sentence names electronic nicotine delivery systems, the same without nicotine, and their liquids. That means vapes."},
+    "papers": {"verdict": "no", "source": "ukfo", "words": "It’s illegal to possess or import cigarette papers.", "note": "The tobacco regulations also bar importing any paper or filter for roll-your-own tobacco.", "needs": ["tobacco"]},
+    "airport": {"verdict": "ask", "source": "ukfo", "words": "You should expect a long jail sentence and heavy fines for possessing, using or smuggling illegal drugs, including when transiting through the airport.", "note": "This is about illegal drugs. We found no rule about prescribed medicines for people who stay inside the airport."},
+    "cbd": {"verdict": "ask", "note": "We found no rule on an official page we could read that names CBD."},
+    "plastic": {"verdict": "ask", "note": "A government trade list names plastic bags as prohibited goods, but it carries no date, so we cannot quote it here. Ask before you pack one."},
+    "drone": {"verdict": "ask", "note": "A civil aviation paper says visitors who fly drones must also register, but it carries no date, so we cannot quote it here. Ask before you travel."},
+    "binoculars": {"verdict": "ask", "note": "We found no rule on an official page we could read that names binoculars."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "ukhealth", "words": "Tranquillisers, hypnotics, narcotics and other strong painkillers will require prior authorisation.", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "ukhealth", "words": "Tranquillisers, hypnotics, narcotics and other strong painkillers will require prior authorisation.", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."}
+  },
+  "questions": {
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "ukhealth", "words": "Tranquillisers, hypnotics, narcotics and other strong painkillers will require prior authorisation.", "options": [{"say": "codeine", "enter": "strong"}, {"say": "pseudoephedrine", "enter": "maybe"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "sleep": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "ukhealth", "words": "Tranquillisers, hypnotics, narcotics and other strong painkillers will require prior authorisation.", "options": [{"say": "zolpidem", "enter": "strong"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "ukhealth", "words": "Tranquillisers, hypnotics, narcotics and other strong painkillers will require prior authorisation.", "options": [{"say": "codeine", "enter": "strong"}, {"say": "tramadol", "enter": "strong"}, {"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "brand": {"ask": "Is paracetamol the only active ingredient?", "help": "Paracetamol is also called acetaminophen. The same brands sell cold, night and extra-strong versions with more in them.", "source": "ukhealth", "words": "Tranquillisers, hypnotics, narcotics and other strong painkillers will require prior authorisation.", "options": [{"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "something else too", "enter": "?cold", "transit": "?cold"}, {"say": "not sure", "enter": "notSure", "transit": "notSure"}]}
+  },
+  "papers": {
+    "prescription": {"name": "A valid prescription, and a copy of it", "source": "customs", "words": "A passenger under medical treatment is allowed to bring along his medicines provided it is supported by a valid prescription issued by a medical practitioner."}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "strong", "transit": "airport"},
+    {"id": "tramadol", "name": "Tramadol", "aliases": ["tramadol painkillers", "ultram", "tramal"], "enter": "strong", "transit": "airport"},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "nicotine"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "maybe", "transit": "airport"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "maybe", "transit": "airport"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "psychotropic", "transit": "airport"},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "psychotropic", "transit": "airport"},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "strong", "transit": "airport"},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cannabidiol", "cbd gummies"], "enter": "cbd", "transit": "airport"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "ordinary"},
+    {"id": "cigarette-papers", "name": "Cigarette papers", "aliases": ["rolling papers", "rizla", "cigarette paper"], "enter": "papers"},
+    {"id": "plastic-bag", "name": "Plastic carrier bag", "aliases": ["plastic bag", "plastic bags", "carrier bag", "shopping bag"], "enter": "plastic"},
+    {"id": "drone", "name": "Drone", "aliases": ["drones", "unmanned aircraft"], "enter": "drone"},
+    {"id": "binoculars", "name": "Binoculars", "aliases": ["binocular", "field glasses"], "enter": "binoculars"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "transit": "airport", "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "transit": "airport", "enter": "?sleep"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "transit": "airport", "enter": "?pain"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "transit": "?brand", "enter": "?brand"}
+  ]
+}

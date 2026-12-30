@@ -1,0 +1,66 @@
+{
+ "desk": "japan",
+ "home": [
+  "JP"
+ ],
+ "sources": {
+  "need": {
+   "name": "Invented page for tests, Japan visa list",
+   "url": "https://example.org/japan/need",
+   "readAt": "2026-12-26"
+  },
+  "free": {
+   "name": "Invented page for tests, Japan no visa list",
+   "url": "https://example.org/japan/free",
+   "readAt": "2026-12-26"
+  }
+ },
+ "groups": [
+  {
+   "answer": "visa_needed",
+   "source": "need",
+   "words": "Invented for tests: travellers with these passports need a visa before a tourist visit.",
+   "passports": [
+    "GH",
+    "NG",
+    "IN"
+   ]
+  },
+  {
+   "answer": "no_visa",
+   "days": 90,
+   "source": "free",
+   "words": "Invented for tests: travellers with these passports need no visa for a tourist visit of up to 90 days.",
+   "passports": [
+    "IE",
+    "US"
+   ]
+  },
+  {
+   "answer": "no_visa",
+   "days": 90,
+   "onlyIf": "The passport is an electronic one.",
+   "onlyIfWords": "Invented for tests: only for holders of an electronic passport.",
+   "otherwise": "visa_needed",
+   "source": "free",
+   "words": "Invented for tests: travellers with these passports need no visa for a tourist visit of up to 90 days.",
+   "passports": [
+    "BR"
+   ]
+  },
+  {
+   "answer": "no_visa",
+   "days": 14,
+   "until": "2027-07-31",
+   "source": "free",
+   "words": "Invented for tests: up to 14 days, effective until July 31, 2027.",
+   "passports": [
+    "TH"
+   ]
+  }
+ ],
+ "apply": {
+  "name": "Invented visa office, for tests",
+  "url": "https://example.org/japan/apply"
+ }
+}

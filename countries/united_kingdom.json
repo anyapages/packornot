@@ -1,0 +1,57 @@
+{
+  "desk": "united_kingdom",
+  "country": "United Kingdom",
+  "code": "GB",
+  "city": "London",
+  "airport": {"code": "LHR", "icao": "EGLL", "timeZone": "Europe/London", "lat": 51.4707, "lon": -0.4599},
+  "authority": "UK government (GOV.UK)",
+  "contact": {"name": "UK Drug and Firearms Licensing Unit, see the end of the page", "who": "the UK Drug and Firearms Licensing Unit", "url": "https://www.gov.uk/take-medicine-in-or-out-uk"},
+  "sources": {
+    "medicine": {"name": "GOV.UK, take medicine in or out of the UK", "url": "https://www.gov.uk/take-medicine-in-or-out-uk"},
+    "list": {"name": "GOV.UK, list of controlled drugs", "url": "https://www.gov.uk/government/publications/controlled-drugs-list--2/list-of-most-commonly-encountered-drugs-currently-controlled-under-the-misuse-of-drugs-legislation"},
+    "goods": {"name": "GOV.UK, arriving in Great Britain", "url": "https://www.gov.uk/bringing-goods-into-uk-personal-use/arriving-in-Great-Britain"},
+    "vapeduty": {"name": "HM Revenue and Customs, the new vaping duty", "url": "https://www.gov.uk/government/news/new-vaping-products-duty-comes-into-effect"},
+    "food": {"name": "GOV.UK, meat and dairy into Great Britain", "url": "https://www.gov.uk/bringing-food-into-great-britain/meat-dairy-fish-animal-products"}
+  },
+  "rules": {
+    "controlled": {"verdict": "papers", "source": "medicine", "words": "You must carry medicine containing a controlled drug with you in your hand luggage when entering or leaving the UK. It may be taken away from you at the border if you cannot prove it was prescribed for you.", "also": ["You can only bring up to 3 months supply of your medicine with you."], "needs": ["list"], "note": "On the UK's list of controlled drugs. Up to 3 months' supply.", "bring": ["letter"], "cabin": true},
+    "ordinary": {"verdict": "ask", "source": "medicine", "words": "You can only bring up to 3 months supply of your medicine with you.", "note": "The page is about controlled medicines and does not name this one. Your doctor or pharmacist can tell you if yours is controlled."},
+    "vape": {"verdict": "fine", "label": "Duty-free up to 50 ml, from age 17", "source": "goods", "words": "You can bring in up to 50ml of vaping liquid.", "note": "With more than 50 ml you pay tax and duty on all of it."},
+    "cbd": {"verdict": "ask", "note": "We found no GOV.UK page for travellers that settles CBD."},
+    "meat": {"verdict": "no", "source": "food", "words": "You cannot bring in any of the following: cheese, milk and dairy products like butter and yoghurt pork beef lamb mutton goat venison other products made from these meats, for example sausages", "note": "This is for Great Britain, from the EU, Switzerland, Norway and Iceland too."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "medicine", "words": "Your doctor or pharmacist can tell you if your medicine contains a controlled drug.", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "medicine", "words": "Your doctor or pharmacist can tell you if your medicine contains a controlled drug.", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."},
+    "months3Over": {"verdict": "no", "label": "Not allowed, over the limit", "source": "medicine", "words": "If you bring more than 3 months supply with you, or get more medicine posted to you, it will be taken away.", "note": "In exceptional circumstances you may be able to apply for a personal licence. The page has the link."}
+  },
+  "changes": {
+    "vape2026": {"from": "2026-10-01", "source": "vapeduty", "say": "up to 50 ml of vaping liquid without paying duty", "words": "Travellers arriving in Great Britain can bring up to 50ml of vaping liquid for personal use without paying duty and tax.", "also": ["New travellers’ allowances from 1 October 2026:"], "note": "With more, you declare it and pay duty on all of it."}
+  },
+  "questions": {
+    "months3": {"ask": "How long will your supply last?", "help": "Count what you carry, at the dose on the label.", "source": "medicine", "words": "If you bring more than 3 months supply with you, or get more medicine posted to you, it will be taken away.", "options": [{"say": "3 months or less", "enter": "controlled"}, {"say": "more than 3 months", "enter": "months3Over"}, {"say": "not sure", "enter": "notSure"}]},
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "medicine", "words": "Your doctor or pharmacist can tell you if your medicine contains a controlled drug.", "options": [{"say": "pseudoephedrine", "enter": "ordinary"}, {"say": "codeine", "enter": "?months3"}, {"say": "dihydrocodeine", "enter": "?months3"}, {"say": "pholcodine", "enter": "?months3"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "sleep": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "medicine", "words": "Your doctor or pharmacist can tell you if your medicine contains a controlled drug.", "options": [{"say": "zolpidem", "enter": "?months3"}, {"say": "zopiclone", "enter": "?months3"}, {"say": "diazepam", "enter": "?months3"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "medicine", "words": "Your doctor or pharmacist can tell you if your medicine contains a controlled drug.", "options": [{"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "codeine", "enter": "?months3"}, {"say": "dihydrocodeine", "enter": "?months3"}, {"say": "tramadol", "enter": "?months3"}, {"say": "pregabalin", "enter": "?months3"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "diet": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "medicine", "words": "Your doctor or pharmacist can tell you if your medicine contains a controlled drug.", "options": [{"say": "phentermine", "enter": "?months3"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]}
+  },
+  "papers": {
+    "letter": {"name": "A signed letter with your name, travel dates, medicines, doses and amounts", "source": "medicine", "words": "If you’re not a UK resident, you will need to carry a letter of proof that the medicine was prescribed for you."}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "?months3"},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "ordinary"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "ordinary"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "?months3"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "?months3"},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "?months3"},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "?months3"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape", "changes": ["vape2026"]},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "ordinary"},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cannabidiol", "hemp oil"], "enter": "cbd"},
+    {"id": "meat", "name": "Meat or cheese", "aliases": ["meat", "cheese", "sausage", "ham", "dairy"], "enter": "meat"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "enter": "?sleep"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "enter": "?pain"},
+    {"id": "diet-pills", "name": "Diet pills", "aliases": ["diet tablets", "slimming pills", "slimming tablets", "weight loss pills", "weight loss tablets"], "enter": "?diet"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "enter": "ordinary"}
+  ]
+}

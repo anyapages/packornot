@@ -1,0 +1,17 @@
+{
+ "desk": "tanzania",
+ "code": "TZ",
+ "country": "Tanzania",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["TZ"],
+ "sources": {
+  "visa": {"name":"Tanzania Immigration, visa guidelines","url":"https://visa.immigration.go.tz/guidelines","dated":null,"readAt":"2026-12-26","manual":"Our reader cannot check this site's certificate."}
+ },
+ "groups": [],
+ "everyoneElse": {"answer":"ask_first","note":"This needs an answer from the authority itself. Ask before you book."},
+ "why": "The page explains visas but has no list of passports that need none.",
+ "passportValidity": [
+  {"source":"visa","words":"their passports have a validity of at least six months and at least one unused visa page before submitting their application","for":["visa_needed"]}
+ ],
+ "apply": {"url":"https://visa.immigration.go.tz/guidelines","name":"Tanzania Immigration"}
+}

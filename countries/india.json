@@ -1,0 +1,53 @@
+{
+  "desk": "india",
+  "country": "India",
+  "code": "IN",
+  "city": "Delhi",
+  "airport": {"code": "DEL", "icao": "VIDP", "timeZone": "Asia/Kolkata", "lat": 28.5556, "lon": 77.0952},
+  "authority": "Department of Revenue, Government of India",
+  "contact": {"name": "Department of Revenue, travellers who need these medicines", "who": "the Department of Revenue of India", "url": "https://dor.gov.in/international-travellers-requiring-ndps-medical-use"},
+  "sources": {
+    "revenue": {"name": "Department of Revenue, India", "url": "https://dor.gov.in/international-travellers-requiring-ndps-medical-use"},
+    "consulate": {"name": "Consulate General of India, New York", "url": "https://www.indiainnewyork.gov.in/pages?id=WEEvaENpL3VyK3BxTER3cTFYYVJqUT09&subid=c25PbS9PcUFGM001Q0xDa1ZmYm9Jdz09"},
+    "ukfo": {"name": "UK Foreign Office, advice for India", "url": "https://www.gov.uk/foreign-travel-advice/india/safety-and-security", "by": "the United Kingdom"},
+    "aviation": {"name": "India Ministry of Civil Aviation, on the Press Information Bureau site", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1971539"},
+    "baggage": {"name": "Central Board of Indirect Taxes and Customs, guide for international travellers, on the Mumbai Customs site, updated as of February 2026", "url": "https://mumbaicustomszone3.gov.in/Content/images/pdf/Guide-to-Travelers.pdf", "same": "941f326c354d89786d7b2e313f356df79cf833e613b68e0a462d7c7897bfdcea"}
+  },
+  "rules": {
+    "controlled": {"verdict": "permission", "source": "revenue", "words": "International travellers wishing to bring any narcotic drug or psychotropic substance may, well before their departure from their country, seek permission of the Narcotics Commissioner to import the drugs.", "apply": {"words": "Their application should be accompanied by the prescription and any other relevant papers."}, "note": "The consulate in New York asks only for a prescription and medical papers. Permission from the Commissioner is the safer of the two.", "bring": ["permission", "prescription"], "needs": ["consulate"]},
+    "unnamed": {"verdict": "ask", "source": "consulate", "words": "Travellers carrying medicines containing narcotic drugs or psychotropic substances for their own medical use should carry a valid medical prescription issued by a duly authorized medical practitioner/hospital or other government-approved medical establishment.", "note": "We found no official page we could read that says whether this medicine is one of them."},
+    "ordinary": {"verdict": "ask", "note": "We found no rule for everyday medicines on a page we could read."},
+    "nicotine": {"verdict": "ask", "note": "We found no rule that names nicotine patches or gum."},
+    "vape": {"verdict": "no", "source": "ukfo", "words": "You cannot buy vapes in India or bring them into the country.", "also": ["Vapes and related products are banned."]},
+    "satellite": {"verdict": "permission", "label": "Needs a licence first, even in transit", "source": "ukfo", "words": "It is illegal to possess and operate satellite phones and GPS devices in India without a licence, even if you are only transiting through India.", "also": ["This may also cover other satellite-enabled devices, including handheld or cycling GPSs."]},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "revenue", "words": "International travellers wishing to bring any narcotic drug or psychotropic substance may, well before their departure from their country, seek permission of the Narcotics Commissioner to import the drugs.", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "revenue", "words": "International travellers wishing to bring any narcotic drug or psychotropic substance may, well before their departure from their country, seek permission of the Narcotics Commissioner to import the drugs.", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."},
+    "drone": {"verdict": "no", "source": "aviation", "words": "the Directorate General of Foreign Trade vide notification No. 54/2015-20, dated February 09, 2022, has already banned the import of drones in CBU, SKD, or CKD forms.", "note": "CBU means completely built. The exceptions are for government, research and defence, with an authorisation. The customs guide of February 2026 asks about drones on the declaration form and sends you to the Red Channel.", "needs": ["baggage"]}
+  },
+  "questions": {
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "revenue", "words": "International travellers wishing to bring any narcotic drug or psychotropic substance may, well before their departure from their country, seek permission of the Narcotics Commissioner to import the drugs.", "options": [{"say": "codeine", "enter": "controlled"}, {"say": "pseudoephedrine", "enter": "ordinary"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "revenue", "words": "International travellers wishing to bring any narcotic drug or psychotropic substance may, well before their departure from their country, seek permission of the Narcotics Commissioner to import the drugs.", "options": [{"say": "codeine", "enter": "controlled"}, {"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]}
+  },
+  "papers": {
+    "permission": {"name": "The Narcotics Commissioner's permission", "source": "revenue", "words": "After obtaining permission, they may bring the drugs with them."},
+    "prescription": {"name": "The prescription and medical papers", "source": "consulate", "words": "Travellers are advised to carry the prescription and supporting medical documents with them while travelling to India."}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "controlled", "note": "India's drug law names codeine."},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "nicotine"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "ordinary"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "unnamed"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "controlled", "note": "India's drug law names amphetamine."},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "controlled", "note": "India's drug law names methylphenidate."},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "unnamed"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "ordinary"},
+    {"id": "satellite-phone", "name": "Satellite phone or GPS device", "aliases": ["satellite phone", "garmin", "inreach", "gps", "gps device", "cycling gps"], "transit": "satellite", "enter": "satellite", "arrests": true, "note": "This may include a hiking or cycling GPS."},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "enter": "notSure"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "enter": "?pain"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "enter": "ordinary"},
+    {"id": "drone", "name": "Drone", "aliases": ["drones", "camera drone", "toy drone"], "enter": "drone"}
+  ],
+  "arrests": {"source": "ukfo", "words": "You can be fined or arrested for possession of these devices without permission and the item can be confiscated."}
+}

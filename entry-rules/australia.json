@@ -1,0 +1,22 @@
+{
+ "desk": "australia",
+ "code": "AU",
+ "country": "Australia",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["AU"],
+ "sources": {
+  "evisitor": {"name":"Australian Department of Home Affairs, eVisitor (subclass 651)","url":"https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651","dated":"2026-11-28","readAt":"2026-12-26","data":true,"part":{"from":"You must be a citizen of and hold a valid passport from one of these countries","to":"You cannot apply with","same":"275d419bd52b53bb94b935c4d37e16477114b6f523a415ec91a369adc57bf9a8"}},
+  "eta": {"name":"Australian Department of Home Affairs, Electronic Travel Authority (subclass 601)","url":"https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601","dated":"2026-11-28","readAt":"2026-12-26","data":true,"part":{"from":"You must hold a valid passport from one of these countries or jurisdictions","to":"If you hold more than one passport","same":"bc04f625e77b92679dc727c5362d2c13fc5e1e581119b0a1813e92e7ab96b26c"}},
+  "scv": {"name":"Australian Department of Home Affairs, Special Category visa (subclass 444)","url":"https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/special-category-visa-subclass-444","dated":"2026-11-05","readAt":"2026-12-26","data":true},
+  "entry": {"name":"Australian Department of Home Affairs, entering Australia","url":"https://immi.homeaffairs.gov.au/entering-and-leaving-australia/entering-australia/overview","dated":null,"readAt":"2026-12-26","data":true}
+ },
+ "groups": [
+  {"answer":"online_permission","name":"eVisitor (subclass 651)","months":3,"stayWords":"Up to 3 months at a time","source":"evisitor","words":"You must be a citizen of and hold a valid passport from one of these countries to be eligible for the eVisitor:","passports":["AD","AT","BE","BG","CH","CY","CZ","DE","DK","EE","ES","FI","FR","GR","HR","HU","IE","IS","IT","LI","LT","LU","LV","MC","MT","NL","NO","PL","PT","RO","SE","SI","SK","SM"]},
+  {"answer":"online_permission","name":"eVisitor (subclass 651)","months":3,"stayWords":"Up to 3 months at a time","source":"evisitor","words":"You must be a citizen of and hold a valid passport from one of these countries to be eligible for the eVisitor:","passports":["GB"],"onlyIf":"The person is a British citizen.","onlyIfWords":"United Kingdom – British Citizen","otherwise":"visa_needed"},
+  {"answer":"online_permission","name":"eVisitor (subclass 651)","months":3,"stayWords":"Up to 3 months at a time","source":"evisitor","words":"You must be a citizen of and hold a valid passport from one of these countries to be eligible for the eVisitor:","passports":["VA"],"onlyIf":"The passport says that its holder is a national of Vatican City.","onlyIfWords":"passport must indicate that you are a national of the Vatican City (Holy See)","otherwise":"visa_needed"},
+  {"answer":"online_permission","name":"Electronic Travel Authority (subclass 601)","months":3,"stayWords":"You can stay in Australia for up to 3 months on each entry.","source":"eta","words":"You must hold a valid passport from one of these countries or jurisdictions to be eligible for an ETA.","passports":["BN","CA","HK","JP","KR","MY","SG","TW","US"]},
+  {"answer":"visa_needed","name":"Special Category visa (subclass 444)","onArrival":"If you apply on arrival in Australia, your application will be processed at the airport or seaport.","source":"scv","words":"You must have a valid New Zealand passport to be granted this visa.","passports":["NZ"]}
+ ],
+ "everyoneElse": {"answer":"visa_needed","source":"entry","words":"The Visitor visa (subclass 600) lets you holiday in Australia to see family and friends and does not need a sponsor.","basis":"Not on the eVisitor or ETA list.","list":"eVisitor or ETA list"},
+ "apply": {"url":"https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-finder/visit","name":"Australian Department of Home Affairs"}
+}

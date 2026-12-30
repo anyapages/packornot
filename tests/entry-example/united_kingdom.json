@@ -1,0 +1,64 @@
+{
+ "desk": "united_kingdom",
+ "home": [
+  "GB"
+ ],
+ "sources": {
+  "need": {
+   "name": "Invented page for tests, United Kingdom visa list",
+   "url": "https://example.org/uk/need",
+   "readAt": "2026-12-26"
+  },
+  "eta": {
+   "name": "Invented page for tests, United Kingdom online permission",
+   "url": "https://example.org/uk/eta",
+   "readAt": "2026-12-26"
+  }
+ },
+ "groups": [
+  {
+   "answer": "visa_needed",
+   "source": "need",
+   "words": "Invented for tests: travellers with these passports need a visa.",
+   "passports": [
+    "GH",
+    "NG",
+    "IN"
+   ]
+  },
+  {
+   "answer": "online_permission",
+   "name": "Invented Travel Permission (ITP)",
+   "months": 6,
+   "source": "eta",
+   "words": "Invented for tests: travellers with these passports ask for a permission online.",
+   "passports": [
+    "BR",
+    "US"
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "effect": "No permission is needed.",
+   "source": "eta",
+   "words": "Invented for tests: people who live in Ireland and travel from there need none.",
+   "passports": "online_permission"
+  }
+ ],
+ "apply": {
+  "name": "Invented visa office, for tests",
+  "url": "https://example.org/uk/apply",
+  "source": "need",
+  "earliestMonths": 3,
+  "words": "Invented for tests: the earliest you can apply is 3 months before you travel.",
+  "online": {
+   "name": "Invented visa office, for tests",
+   "url": "https://example.org/uk/online"
+  },
+  "centres": {
+   "name": "Invented visa office, for tests",
+   "url": "https://example.org/uk/centres"
+  }
+ }
+}

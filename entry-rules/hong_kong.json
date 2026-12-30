@@ -1,0 +1,26 @@
+{
+ "desk": "hong_kong",
+ "code": "HK",
+ "country": "Hong Kong",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["HK"],
+ "sources": {
+  "immd": {"name":"Hong Kong Immigration Department, visit visa and entry permit requirements","url":"https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html","dated":"2026-09-22","readAt":"2026-12-26","part":{"from":"holders of Albanian biometric passports only","to":"plyforandsuccessfullycom","same":"8efb03228642e502ef748be25f3482173b368ffc8dd551a548443ac407e4332f"}}
+ },
+ "groups": [
+  {"answer":"no_visa","days":180,"line":"180 Days","source":"immd","words":"Visa free period for visit not exceeding","passports":["GB"]},
+  {"answer":"no_visa","days":90,"line":"90 Days","source":"immd","words":"Visa free period for visit not exceeding","passports":["AD","AG","AR","AT","AU","BB","BE","BG","BN","BR","BS","BW","BZ","CA","CH","CL","CO","CY","CZ","DE","DK","DM","EC","EE","EG","ES","FI","FJ","FR","GD","GR","GY","HR","HU","IE","IL","IS","IT","JM","JP","KE","KI","KN","KR","LC","LI","LT","LU","LV","MC","MT","MU","MV","MW","MX","MY","NA","NL","NO","NR","NZ","PG","PL","PT","RO","SA","SC","SE","SG","SI","SK","SM","TO","TR","TT","TV","TZ","US","UY","VC","VE","VU","ZM","ZW"]},
+  {"answer":"no_visa","days":30,"line":"30 Days","source":"immd","words":"Visa free period for visit not exceeding","passports":["AE","AM","BH","BO","BY","CR","CV","DO","GE","GT","HN","ID","JO","KW","MA","NI","OM","PA","PE","PY","QA","SB","SV","TH","TN","UG","WS","ZA"]},
+  {"answer":"no_visa","days":14,"line":"14 Days","source":"immd","words":"Visa free period for visit not exceeding","passports":["BA","BF","BJ","BT","DJ","DZ","FM","GA","GN","GQ","HT","KM","KZ","LS","ME","MG","MH","MK","ML","MN","MR","MZ","NE","PH","PW","RU","SR","ST","TD","UA","VA"]},
+  {"answer":"no_visa","days":7,"line":"7 Days","source":"immd","words":"Nationals of other foreign countries do not require visas for a visit","passports":["TL"],"note":"Timor-Leste is not named in the table, so its line for other countries counts."},
+  {"answer":"no_visa","days":14,"line":"14 Days","onlyIf":"The passport is biometric.","onlyIfWords":"holders of Albanian biometric passports only","otherwise":"visa_needed","source":"immd","words":"Visa free period for visit not exceeding","passports":["AL"]},
+  {"answer":"no_visa","days":14,"line":"14 Days","onlyIf":"The passport is biometric.","onlyIfWords":"holders of Serbian biometric passports only","otherwise":"visa_needed","source":"immd","words":"Visa free period for visit not exceeding","passports":["RS"]},
+  {"answer":"online_permission","name":"Pre-arrival registration (PAR)","days":14,"source":"immd","words":"Indian nationals are required to apply for and successfully complete pre-arrival registration (PAR) online before they can visit the HKSAR visa free.","passports":["IN"]},
+  {"answer":"visa_needed","line":"Visa Required","source":"immd","words":"Always require VISA, except in direct transit by air and when the person does not leave the airport transit area","passports":["AF","AO","AZ","BD","BI","CD","CF","CG","CI","CM","CU","ER","ET","GH","GM","GW","IQ","IR","KG","KH","KP","LA","LB","LK","LR","LY","MD","MM","NG","NP","PK","PS","RW","SD","SL","SN","SO","SS","SY","SZ","TG","TJ","TM","UZ","VN","YE"]}
+ ],
+ "everyoneElse": {"answer":"ask_first","note":"Mainland China, Macao, Taiwan and Kosovo are not in this table. The first three have their own arrangements."},
+ "transit": [
+  {"note":"Marked *, ^ or ※ in the table.","source":"immd","words":"All nationals are required to hold a valid visa for the HKSAR for whatever purpose (including those who are in transit and remain on the airside).","passports":["AF","AO","BD","BI","CD","CF","CG","CI","CM","ER","ET","GH","GM","GW","IQ","IR","KP","LK","LR","LY","NG","PK","RW","SD","SL","SO","SS","SY","SZ","TG","YE"]}
+ ],
+ "apply": {"url":"https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html","words":"Some Chinese diplomatic and consular missions have implemented the arrangement that applications for visas for Hong Kong from persons holding foreign ordinary passports will be handled by the \"Chinese Visa Application Service Center\".","outside":"Chinese Visa Application Service Center","name":"Hong Kong Immigration Department"}
+}

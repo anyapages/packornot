@@ -1,0 +1,61 @@
+{
+  "desk": "saudi_arabia",
+  "country": "Saudi Arabia",
+  "code": "SA",
+  "city": "Riyadh",
+  "airport": {"code": "RUH", "icao": "OERK", "timeZone": "Asia/Riyadh", "lat": 24.9576, "lon": 46.6988},
+  "authority": "Saudi Food and Drug Authority, with the UK's advice for Saudi Arabia",
+  "contact": {"name": "Saudi Food and Drug Authority", "who": "the Saudi Food and Drug Authority", "url": "https://www.sfda.gov.sa/en"},
+  "sources": {
+    "sfda": {"name": "Saudi Food and Drug Authority, permits for travellers", "url": "https://www.sfda.gov.sa/en/news/18709"},
+    "pilgrims": {"name": "Saudi Food and Drug Authority, permits for pilgrims", "url": "https://www.sfda.gov.sa/en/news/19049"},
+    "list": {"name": "Saudi list of controlled substances, 4 September 2026", "url": "https://www.sfda.gov.sa/sites/default/files/2026-09/%D8%A7%D9%84%D8%AC%D8%AF%D8%A7%D9%88%D9%84%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%81%D9%82%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D9%83%D8%A7%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%85%D8%AE%D8%AF%D8%B1%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D8%A4%D8%AB%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D9%82%D9%84%D9%8A%D8%A9%202026.pdf", "same": "cf9151ffa829357c747f2357d5c50f49c61a42130864ebf4df8f0a102efe6577", "stated": "2026-09-04"},
+    "ukfo": {"name": "UK Foreign Office, advice for Saudi Arabia", "url": "https://www.gov.uk/foreign-travel-advice/saudi-arabia/entry-requirements", "by": "the United Kingdom"},
+    "ukhealth": {"name": "UK Foreign Office, advice for Saudi Arabia, health", "url": "https://www.gov.uk/foreign-travel-advice/saudi-arabia/health", "by": "the United Kingdom"},
+    "uksafety": {"name": "UK Foreign Office, advice for Saudi Arabia, safety", "url": "https://www.gov.uk/foreign-travel-advice/saudi-arabia/safety-and-security", "by": "the United Kingdom"}
+  },
+  "rules": {
+    "controlled": {"verdict": "permission", "source": "sfda", "words": "The Saudi Food and Drug Authority (SFDA) has outlined the procedures for obtaining a clearance permit for controlled drugs containing narcotic drugs and psychotropic substances in the possession of travelers arriving in or departing from Saudi Arabia.", "needs": ["list"], "apply": {"words": "Travelers can now easily apply for a permit through the CDS platform by creating a personal account, submitting an electronic clearance permit request with the patient's details and trip information, and uploading supporting documents like a prescription, medical report, and proof of identity."}, "bring": ["prescription", "passport"]},
+    "cold": {"verdict": "ask", "needs": ["list"], "note": "The Saudi list names pseudoephedrine among chemicals used to make drugs. We found no rule about cold tablets for travellers."},
+    "unnamed": {"verdict": "ask", "source": "ukhealth", "words": "In Saudi Arabia some prescribed or over-the-counter medicines are controlled substances.", "note": "We found no page that says this one is allowed without papers."},
+    "cbd": {"verdict": "no", "source": "list", "words": "يُحظر جلب أو استيراد أو تصدير أو إنتاج أو صنع أو استخلاص أو وصف أو تحويل أو استخراج أو حيازة أو إحراز أو بيع أو شراء أو توزيع أو تسليم أو تسلّم أو نقل أو مقايضة أو تعاطي أو الوساطة أو تسهيل التعاطي أو إهداء أو تمويل أو تموين أي مركّبات تحتوي على مادة الكانابيديول ((Cannabidiol (CBD)) المستخلصة أو المستحضرة من مصادر عشبية بأي وسيلة كانت.", "note": "Fully synthetic CBD with laboratory proof is an exception, and approved medicines follow the rules for controlled drugs.", "translation": "It is forbidden to bring in, import, possess, buy or use anything with CBD taken from plants, by any means."},
+    "alcohol": {"verdict": "no", "source": "ukfo", "words": "Items it’s illegal to import include: alcohol pork and pork products"},
+    "vape": {"verdict": "ask", "note": "We did not find an official page we could read about bringing a vape in."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "ukhealth", "words": "In Saudi Arabia some prescribed or over-the-counter medicines are controlled substances.", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "ukhealth", "words": "In Saudi Arabia some prescribed or over-the-counter medicines are controlled substances.", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."},
+    "lowCodeine": {"verdict": "papers", "label": "Bring your prescription", "source": "list", "words": "المستحضرات الصيدلانية التي لا تخضع لنظام مكافحة المخدرات والمؤثرات العقلية ويكون أحد مكوناتها (8) ملجم كوديين فأقل وبشكل صيدلاني أقراص أو كبسولات فقط، فإنها تكون من الأدوية التي تصرف بوصفة طبية ولا تطبق عليها الأحكام الواردة في نظام مكافحة المخدرات والمؤثرات العقلية", "note": "The list does not mention travellers, so carry the prescription. This is about the codeine only: check the other ingredients too.", "bring": ["prescription"], "translation": "Medicines with 8 mg of codeine or less as one of their ingredients, as tablets or capsules only, are supplied on prescription, and the rules of the narcotics law do not apply to them."}
+  },
+  "questions": {
+    "codeine": {"ask": "How much codeine is in one tablet?", "help": "The box says it, for example 500 mg/8 mg. The smaller number is the codeine.", "source": "list", "words": "المستحضرات الصيدلانية التي لا تخضع لنظام مكافحة المخدرات والمؤثرات العقلية ويكون أحد مكوناتها (8) ملجم كوديين فأقل وبشكل صيدلاني أقراص أو كبسولات فقط، فإنها تكون من الأدوية التي تصرف بوصفة طبية ولا تطبق عليها الأحكام الواردة في نظام مكافحة المخدرات والمؤثرات العقلية", "options": [{"say": "8 mg or less in a tablet or capsule", "enter": "lowCodeine"}, {"say": "more than 8 mg", "enter": "controlled"}, {"say": "a liquid", "also": ["a syrup"], "enter": "controlled"}, {"say": "not sure", "enter": "notSure"}], "translation": "Medicines with 8 mg of codeine or less as one of their ingredients, as tablets or capsules only, are supplied on prescription, and the rules of the narcotics law do not apply to them."},
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "ukhealth", "words": "In Saudi Arabia some prescribed or over-the-counter medicines are controlled substances.", "options": [{"say": "pseudoephedrine", "enter": "cold"}, {"say": "codeine", "enter": "?codeine"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "sleep": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "ukhealth", "words": "In Saudi Arabia some prescribed or over-the-counter medicines are controlled substances.", "options": [{"say": "zolpidem", "enter": "controlled"}, {"say": "zopiclone", "enter": "controlled"}, {"say": "diazepam", "enter": "controlled"}, {"say": "alprazolam", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "ukhealth", "words": "In Saudi Arabia some prescribed or over-the-counter medicines are controlled substances.", "options": [{"say": "tramadol", "enter": "controlled"}, {"say": "pregabalin", "enter": "controlled"}, {"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "unnamed"}, {"say": "codeine", "enter": "?codeine"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "diet": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "ukhealth", "words": "In Saudi Arabia some prescribed or over-the-counter medicines are controlled substances.", "options": [{"say": "phentermine", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]}
+  },
+  "papers": {
+    "prescription": {"name": "The prescription or medical report, from the last six months", "source": "pilgrims", "words": "a valid medical prescription or report issued within the past six months"},
+    "passport": {"name": "A copy of your passport, and a photo of the medicine and its box", "source": "pilgrims", "words": "These include a copy of the applicant’s passport"}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "?codeine", "needs": ["list"], "note": "Codeine is named on the Saudi list."},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "unnamed"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "cold"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "controlled", "note": "Named on the Saudi list."},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "controlled", "note": "Named on the Saudi list."},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "controlled", "note": "Named on the Saudi list."},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "controlled", "note": "Named on the Saudi list."},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "unnamed"},
+    {"id": "pregabalin", "name": "Pregabalin", "aliases": ["lyrica"], "enter": "controlled", "note": "The Saudi list names it."},
+    {"id": "tramadol", "name": "Tramadol", "aliases": ["tramadol hydrochloride"], "enter": "controlled", "note": "The Saudi list names it."},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cannabidiol", "hemp oil"], "enter": "cbd", "arrests": true},
+    {"id": "alcohol", "name": "Alcohol", "aliases": ["wine", "whisky", "whiskey", "beer", "spirits"], "enter": "alcohol"},
+    {"id": "pork", "name": "Pork", "aliases": ["bacon", "ham", "pork sausage"], "enter": "alcohol"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "enter": "?sleep"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "enter": "?pain"},
+    {"id": "diet-pills", "name": "Diet pills", "aliases": ["diet tablets", "slimming pills", "slimming tablets", "weight loss pills", "weight loss tablets"], "enter": "?diet"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "enter": "unnamed"}
+  ],
+  "arrests": {"source": "uksafety", "words": "You can get a prison sentence of up to 5 years and a fine of 30,000 Saudi riyals for possessing even small amounts.", "note": "The UK Foreign Office says this about illegal drugs."}
+}

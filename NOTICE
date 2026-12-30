@@ -1,0 +1,95 @@
+Pack or Not
+Copyright 2026 Anya Chueayen
+
+This repository includes third-party code under the Apache License 2.0:
+
+- vendor/agentify-website/ : the browser runtime, the action bridge page, the network
+  template and the network check from the agentify-website skill of
+  https://github.com/cognizant-ai-labs/agentic-web, copied unchanged from commit
+  3655714f0182f834c561b78ba012a9c604b569c1. Licences: vendor/agentify-website/LICENSE and
+  vendor/agentify-website/runtime/LICENSE.txt.
+- desk-kit/assistant.css is adapted from that skill's templates.
+- vendor/three/ : the parts of three.js 0.188.0 this page uses, in one file. MIT licence in
+  vendor/three/LICENSE.
+- vendor/look/ : what looks at a picture on the visitor's device: ONNX Runtime Web, a small
+  TinyCLIP model, and Tesseract. Loaded only when a picture is chosen. Versions and licences
+  are in vendor/look/LICENSES.txt.
+- desk-kit/font/ : Overpass, SIL Open Font License 1.1, in desk-kit/font/LICENSE.
+- traveller/map/ : from Natural Earth 1:50m (5.1.2) and
+  OurAirports, both public domain, and country codes from Wikidata (CC0). The links to country
+  summaries go to pages of the International Narcotics Control Board (list last updated
+  2 May 2025). Nothing from those pages is copied here.
+- Weather: airport reports from the US National Weather Service, aviationweather.gov, public
+  domain, read while the page is open.
+- "Right now" and the dots on the map, read while the page is open and never kept in this
+  repository: travel advice from the UK Foreign Office on GOV.UK (Open Government Licence
+  v3.0); airport delays from the US Federal Aviation Administration (public domain); trains
+  from the Tokyo Metropolitan Bureau of Transportation through the Public Transportation Open
+  Data Center (CC BY 4.0); free taxis from the Land Transport Authority on data.gov.sg
+  (Singapore Open Data Licence v1.0); road incidents from the iTIC Foundation, Thailand
+  (CC BY 4.0). None of them made or approved this page.
+
+Contains public sector information licensed under the Open Government Licence v3.0.
+
+Short quotations appear with a link to each page. They come from the Health Sciences Authority
+of Singapore, the Narcotics Control Department and Customs of Japan, the Thai Food and Drug
+Administration, the Royal Thai Embassy in London, the UAE Embassy in Washington, the Government
+of Canada and the UK Foreign Office. These sites are not made or approved by any of them.
+
+For the checks only, not part of any site: tests/axe/ is axe-core 4.14.1 by Deque Systems,
+Mozilla Public License 2.0, unchanged. Licence in tests/axe/LICENSE.
+
+The artwork, including Ava, the suitcase, the plane and traveller/js/artwork.js,
+is copyright Anya Chueayen and is not covered by the code licence.
+The chewing gum quotation comes from Singapore Customs, Controlled and Prohibited
+Goods for Imports, updated 24 February 2026.
+
+We license our code under Apache License 2.0, excluding the artwork and quoted official words.
+
+Adapted Medicines A to Z index for local name matching (30 December 2026).
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Only names are used to suggest a category. No medical or travel advice is imported.
+
+Category vocabulary adapted from UK public sector lists, OGL v3.0 as above.
+The tariff names are from heading 0406. No rates or allowances are used.
+https://assets.publishing.service.gov.uk/media/5f6de5eae90e0747bcbd2e3d/Tariff_Reference_Document_8th_October.pdf
+https://www.gov.uk/bringing-food-into-great-britain/meat-dairy-fish-animal-products
+https://www.gov.uk/bringing-plants-and-wood-into-great-britain/from-eu-switzerland-liechtenstein
+https://www.gov.uk/bringing-goods-into-uk-personal-use/arriving-in-Great-Britain
+https://www.gov.uk/bringing-cash-into-uk
+https://www.gov.uk/hand-luggage-restrictions
+https://www.gov.uk/hand-luggage-restrictions/work-tools
+https://www.gov.uk/hand-luggage-restrictions/personal-items
+https://www.gov.uk/hand-luggage-restrictions/electronic-devices-and-electrical-items
+https://www.gov.uk/tax-on-shopping/fuel-duty
+
+desk-kit/js/classes.js uses English object names from emojilib 2.4.0
+(https://github.com/muan/emojilib), grouped for travel. The ranges cover
+clothing, plants, food, tableware, sports, objects and stationery. Additional
+compound nouns come from the BSD system dictionary web2 (Webster's Second
+International, public domain per /usr/share/dict/README), selected by noun
+ending and dictionary stem. Includes extra modern terms and British spellings.
+These names select a page only.
+
+The MIT License (MIT)
+
+Copyright (c) 2014 Mu-An Chiou
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

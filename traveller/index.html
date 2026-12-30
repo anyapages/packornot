@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>%NAME%</title>
+  %SHARE%
+  <link rel="preload" href="font/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <script type="module" src="start.js"></script>
+</head>
+<body class="traveller" data-opening>
+  <noscript><main class="wrap desk"><h1>%NAME%</h1><p>Turn on JavaScript to ask about your bag, or read the country desks below. Check the official page before you travel.</p><p>%DESKS%</p></main><style>body.traveller > :not(noscript):not(footer) { display:none }</style></noscript>
+  <header class="top">
+    <p class="name"><img class="case-mark" src="logo.svg" alt="" width="24" height="24">%NAME%</p>
+    <form role="search" autocomplete="off">
+      <label for="where">Where are you going, or what’s in your bag?</label>
+      <div class="field">
+        <input id="where" type="text" role="combobox" aria-expanded="false" aria-controls="matches" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Type an item">
+      </div>
+      <div class="drop">
+        <p id="found" role="status"></p>
+        <ul id="matches" role="listbox" aria-label="Matches" hidden></ul>
+      </div>
+    </form>
+    <form id="trip" aria-label="Your trip" autocomplete="off">
+      <p class="line">
+        <label>From <select name="from" aria-label="From"></select></label>
+        <label>to <select name="to" aria-label="To"></select></label>
+        <span class="with"><label>Passport <select name="passport" aria-label="Passport"><option value="">Optional</option></select></label></span>
+      </p>
+      <div class="more-trip" hidden>
+        <label>I live in <select name="home"><option value=""></option></select></label>
+        <div class="buttons"></div>
+        <p class="note">Both are optional. Your home country stays on this device. A desk gets your passport country only if you agree to a visa check.</p>
+      </div>
+    </form>
+    <section id="guide" aria-label="Show me how" tabindex="-1" hidden></section>
+  </header>
+  <main>
+    <div class="stage">
+      <div class="intro">
+        <template id="another">%GUM%</template>
+        <h1>Can I pack this?</h1>
+        <p class="lead"><strong>One thing in this bag is banned. Which one?</strong> This bag is an example. <span id="example-trip">It lands in Beijing and flies on to Shanghai.</span> Tap your guess to ask <span id="example-desk">China’s desk</span>.</p>
+        <div class="start"><button id="pack-mine" class="primary" type="button">Pack my bag</button> <button id="show-me" class="plain" type="button">Show me how</button> <button id="tour" class="plain" type="button">Compare countries</button> <button id="stop-example" class="plain" type="button">Ava’s trip</button></div>
+      </div>
+      <div id="scene" class="scene">
+        <canvas aria-hidden="true"></canvas>
+        <div class="hook"><img src="ava.svg" alt="Ava with her suitcase"></div>
+        <div id="places" class="over" aria-hidden="true"></div>
+        <ul id="bag" class="over" aria-label="In the bag"></ul>
+      </div>
+      <section id="check" aria-label="Your check"></section>
+    </div>
+    <div id="say" class="unseen" role="log" aria-label="What is happening"></div>
+
+    <div class="wrap below">
+      <section id="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Or ask in your own words</h2>
+        <p>You choose whether to send each question to the country’s desk.</p>
+        <div id="agent-app">
+          <div data-ns-slot="chat"></div>
+          <div hidden><div data-ns-slot="header"></div><div data-ns-slot="agents"></div></div>
+          <div data-ns-slot="settings"></div>
+        </div>
+        <div id="said" aria-live="polite"></div>
+        <p id="assistant-status" class="note" role="status">Connecting the assistant.</p>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About this page</h2>
+        <details class="fold">
+          <summary>Why it asks each country</summary>
+          <p>Rules change, and an AI model remembers old ones. The traveller asks each desk for its rules. Each country has its own website here, with its own agent. After you say yes, that site opens the official page, finds the exact sentence and sends it back with the time.</p>
+          <p>If the page is down, the sentence has gone or our check is more than 30 days old, the answer is “Check again before you fly”. When a rule depends on something you did not say, the desk asks.</p>
+          <p>Browse the desks for %DESKS%.</p>
+        </details>
+        <details class="fold">
+          <summary>Run a desk, or put the question on your site</summary>
+          <p>A desk takes one file. A small box on your own site takes one line. <a href="run-a-desk.html">See how</a>.</p>
+        </details>
+        <details class="fold">
+          <summary>Your photo and your voice</summary>
+          <p>Your photo stays on this device. The label reader loads about 6 MB the first time. Check the name or number before you say Yes. For medicine, show the active ingredient on the box. A pill’s shape or colour cannot identify it.</p>
+          <p>Speech uses your browser's own tools. Many browsers send the sound to their maker to turn it into text. This page keeps neither.</p>
+        </details>
+        <details class="fold">
+          <summary>Sources</summary>
+          <p>Coastlines: Natural Earth. Airports: OurAirports. Weather: US National Weather Service. News for your trip: GOV.UK, the US aviation authority, Tokyo’s Toei trains, Singapore’s data.gov.sg and Thailand’s iTIC Foundation, each with its licence beside it. Day and night are where they are right now. Runs on the organisers' browser runtime (cognizant-ai-labs/agentic-web, Apache-2.0), unchanged.</p>
+        </details>
+        <p class="note">AI model access by <a href="https://otari.ai/">Otari</a>, from <a href="https://www.mozilla.ai/otari">Mozilla.ai</a>.<br>Agents run on Neuro SAN, from <a href="https://github.com/cognizant-ai-lab/nsdeploy">Cognizant AI Lab</a>.</p>
+
+      </section>
+    </div>
+  </main>
+</body>
+</html>

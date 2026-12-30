@@ -1,0 +1,60 @@
+{
+  "desk": "switzerland",
+  "country": "Switzerland",
+  "code": "CH",
+  "city": "Zurich",
+  "airport": {"code": "ZRH", "icao": "LSZH", "timeZone": "Europe/Zurich", "lat": 47.4581, "lon": 8.5481},
+  "authority": "Swiss customs (FOCBS) and Swissmedic",
+  "contact": {"name": "Swissmedic, Swiss Agency for Therapeutic Products", "who": "Swissmedic", "url": "https://www.swissmedic.ch/en/product-safety/narcotics/Kranke-Reisende/einreise-in-die-schweiz-mit-medikamenten"},
+  "sources": {
+    "customs": {"name": "Swiss customs (FOCBS), medicines", "url": "https://www.bazg.admin.ch/en/import-of-medicines-and-doping-substances"},
+    "swissmedic": {"name": "Swissmedic, entering Switzerland with medicines", "url": "https://www.swissmedic.ch/en/product-safety/narcotics/Kranke-Reisende/einreise-in-die-schweiz-mit-medikamenten"},
+    "food": {"name": "Swiss customs (FOCBS), food, alcohol and tobacco", "url": "https://www.bazg.admin.ch/en/duty-free-allowances-foodstuffs-alcohol-and-tobacco"},
+    "brochure": {"name": "Swiss customs (FOCBS), brochure for travellers, January 2025", "url": "https://www.bazg.admin.ch/dam/en/sd-web/34IX1Iood2cN/brochure-smooth-passage-through-customs-web-en.pdf", "same": "d901483d910076a73277ecb509141e728d2cba46bb4e931faa5bcca7fa0e1185"},
+    "bans": {"name": "Swiss customs (FOCBS), bans", "url": "https://www.bazg.admin.ch/en/bans-restrictions-and-authorisations"},
+    "vat": {"name": "Swiss customs (FOCBS), the CHF 150 limit", "url": "https://www.bazg.admin.ch/en/value-added-tax-vat-chf-150-tax-free-limit"}
+  },
+  "rules": {
+    "controlled": {"verdict": "fine", "label": "No permit needed, up to 30 days", "source": "customs", "words": "Travellers are allowed to carry medicinal products containing narcotic or psychotropic substances without an import or export permit, provided that the quantity carried is no greater than that required for 30 days", "note": "The same from a Schengen country and from outside, Dublin and London included. Swissmedic recommends a certificate, and has a different form for each.", "bring": ["certificate", "box"]},
+    "ordinary": {"verdict": "fine", "label": "No papers needed, up to one month", "source": "swissmedic", "words": "Private individuals may import up to one month’s supply of medicinal products that are not narcotics into Switzerland for their own use.", "also": ["No medical certificates or other documents are required."]},
+    "patch": {"verdict": "ask", "note": "We found no Swiss page that says whether a nicotine patch counts as a medicine or a tobacco product."},
+    "cbd": {"verdict": "ask", "note": "The Swiss customs pages we could read do not name CBD."},
+    "vape": {"verdict": "fine", "label": "Duty-free up to 250 ml, from age 17", "source": "brochure", "words": "250 ml liquids containing nicotine for e-cigarettes or 25 disposable e-cigarettes"},
+    "meat": {"verdict": "no", "label": "Not allowed from London or outside Europe", "exceptFrom": ["EU", "IS", "NO"], "source": "food", "words": "Imports of animal products are only permitted from EU member states, Iceland, Northern Ireland and Norway. It is prohibited to import animal products from other countries.", "note": "From Dublin or another EU country you may bring some."},
+    "radar": {"verdict": "no", "source": "bans", "words": "Radar detectors are prohibited in Switzerland. Use or sale leads to confiscation and fines."},
+    "goods": {"verdict": "papers", "label": "Declare it and pay VAT", "source": "vat", "words": "Individual items worth more than CHF 150 are always subject to VAT, regardless of the number of people.", "also": ["If the total value exceeds CHF 150, you must pay VAT on the total value of the imported goods"], "note": "Over CHF 150 in total, VAT is due on the whole value and not only on the part above."},
+    "goodsFree": {"verdict": "fine", "label": "VAT-free up to CHF 150 in total", "source": "vat", "words": "goods up to a total value of CHF 150 may be imported VAT-free (tax-free limit), provided they are intended for your personal use or as gifts", "note": "The limit is for everything you bring together, once a day for each person."},
+    "goodsAsk": {"verdict": "ask", "label": "It depends on its value", "source": "vat", "words": "Individual items worth more than CHF 150 are always subject to VAT, regardless of the number of people.", "note": "The page does not count your own personal effects. It explains there which things those are."},
+    "foodstuffs": {"verdict": "papers", "label": "It counts towards the CHF 150", "source": "food", "words": "If the total value of the goods carried (including the value of all foodstuffs) exceeds CHF 150, you will have to pay VAT in any case.", "note": "So food and drink inside its own allowance still counts. Meat and cheese have their own rule."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "swissmedic", "words": "It is not possible to import more than a month’s supply of medicinal products into Switzerland.", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "days30Over": {"verdict": "no", "label": "Not allowed, over the limit", "source": "swissmedic", "words": "It is not possible to import more than a month’s supply of medicinal products into Switzerland.", "also": ["Exceptions or special authorisations are not possible."], "note": "The page adds that no exception or special permit is possible."}
+  },
+  "questions": {
+    "worth": {"ask": "What is it worth?", "help": "Think of what a shop would ask for it.", "source": "vat", "words": "Individual items worth more than CHF 150 are always subject to VAT, regardless of the number of people.", "options": [{"say": "CHF 150 or less", "enter": "goodsFree"}, {"say": "more than CHF 150", "enter": "goods"}, {"say": "it is my own and I travel with it", "also": ["my own camera", "my own laptop", "my own phone", "my own watch", "personal effects", "already mine"], "enter": "goodsAsk"}, {"say": "not sure", "enter": "goodsAsk"}]},
+    "days30": {"ask": "How many days will your supply last?", "help": "Count what you carry, at the dose on the label.", "source": "swissmedic", "words": "It is not possible to import more than a month’s supply of medicinal products into Switzerland.", "options": [{"say": "30 days or less", "enter": "controlled"}, {"say": "more than 30 days", "enter": "days30Over"}, {"say": "not sure", "enter": "notSure"}]},
+    "month": {"ask": "How many days will your supply last?", "help": "Count what you carry, at the dose on the label.", "source": "swissmedic", "words": "It is not possible to import more than a month’s supply of medicinal products into Switzerland.", "options": [{"say": "30 days or less", "enter": "ordinary"}, {"say": "more than 30 days", "enter": "days30Over"}, {"say": "not sure", "enter": "notSure"}]}
+  },
+  "papers": {
+    "certificate": {"name": "A certificate for each medicine, from where you got it (recommended)", "source": "swissmedic", "words": "A separate certificate is required for each medicinal product."},
+    "box": {"name": "The medicine in its own box, in your hand luggage (recommended)", "source": "swissmedic", "words": "Swissmedic recommends carrying the medicinal products with you (hand luggage) in their original packaging and having a certificate issued."}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "?days30"},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "patch"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "?month"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "?days30"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "?days30"},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "?days30"},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "?days30"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen", "tylenol", "panadol"], "enter": "?month"},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cannabidiol", "hemp oil"], "enter": "cbd"},
+    {"id": "meat", "name": "Meat or cheese", "aliases": ["meat", "cheese", "sausage", "ham", "dairy"], "enter": "meat"},
+    {"id": "radar", "name": "Radar detector", "aliases": ["radar detectors", "speed camera detector"], "enter": "radar"},
+    {"id": "goods", "name": "Something new, or a present", "aliases": ["present", "gift", "souvenir", "shopping", "camera", "watch", "laptop", "phone", "handbag", "perfume", "clothes", "goods over 150"], "enter": "?worth"},
+    {"id": "food", "name": "Food and drink", "aliases": ["food", "drinks", "chocolate"], "enter": "foodstuffs"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "enter": "?days30"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "enter": "?days30"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "enter": "?days30"}
+  ]
+}

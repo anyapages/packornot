@@ -1,0 +1,19 @@
+{
+ "desk": "south_africa",
+ "code": "ZA",
+ "country": "South Africa",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["ZA"],
+ "sources": {
+  "list": {"name":"South African High Commission in Canberra, passport holders exempt from visas","url":"https://dirco.gov.za/canberra/visa-countries/","dated":"2024-03-11","readAt":"2026-12-26","part":{"from":"for an intended stay of 90 days or less and when in transit:","to":"Staff members of th","same":"fc86e5054f253b8c31be284533fce0dc9499af6b329057b3abd033c0a604c2db"}}
+ },
+ "groups": [
+  {"answer":"no_visa","days":90,"source":"list","words":"for an intended stay of 90 days or less and when in transit:","passports":["AD","AE","AR","AT","AU","BE","BR","BW","CA","CH","CL","CZ","DE","DK","EC","ES","FI","FR","GB","GR","IE","IL","IS","IT","JM","JP","LI","LU","MC","MT","MY","NL","NO","NZ","PA","PS","PT","PY","QA","RU","SA","SE","SG","SM","ST","TN","TT","US","UY","VC","VE","ZW"]},
+  {"answer":"no_visa","days":90,"per":365,"note":"90 days in a year.","source":"list","words":"for an intended stay of 90 days or less and when in transit:","passports":["GH","KE","MG","NA","SC","TZ","ZM"]},
+  {"answer":"no_visa","days":30,"note":"90 days in a year, at most 30 days for each visit.","source":"list","words":"Angola (ordinary passports 90 days per annum visits not to exceed 30 days)","passports":["AO"]},
+  {"answer":"no_visa","days":30,"source":"list","words":"for an intended stay of 30 days or less and when in transit:","passports":["AG","BB","BJ","BO","BS","BZ","CR","CV","CY","GA","GY","HK","HU","JO","KR","LS","MO","MU","MV","MW","MZ","PE","PL","SZ","TH","TR"]}
+ ],
+ "everyoneElse": {"answer":"ask_first","note":"The list is from March 2024 and says it can change without notice."},
+ "changes": {"source":"list","words":"Subject to change without notice"},
+ "apply": {"url":"https://www.bma.gov.za/wp-content/uploads/2025/08/VISAS-1.pdf","words":"Visas are not issued at South African ports of entry, and airline officials are obliged to insist on visas before allowing passengers to board.","name":"South Africa's Border Management Authority, visas"}
+}

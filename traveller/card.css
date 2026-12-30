@@ -1,0 +1,18 @@
+.saved:has(.airport-card) { background: white; color: #142f40; }
+.saved .desk:has(.airport-card) { max-width: 46rem; margin: auto; padding: 1rem clamp(1rem, 5vw, 3rem); }
+.saved #check.airport-card { overflow-wrap: anywhere; font-size: clamp(1.25rem, 2.4vw, 1.65rem); line-height: 1.45; }
+.airport-card h1 { font-size: 1.25em; line-height: 1.2; margin: .75em 0 .4em; }
+.airport-card .official-question { font-size: .85em; }
+.airport-card blockquote { font: inherit; margin: .7em 0; background: none; padding: .65em; border: 1px solid #8797a4; }
+.airport-card .credit { font-size: 1.1rem; margin-bottom: 1.5rem; }
+.saved .desk:has(.airport-card) a { color: #17324d; text-decoration: underline; }
+.saved:has(.airport-card) footer { display: none; }
+.airport-card .guide-mark { display: flex; align-items: center; gap: .55em; font-size: 1rem; margin: 1.5em 0 0; break-inside: avoid; }
+@media print {
+  .saved .desk:has(.airport-card) { padding: 0; max-width: none; }
+  .saved #check.airport-card { font-size: 19pt; line-height: 1.25; }
+  .airport-card .credit, .airport-card .guide-mark { font-size: 14pt; margin: .5em 0; }
+  .airport-card a::after { content: " " attr(href); overflow-wrap: anywhere; font-size: 12pt; }
+  .saved #check.long-card { font-size: 14pt; }
+  .long-card blockquote { margin: .35em 0; padding: .35em; }
+}

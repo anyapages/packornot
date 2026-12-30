@@ -1,0 +1,68 @@
+{
+  "desk": "new_zealand",
+  "country": "New Zealand",
+  "code": "NZ",
+  "city": "Auckland",
+  "airport": {"code": "AKL", "icao": "NZAA", "timeZone": "Pacific/Auckland", "lat": -37.012, "lon": 174.7863},
+  "authority": "New Zealand Customs Service and Medsafe",
+  "contact": {"name": "New Zealand Customs Service, prohibited and restricted items", "who": "the New Zealand Customs Service", "url": "https://www.customs.govt.nz/travel-to-and-from-new-zealand/prohibited-and-restricted-items"},
+  "sources": {
+    "customs": {"name": "New Zealand Customs Service", "url": "https://www.customs.govt.nz/travel-to-and-from-new-zealand/prohibited-and-restricted-items", "dated": "Page updated: [\\d.:apm]+ (\\d{1,2} \\w+ \\d{4})"},
+    "medsafe": {"name": "Medsafe, importing medicines", "url": "https://www.medsafe.govt.nz/consumers/miet/importmedicines.asp", "dated": "Revised: (\\d{1,2} \\w+ \\d{4})"},
+    "list": {"name": "Medsafe, restrictions on controlled drugs", "url": "https://www.medsafe.govt.nz/profs/PUArticles/September2023/Restrictions-on-supply-prescribing-administration-controlled-drugs.html"},
+    "ukfo": {"name": "UK Foreign Office, advice for New Zealand", "url": "https://www.gov.uk/foreign-travel-advice/new-zealand/health", "by": "the United Kingdom"},
+    "arrive": {"name": "UK Foreign Office, entering New Zealand", "url": "https://www.gov.uk/foreign-travel-advice/new-zealand/entry-requirements", "by": "the United Kingdom"},
+    "vaping": {"name": "New Zealand Customs, published reply about vaping products", "url": "https://www.customs.govt.nz/media/5ihpjobc/oia-25-100-proactive-release.pdf", "same": "5dbc1a5c17522f3016a52bc23c7396a74c57926214cea3e4b9a553082f9306fc", "stated": "2024-12-18"}
+  },
+  "rules": {
+    "food": {"verdict": "ask", "label": "Most food may not come in. Declare it", "source": "arrive", "words": "It is illegal to import most food products.", "also": ["You must declare anything that may be prohibited or subject to tax or duty.", "If in doubt, declare items to a Biosecurity New Zealand official or dispose of them in one of the marked bins available at the airport."], "note": "New Zealand's own food pages could not be read by our program, so ask its biosecurity officers. There are bins at the airport for what may not come in."},
+    "controlled": {"verdict": "papers", "label": "Declare it, with a prescription", "source": "customs", "words": "declare the controlled drugs on your New Zealand Traveller Declaration", "also": ["bring no more than one month of supply."], "note": "Bring no more than one month's supply.", "bring": ["prescription"], "needs": ["list"]},
+    "pseudoephedrine": {"verdict": "papers", "label": "Declare it, with a prescription", "source": "customs", "words": "All medicines containing pseudoephedrine are controlled drugs.", "also": ["You cannot bring medicines with pseudoephedrine into New Zealand for friends or family.", "bring no more than one month of supply."], "note": "Declare it, bring no more than one month's supply, and only for yourself.", "bring": ["prescription"]},
+    "prescribed": {"verdict": "papers", "source": "medsafe", "words": "You have a copy of the prescription from your doctor, or a letter from your doctor stating that you are being treated with the medicine(s)", "also": ["You have a quantity not exceeding three months’ supply for prescription medicines"], "note": "Up to three months' supply for prescription medicines. If yours is a controlled drug in New Zealand, one month, and you must declare it. The page does not name zolpidem.", "bring": ["prescription"]},
+    "ordinary": {"verdict": "fine", "label": "No papers needed", "source": "medsafe", "words": "All other medicines including herbal medicines, dietary supplements and over-the-counter medicines may be carried with you without the above documentation."},
+    "cbd": {"verdict": "ask", "source": "medsafe", "words": "Travellers may bring CBD products into New Zealand under certain conditions", "note": "The conditions are on another page that refuses to be read by a program. The same page says you may not have CBD sent to you."},
+    "nicotine": {"verdict": "ask", "note": "We found no rule that names nicotine patches or gum."},
+    "vape": {"verdict": "ask", "label": "No border control found, ask first", "source": "vaping", "words": "Currently, there are no border controls around most vaping products.", "note": "Customs wrote that in December 2024 and names no amount for a traveller. Vaporisers made for cannabis or methamphetamine are prohibited, unless approved as a medical device."},
+    "magnets": {"verdict": "no", "source": "customs", "words": "Small high-powered magnets, such as “buckyballs”", "note": "On the page this stands in the list of prohibited items."},
+    "boots": {"verdict": "papers", "label": "Declare them", "source": "customs", "words": "any shoes, sports or outdoor equipment you’ve used", "also": ["If you haven’t declared a risk item, you may get a fine or be prosecuted."], "note": "The page lists these as risk items you must declare."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "customs", "words": "All medicines containing pseudoephedrine are controlled drugs.", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "customs", "words": "All medicines containing pseudoephedrine are controlled drugs.", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."},
+    "monthOver": {"verdict": "no", "label": "Not allowed, over the limit", "source": "customs", "words": "bring no more than one month of supply.", "note": "Customs says this of every controlled drug, pseudoephedrine and codeine included. Bring one month's supply or less."}
+  },
+  "questions": {
+    "monthPseudo": {"ask": "How long will your supply last?", "help": "Count what you carry, at the dose on the label.", "source": "customs", "words": "bring no more than one month of supply.", "options": [{"say": "one month or less", "enter": "pseudoephedrine"}, {"say": "more than one month", "enter": "monthOver"}, {"say": "not sure", "enter": "notSure"}]},
+    "month": {"ask": "How long will your supply last?", "help": "Count what you carry, at the dose on the label.", "source": "customs", "words": "bring no more than one month of supply.", "options": [{"say": "one month or less", "enter": "controlled"}, {"say": "more than one month", "enter": "monthOver"}, {"say": "not sure", "enter": "notSure"}]},
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "customs", "words": "All medicines containing pseudoephedrine are controlled drugs.", "options": [{"say": "codeine", "enter": "?month"}, {"say": "pseudoephedrine", "enter": "?monthPseudo"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "sleep": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "customs", "words": "All medicines containing pseudoephedrine are controlled drugs.", "options": [{"say": "zolpidem", "enter": "prescribed"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "customs", "words": "All medicines containing pseudoephedrine are controlled drugs.", "options": [{"say": "codeine", "enter": "?month"}, {"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "brand": {"ask": "Is paracetamol the only active ingredient?", "help": "Paracetamol is also called acetaminophen. The same brands sell cold, night and extra-strong versions with more in them.", "source": "customs", "words": "All medicines containing pseudoephedrine are controlled drugs.", "options": [{"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "something else too", "enter": "?cold"}, {"say": "not sure", "enter": "notSure"}]}
+  },
+  "papers": {
+    "prescription": {"name": "A copy of the prescription or a doctor's letter, and the original box", "source": "medsafe", "words": "You have a copy of the prescription from your doctor, or a letter from your doctor stating that you are being treated with the medicine(s), and You carry the medicine(s) in their original containers"}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "?month", "note": "The UK Foreign Office says every product with codeine is a controlled drug here. No more than one month's supply.", "needs": ["ukfo"]},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "nicotine"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "?monthPseudo"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "?month", "note": "Medsafe lists lisdexamfetamine as a controlled drug. No more than one month's supply."},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "?month", "note": "Medsafe lists dexamfetamine as a controlled drug. No more than one month's supply."},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "?month", "note": "Medsafe lists methylphenidate as a controlled drug. No more than one month's supply."},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "prescribed"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "ordinary"},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cbd oil", "cbd cream", "cannabidiol", "hemp oil"], "enter": "cbd"},
+    {"id": "food", "name": "Food and drink", "aliases": ["food", "drinks", "chocolate"], "enter": "food"},
+    {"id": "meat", "name": "Meat", "aliases": ["sausage", "ham", "jerky", "beef", "salami", "bacon"], "enter": "food"},
+    {"id": "fruit", "name": "Fresh fruit or vegetables", "aliases": ["fruit", "fresh fruit", "apple", "banana", "mango", "orange", "vegetables"], "enter": "food"},
+    {"id": "cheese", "name": "Cheese, milk or butter", "aliases": ["cheese", "milk", "butter", "yogurt"], "enter": "food"},
+    {"id": "eggs", "name": "Eggs", "aliases": ["egg", "boiled egg"], "enter": "food"},
+    {"id": "sandwich", "name": "Sandwich", "aliases": ["sandwiches", "ham sandwich", "cheese sandwich", "plane food"], "enter": "food"},
+    {"id": "snacks", "name": "Snacks", "aliases": ["snack", "biscuits", "crisps", "instant noodles"], "enter": "food"},
+    {"id": "boots", "name": "Used walking boots", "aliases": ["hiking boots", "walking boots", "boots", "tent", "used shoes"], "enter": "boots"},
+    {"id": "magnets", "name": "Small strong magnets", "aliases": ["magnets", "buckyballs", "magnetic balls"], "enter": "magnets"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "enter": "?sleep"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "enter": "?pain"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "enter": "?brand"}
+  ]
+}

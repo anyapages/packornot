@@ -1,0 +1,18 @@
+{
+ "desk": "rwanda",
+ "code": "RW",
+ "country": "Rwanda",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["RW"],
+ "sources": {
+  "dgie": {"name":"Rwanda Directorate General of Immigration and Emigration","url":"https://www.migration.gov.rw/our-services/visa-issued-under-special-arrangement","dated":null,"readAt":"2026-12-26","part":{"from":"From 1st Jan 2018, Nationals of all countries receive visa on arrival at Kigali International Airport and all land borders.","to":"communiquéonnewvisaregim","same":"3c810e5d7beb1ab4fb5c6a1998260b977673f212ad86d07371f127b62ea750a9"}}
+ },
+ "groups": [
+  {"answer":"visa_needed","onArrival":"The following countries to be granted 90 days valid visa free of charge upon arrival:","source":"dgie","words":"The following countries to be granted 90 days valid visa free of charge upon arrival:","passports":["AO","BJ","CD","CF","CI","GH","GN","HT","ID","KN","MU","PH","QA","SC","SG","SL","SN","ST","TD"]}
+ ],
+ "everyoneElse": {"answer":"visa_needed","source":"dgie","words":"From 1st Jan 2018, Nationals of all countries receive visa on arrival at Kigali International Airport and all land borders.","onArrival":"From 1st Jan 2018, Nationals of all countries receive visa on arrival at Kigali International Airport and all land borders."},
+ "passportValidity": [
+  {"source":"dgie","words":"An applicant should hold any genuine acceptable travel document valid not less than 6 months.","for":["visa_needed"]}
+ ],
+ "apply": {"url":"https://www.migration.gov.rw/our-services/visa-issued-under-special-arrangement","name":"Rwanda Directorate General of Immigration and Emigration"}
+}

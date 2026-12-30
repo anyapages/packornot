@@ -1,0 +1,22 @@
+name: A rule changed
+description: An answer no longer matches the official page.
+title: "Rule changed: "
+body:
+  - type: input
+    id: country
+    attributes: { label: Which country? }
+    validations: { required: true }
+  - type: input
+    id: thing
+    attributes: { label: Which thing? }
+    validations: { required: true }
+  - type: input
+    id: page
+    attributes: { label: The official page, description: Its address, starting with https }
+    validations: { required: true }
+  - type: textarea
+    id: words
+    attributes: { label: The sentence on that page now, description: Copied exactly, in its own language }
+    validations: { required: true }
+  - type: markdown
+    attributes: { value: "Please leave out anything private, such as your name, passport or prescription. Everybody can read this." }

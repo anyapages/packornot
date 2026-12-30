@@ -1,0 +1,23 @@
+{
+ "desk": "kenya",
+ "code": "KE",
+ "country": "Kenya",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["KE"],
+ "sources": {
+  "eta": {"name":"Republic of Kenya, eTA, how to apply","url":"https://etakenya.go.ke/how-to-apply","dated":null,"readAt":"2026-12-26","part":{"from":"All visitors including infants and children who intend to travel to the Republic of Kenya must have an approved Electronic Travel Authorisation (eTA) before the start of their journey.","to":"throughKenyaarrivingandl","same":"07b1a0dd46cc958186a64f3f51c1287f2d128caab61c63eb09e99facdb0e1199"}}
+ },
+ "groups": [
+  {"answer":"no_visa","days":90,"source":"eta","words":"Nationals of the following Countries for a period not exceeding ninety (90) days","passports":["BB","BN","BS","BW","BZ","CG","CY","DM","ER","ET","FJ","GD","GH","GM","GY","JM","KI","KM","KN","LC","LS","MU","MV","MW","MY","MZ","NA","NR","PG","SB","SG","SL","SM","SZ","TO","TT","TV","VC","VU","WS","ZA","ZM","ZW"]},
+  {"answer":"no_visa","days":60,"source":"eta","words":"Nationals of the following African countries for a period not exceeding sixty (60) days","passports":["AO","BF","BJ","CF","CI","CM","CV","DJ","DZ","EG","GA","GN","GQ","GW","LR","MA","MG","ML","MR","NE","NG","SC","SD","SN","ST","TD","TG","TN"]},
+  {"answer":"no_visa","days":180,"source":"eta","words":"Citizens of the East African Partner States: These countries include Burundi, Democratic Republic of Congo, Rwanda, South Sudan, Tanzania and Uganda for a period not exceeding 180 days.","passports":["BI","CD","RW","SS","TZ","UG"]}
+ ],
+ "everyoneElse": {"answer":"online_permission","name":"Electronic Travel Authorisation (eTA)","days":null,"daysNote":"The page gives no number of days.","source":"eta","words":"All visitors including infants and children who intend to travel to the Republic of Kenya must have an approved Electronic Travel Authorisation (eTA) before the start of their journey."},
+ "transit": [
+  {"source":"eta","words":"All passengers in transit through Kenya arriving and leaving by the same aircraft or transferring to another aircraft and who do not leave the precincts of Airports in Kenya.","effect":"No eTA is needed.","passports":"all"}
+ ],
+ "apply": {"url":"https://etakenya.go.ke/how-to-apply","name":"Republic of Kenya, eTA"},
+ "before": [
+  {"source":"eta","title":"How long it takes","for":["online_permission"],"words":"Processing time is typically three (3) working days, but it may take longer in some cases."}
+ ]
+}

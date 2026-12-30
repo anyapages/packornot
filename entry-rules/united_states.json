@@ -1,0 +1,27 @@
+{
+ "desk": "united_states",
+ "code": "US",
+ "country": "United States",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["US"],
+ "sources": {
+  "dhs": {"name":"Department of Homeland Security, Visa Waiver Program","url":"https://www.dhs.gov/visa-waiver-program","dated":"2026-10-28","readAt":"2026-12-26","part":{"from":"Andorra Oct. 1, 1991","to":"† Citizens of Curacao","same":"35c77cfba3b4c018f02066c40a6cf6e2d4147657717c217617f819781698c43d"}},
+  "cfr217": {"name":"8 CFR 217.2, Visa Waiver Program","url":"https://www.ecfr.gov/current/title-8/section-217.2","dated":"2026-12-01","readAt":"2026-12-26","manual":"This site does not want to be read by programs."},
+  "cfr212": {"name":"8 CFR 212.1, who needs a visa","url":"https://www.ecfr.gov/current/title-8/section-212.1","dated":"2026-12-01","readAt":"2026-12-26","manual":"This site does not want to be read by programs."},
+  "usagov": {"name":"USAGov, visitor visa","url":"https://www.usa.gov/tourist-visa","dated":null,"readAt":"2026-12-26"},
+  "proclamation": {"name":"Proclamation of 16 December 2025, Restricting and Limiting the Entry of Foreign Nationals","url":"https://www.federalregister.gov/documents/2025/12/19/2025-23570/restricting-and-limiting-the-entry-of-foreign-nationals-to-protect-the-security-of-the-united-states","dated":"2025-12-19","readAt":"2026-12-26","read":"https://www.govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm","part":{"from":"The entry into the United States of nationals of the following countries is hereby suspended and limited","to":"ion(b)ofthissectionamend","same":"c3d68d16a58c16f15539869a71db25f57d5bc3e06d16d7e5b7c30d1720266853"}}
+ },
+ "groups": [
+  {"answer":"online_permission","name":"Electronic System for Travel Authorization (ESTA)","days":90,"also":{"source":"dhs","words":"The Department requires all prospective VWP travelers to obtain pre-travel authorization via U.S. Customs and Border Protection’s (CBP) Electronic System for Travel Authorization (ESTA) prior to boarding a plane or ship bound for the United States."},"source":"dhs","words":"permits citizens of designated countries to travel to the United States for business or tourism for stays of up to 90 days without a visa.","passports":["AD","AT","AU","BE","BN","CH","CL","CZ","DE","DK","EE","ES","FI","FR","GR","HR","HU","IE","IL","IS","IT","JP","KR","LI","LT","LU","LV","MC","MT","NL","NO","NZ","PL","PT","QA","SE","SG","SI","SK","SM"]},
+  {"answer":"online_permission","name":"Electronic System for Travel Authorization (ESTA)","days":90,"onlyIf":"The electronic passport has a personal identification number.","onlyIfWords":"Taiwan refers only to individuals who have unrestricted right of permanent abode on Taiwan and are in possession of an electronic passport bearing a personal identification (household registration) number.","otherwise":"visa_needed","source":"dhs","words":"permits citizens of designated countries to travel to the United States for business or tourism for stays of up to 90 days without a visa.","passports":["TW"]},
+  {"answer":"online_permission","name":"Electronic System for Travel Authorization (ESTA)","days":90,"onlyIf":"The person is a British citizen with the right to live in the United Kingdom.","onlyIfWords":"The United Kingdom refers only to British citizens who have the unrestricted right of permanent abode in the United Kingdom","otherwise":"visa_needed","source":"dhs","words":"permits citizens of designated countries to travel to the United States for business or tourism for stays of up to 90 days without a visa.","passports":["GB"]},
+  {"answer":"no_visa","days":null,"daysNote":"The rule gives no number of days.","source":"cfr212","words":"A visa is generally not required for Canadian citizens, except those Canadians that fall under nonimmigrant visa categories E, K, S, or V","passports":["CA"]},
+  {"answer":"ask_first","also":{"source":"usagov","words":"As of January 1, people from 39 countries are fully or partially suspended from entering or receiving a visa to enter the United States."},"note":"Entry is fully suspended, with some exceptions. Ask before paying for anything.","line":"Sections 2 and 4","source":"proclamation","words":"The entry into the United States of nationals of the following countries is hereby suspended and limited","passports":["AF","BF","CG","ER","GQ","HT","IR","LA","LY","ML","MM","NE","PS","SD","SL","SO","SS","SY","TD","YE"]},
+  {"answer":"ask_first","also":{"source":"usagov","words":"As of January 1, people from 39 countries are fully or partially suspended from entering or receiving a visa to enter the United States."},"note":"Entry on a visitor visa is suspended, with some exceptions. Ask before paying for anything.","line":"Sections 3 and 5","source":"proclamation","words":"as nonimmigrants on B-1, B-2, B-1/B-2, F, M, and J visas, is hereby suspended.","passports":["AG","AO","BI","BJ","CI","CU","DM","GA","GM","MR","MW","NG","SN","TG","TO","TZ","VE","ZM","ZW"]}
+ ],
+ "everyoneElse": {"answer":"visa_needed","source":"usagov","words":"If your country isn't listed, you will need a visitor visa."},
+ "suspended": [
+  {"passports":["RO"],"source":"dhs","words":"Romania was designated on January 9, 2025 but that designation was not implemented before rescission on May 2, 2025."}
+ ],
+ "apply": {"url":"https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html","name":"US Department of State, visitor visa","online":{"name":"US Customs and Border Protection, ESTA","url":"https://esta.cbp.dhs.gov/"}}
+}

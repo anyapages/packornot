@@ -1,0 +1,19 @@
+{
+  "sources": {
+    "iataGuidance": {"airline": true, "name": "IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4", "url": "https://www.iata.org/contentassets/90f8038b0eea42069554b2f4530f49ea/guidance-to-operators---power-banks.pdf", "same": "363b03fcb033cbec1637dfc16d24322c088dea901556efc5f913a7967b43c265", "stated": ""},
+    "iata": {"airline": true, "name": "IATA, Dangerous Goods Regulations, 68th edition: what changes", "url": "https://www.iata.org/contentassets/852fbcbda9c540b893adee66e9ad81ad/dgr-68-en-significant-changes.pdf", "same": "36fd44a81cc1ad7fb4ff3ef114a2d527d92a6fc54358020f16ba485a84979582", "stated": ""}
+  },
+  "rules": {
+    "airlineOnly": {"verdict": "ask", "label": "Ask your airline first", "note": "We hold no rule of this country’s own about it. The airline’s rule counts too."}
+  },
+  "changes": {
+    "bankCount": {"from": "2026-03-27", "source": "iataGuidance", "say": "Two power banks at most per person", "words": "no more than two power banks may be carried per person (new requirement)", "also": ["On 27 March 2026, the International Civil Aviation Organization (ICAO) introduced an addendum to the Technical Instructions, effective on the same day, regarding power banks."], "more": {"than": 2, "verdict": "no", "label": "More than two: the airline rule says no"}},
+    "bankApproval": {"from": "2026-03-27", "until": "2026-12-31", "range": {"above": 100, "through": 160}, "source": "iataGuidance", "say": "Until 31 December 2026, ask your airline for approval over 100 Wh and up to 160 Wh", "words": "The addendum provides for passengers to carry power banks of 100-160 Wh with the approval of the operator", "also": ["This guidance document should be used in conjunction with the 67th edition of the IATA Dangerous Goods Regulations (DGR) and will not be effective beyond 31 December 2026."]},
+    "banks2027": {"from": "2027-01-01", "source": "iata", "say": "100 Wh at most per power bank", "words": "power banks containing lithium ion batteries, exceeding 100 Wh are forbidden from being carried by passengers or crew.", "over": {"wh": 100, "verdict": "no", "label": "Over 100 Wh: the airline rule says no"}},
+    "spares2027": {"from": "2027-01-01", "source": "iata", "say": "18 spare batteries at most, unless your airline allows more", "words": "The previous limit of 20 spare batteries has been reduced to 18", "note": "Ask your airline before you fly."}
+  },
+  "items": [
+    {"id": "power-bank", "name": "Power bank", "aliases": ["powerbank", "portable charger", "battery pack", "external battery"], "enter": "airlineOnly", "transit": "airlineOnly", "changes": ["bankCount", "bankApproval", "banks2027"]},
+    {"id": "spare-batteries", "name": "Spare batteries", "aliases": ["spare battery", "camera battery", "camera batteries", "spare camera battery", "spare lithium battery", "spare lithium batteries", "extra batteries", "loose batteries"], "enter": "airlineOnly", "transit": "airlineOnly", "changes": ["spares2027"]}
+  ]
+}

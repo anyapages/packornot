@@ -1,0 +1,20 @@
+{
+ "desk": "india",
+ "code": "IN",
+ "country": "India",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["IN"],
+ "sources": {
+  "evisa": {"name":"Government of India, e-Visa","url":"https://indianvisaonline.gov.in/evisa/tvoa.html","dated":null,"readAt":"2026-12-26","part":{"from":"Afghanistan Nationals may apply online visa on New AFGHAN Portal","to":"arerequiredtopossess(ino","same":"ee027c399d057ea3090f1abc168598e79b15e2bdf666b4a4715cc496a7af94e7"}}
+ },
+ "groups": [
+  {"answer":"visa_needed","online":"e-Visa","source":"evisa","words":"If you hold valid passports from any of the following countries/regions, you are eligible for eVisa.","passports":["AD","AE","AG","AL","AM","AO","AR","AT","AU","AZ","BA","BB","BD","BE","BG","BH","BI","BJ","BN","BO","BR","BS","BW","BY","BZ","CA","CH","CI","CL","CM","CO","CR","CU","CV","CY","CZ","DE","DJ","DK","DM","DO","EC","EE","ER","ES","FI","FJ","FM","FR","GA","GB","GD","GE","GH","GM","GN","GQ","GR","GT","GY","HN","HR","HT","HU","ID","IE","IL","IS","IT","JM","JO","JP","KE","KG","KH","KI","KM","KN","KR","KW","KZ","LA","LC","LI","LK","LR","LS","LT","LU","LV","MA","MC","MD","ME","MG","MH","MK","ML","MM","MN","MR","MT","MU","MW","MX","MY","MZ","NA","NE","NI","NL","NO","NR","NZ","OM","PA","PE","PG","PH","PL","PS","PT","PW","PY","QA","RO","RS","RU","RW","SB","SC","SE","SG","SI","SK","SL","SM","SN","SR","SV","SZ","TG","TH","TJ","TO","TT","TV","TW","TZ","UA","UG","US","UY","UZ","VA","VC","VE","VN","VU","WS","ZA","ZM","ZW"]},
+  {"answer":"visa_needed","source":"evisa","words":"International Travellers having Pakistani Passport or Pakistani origin may please apply for regular Visa at Indian Mission.","passports":["PK"]},
+  {"answer":"visa_needed","online":"Separate online visa","source":"evisa","words":"Afghanistan Nationals may apply online visa on New AFGHAN Portal","passports":["AF"]}
+ ],
+ "everyoneElse": {"answer":"ask_first","note":"Not on the e-Visa list. The page does not say if the person needs a paper visa or no visa."},
+ "passportValidity": [
+  {"source":"evisa","words":"Applicant's passport should have at least six months validity at the time of making application for grant of e-Visa.","for":["visa_needed"]}
+ ],
+ "apply": {"url":"https://indianvisaonline.gov.in/evisa/tvoa.html","latestDays":4,"words":"For e-Tourist and e-Business visa, Applicants of the eligible countries/territories may apply online minimum 4 days in advance of the date of arrival.","name":"Government of India, e-Visa","source":"evisa"}
+}

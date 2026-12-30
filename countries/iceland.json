@@ -1,0 +1,72 @@
+{
+  "desk": "iceland",
+  "country": "Iceland",
+  "code": "IS",
+  "city": "Reykjavik",
+  "airport": {"code": "KEF", "icao": "BIKF", "timeZone": "Atlantic/Reykjavik", "lat": 63.985, "lon": -22.6056},
+  "authority": "Icelandic Medicines Agency, with Iceland's customs and food authorities",
+  "contact": {"name": "Icelandic Medicines Agency", "who": "the Icelandic Medicines Agency", "url": "https://island.is/en/o/ima"},
+  "sources": {
+    "ima": {"name": "Icelandic Medicines Agency", "url": "https://island.is/en/o/ima/travelling-with-medicines"},
+    "island": {"name": "Island.is, what you can bring to Iceland", "url": "https://island.is/en/what-you-can-bring-or-order-to-iceland"},
+    "mast": {"name": "Icelandic Food and Veterinary Authority", "url": "https://www.mast.is/en/travel"}
+  },
+  "rules": {
+    "controlled": {"verdict": "papers", "label": "Papers needed, up to 30 days", "source": "ima", "words": "Individuals without a registered domicile in Iceland may bring up to a 30-day supply of narcotic and psychotropic medicines when entering the country.", "also": ["Examples of medicines legally classified as narcotic and psychotropic medicines include certain sleeping medicines, some painkillers and medicines for ADHD."], "note": "The page gives this limit to every visitor, from Zurich, Dublin or London. People from a Schengen country may also use the Article 75 certificate.", "bring": ["proof", "schengen"]},
+    "ordinary": {"verdict": "papers", "source": "ima", "words": "anyone carrying medicines in their luggage must be able to demonstrate to customs authorities that they need the medicines by presenting a certificate, prescription or written statement from a doctor", "note": "From outside the EEA the limit is a 100-day supply.", "bring": ["proof"]},
+    "patch": {"verdict": "ask", "source": "island", "words": "These rules do not apply to nicotine products classified as medicinal products or food products.", "note": "The page does not say which nicotine patches count as medicine."},
+    "vape": {"verdict": "fine", "label": "Duty-free up to a limit, from age 18", "source": "island", "words": "20 disposable e-cigarettes with 2 ml tanks, or 40 ml of e-liquid for refill", "also": ["The minimum age for importing nicotine products is 18 years."], "note": "More than this is taxed."},
+    "pouches": {"verdict": "fine", "label": "Duty-free up to 20 units, from age 18", "source": "island", "words": "When arriving in Iceland, you do not need to pay import charges on nicotine products up to: 20 units of nicotine products", "also": ["The minimum age for importing nicotine products is 18 years."]},
+    "snus": {"verdict": "no", "source": "island", "words": "It is not permitted to import oral tobacco (snus) or finely ground nasal snuff."},
+    "cbd": {"verdict": "no", "source": "island", "words": "CBD in food and nicotine products is prohibited"},
+    "cbdMedicine": {"verdict": "permission", "source": "island", "words": "CBD in medicinal products requires a permit from the Icelandic Medicines Agency"},
+    "cbdCream": {"verdict": "fine", "source": "island", "words": "CBD in cosmetics is permitted", "note": "Only for a cosmetic. The page sends you to the Environment Agency of Iceland for more."},
+    "cbdAsk": {"verdict": "ask", "label": "It depends on the product. Ask first", "source": "island", "words": "Products containing CBD are subject to different legislation and regulatory authorities, and their legality therefore varies depending on the product type"},
+    "knifeAsk": {"verdict": "ask", "label": "Measure the blade first", "source": "island", "words": "It is not permitted to import knives with a blade longer than 12 cm, switchblades, throwing knives or similar weapons.", "note": "The page gives no other limit for a knife."},
+    "saddle": {"verdict": "no", "source": "island", "words": "It is not permitted to import used saddles, bridles, reins, muzzles or whips made of leather, as leather cannot be adequately disinfected."},
+    "riding": {"verdict": "papers", "label": "Only cleaned and disinfected", "source": "island", "words": "It is permitted to bring riding clothing that has been used abroad, provided it has been cleaned and disinfected before import.", "also": ["If unclean riding clothing is brought through the green channel, or if there is suspicion of this during inspection, it will be treated as smuggling. The items will be confiscated and the individual may be prosecuted."], "note": "Used riding gloves are prohibited. Hand unclean riding clothes in at the red channel, in a sealed bag. In the green channel it is treated as smuggling.", "needs": ["mast"]},
+    "fishing": {"verdict": "papers", "label": "Disinfect it before you fish", "source": "mast", "words": "You must present a certificate of disinfection before using your fishing tackle in lakes/rivers in Iceland.", "bring": ["disinfection"]},
+    "knife": {"verdict": "no", "source": "island", "words": "It is not permitted to import knives with a blade longer than 12 cm, switchblades, throwing knives or similar weapons."},
+    "meat": {"verdict": "no", "label": "Not allowed from outside the EEA", "exceptFrom": ["EEA"], "source": "mast", "words": "Personal import of meat and dairy products from third countries (non-EU/non-EEA countries) to Iceland is prohibited", "note": "From an EU or EEA country, the authority says it is best to avoid it."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "ima", "words": "Examples of medicines legally classified as narcotic and psychotropic medicines include certain sleeping medicines, some painkillers and medicines for ADHD.", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "ima", "words": "Examples of medicines legally classified as narcotic and psychotropic medicines include certain sleeping medicines, some painkillers and medicines for ADHD.", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."},
+    "days30Over": {"verdict": "no", "label": "Not allowed, over the limit", "source": "ima", "words": "Individuals without a registered domicile in Iceland may bring up to a 30-day supply of narcotic and psychotropic medicines when entering the country.", "note": "The page gives 30 days as the most for a visitor."}
+  },
+  "questions": {
+    "cbd": {"ask": "What kind of product is it?", "source": "island", "words": "Products containing CBD are subject to different legislation and regulatory authorities, and their legality therefore varies depending on the product type", "options": [{"say": "food or drink", "also": ["gummies", "gummy", "cbd food", "cbd drink", "chocolate"], "enter": "cbd"}, {"say": "a vape or another nicotine product", "also": ["vape", "nicotine"], "enter": "cbd"}, {"say": "a medicine", "also": ["epidyolex", "cbd medicine", "medicinal"], "enter": "cbdMedicine"}, {"say": "a cream or another cosmetic", "also": ["cream", "cosmetic", "lotion", "balm"], "enter": "cbdCream"}, {"say": "not sure", "also": ["oil"], "enter": "cbdAsk"}]},
+    "blade": {"ask": "How long is the blade?", "source": "island", "words": "It is not permitted to import knives with a blade longer than 12 cm, switchblades, throwing knives or similar weapons.", "options": [{"say": "12 cm or less", "enter": "knifeAsk"}, {"say": "more than 12 cm", "enter": "knife"}, {"say": "a switchblade or a throwing knife", "also": ["switchblade", "throwing knife"], "enter": "knife"}, {"say": "not sure", "enter": "knifeAsk"}]},
+    "days30": {"ask": "How many days will your supply last?", "help": "Count what you carry, at the dose on the label.", "source": "ima", "words": "Individuals without a registered domicile in Iceland may bring up to a 30-day supply of narcotic and psychotropic medicines when entering the country.", "options": [{"say": "30 days or less", "enter": "controlled"}, {"say": "more than 30 days", "enter": "days30Over"}, {"say": "not sure", "enter": "notSure"}]},
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "ima", "words": "Examples of medicines legally classified as narcotic and psychotropic medicines include certain sleeping medicines, some painkillers and medicines for ADHD.", "options": [{"say": "codeine", "enter": "?days30"}, {"say": "pseudoephedrine", "enter": "ordinary"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "sleep": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "ima", "words": "Examples of medicines legally classified as narcotic and psychotropic medicines include certain sleeping medicines, some painkillers and medicines for ADHD.", "options": [{"say": "zolpidem", "enter": "?days30"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "ima", "words": "Examples of medicines legally classified as narcotic and psychotropic medicines include certain sleeping medicines, some painkillers and medicines for ADHD.", "options": [{"say": "codeine", "enter": "?days30"}, {"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "brand": {"ask": "Is paracetamol the only active ingredient?", "help": "Paracetamol is also called acetaminophen. The same brands sell cold, night and extra-strong versions with more in them.", "source": "ima", "words": "Examples of medicines legally classified as narcotic and psychotropic medicines include certain sleeping medicines, some painkillers and medicines for ADHD.", "options": [{"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "something else too", "enter": "?cold"}, {"say": "not sure", "enter": "notSure"}]}
+  },
+  "papers": {
+    "proof": {"name": "A certificate, prescription or doctor's statement that you need the medicine", "source": "ima", "words": "must be able to demonstrate to customs authorities that they need the medicines by presenting a certificate, prescription or written statement from a doctor"},
+    "schengen": {"name": "Or the Article 75 certificate, if you live in a Schengen country", "source": "ima", "words": "Such certificates are valid for a maximum of 30 days from the date of issue."},
+    "disinfection": {"name": "A certificate of disinfection for used tackle", "source": "mast", "words": "You must present a certificate of disinfection before using your fishing tackle in lakes/rivers in Iceland."}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "?days30"},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "patch"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "ordinary"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "?days30"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "?days30"},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "?days30"},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "?days30"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "ordinary"},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cannabidiol", "hemp oil"], "enter": "?cbd"},
+    {"id": "snus", "name": "Snus", "aliases": ["oral tobacco", "chewing tobacco"], "enter": "snus"},
+    {"id": "nicotine-pouches", "name": "Nicotine pouches", "aliases": ["nicotine pouch", "zyn", "velo"], "enter": "pouches"},
+    {"id": "riding-gear", "name": "Used riding gear", "aliases": ["riding clothes", "riding boots", "riding helmet", "riding gloves"], "enter": "riding"},
+    {"id": "saddle", "name": "Used leather saddle or bridle", "aliases": ["saddle", "bridle", "reins", "leather tack"], "enter": "saddle"},
+    {"id": "fishing-gear", "name": "Used fishing gear", "aliases": ["fishing rod", "fishing tackle", "waders", "fishing equipment"], "enter": "fishing"},
+    {"id": "knife", "name": "Knife", "aliases": ["knife", "knives", "switchblade"], "enter": "?blade"},
+    {"id": "meat", "name": "Meat or cheese", "aliases": ["meat", "cheese", "sausage", "ham", "dairy"], "enter": "meat"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "enter": "?sleep"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "enter": "?pain"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "enter": "?brand"}
+  ]
+}

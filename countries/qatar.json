@@ -1,0 +1,59 @@
+{
+  "desk": "qatar",
+  "country": "Qatar",
+  "code": "QA",
+  "city": "Doha",
+  "airport": {"code": "DOH", "icao": "OTHH", "timeZone": "Asia/Qatar", "lat": 25.2731, "lon": 51.6081},
+  "authority": "Qatar's Ministry of Public Health, with the UK's advice for Qatar",
+  "contact": {"name": "Qatar's Ministry of Public Health, traveller service", "who": "Qatar’s Ministry of Public Health", "url": "https://fli.moph.gov.qa/"},
+  "sources": {
+    "guide": {"name": "Qatar's Ministry of Public Health, guide for travellers", "url": "https://fli.moph.gov.qa/GuideEn.pdf", "same": "4a2d04f12f3a8dca339582dea050b7bd23f4c5bd7830a78c7a2ae26d5901b263"},
+    "cms": {"name": "Qatar's Ministry of Public Health, Controlled Medicines System", "url": "https://fli.moph.gov.qa/"},
+    "ukfo": {"name": "UK Foreign Office, advice for Qatar", "url": "https://www.gov.uk/foreign-travel-advice/qatar/entry-requirements", "by": "the United Kingdom"},
+    "uksafety": {"name": "UK Foreign Office, advice for Qatar, safety", "url": "https://www.gov.uk/foreign-travel-advice/qatar/safety-and-security", "by": "the United Kingdom"}
+  },
+  "rules": {
+    "narcotic": {"verdict": "papers", "label": "Attested papers, up to 10 days", "source": "guide", "words": "Narcotic Medications: Allowed for maximum quantity enough for 10 days of prescribed medications.", "also": ["If the prior approval wasn’t obtained, travelers must declare their narcotic and psychotropic medications upon arrival at the country’s ports along with the Prescription and Medical Report."], "note": "You can ask for approval before you fly. Without it you must declare the medicine when you arrive.", "apply": {"source": "cms", "words": "The Controlled Medicines System (CMS) an official electronic platform that allows travelers arriving to or departing from Qatar to apply for prior approval to carry Controlled Medicines."}, "bring": ["prescription", "report", "attestation", "undertaking"]},
+    "psychotropic": {"verdict": "papers", "label": "Attested papers, up to 60 days", "source": "guide", "words": "Psychotropic Medications: Allowed for maximum quantity enough for 60 days of prescribed medications.", "also": ["If the prior approval wasn’t obtained, travelers must declare their narcotic and psychotropic medications upon arrival at the country’s ports along with the Prescription and Medical Report."], "note": "You can ask for approval before you fly. Without it you must declare the medicine when you arrive.", "apply": {"source": "cms", "words": "The Controlled Medicines System (CMS) an official electronic platform that allows travelers arriving to or departing from Qatar to apply for prior approval to carry Controlled Medicines."}, "bring": ["prescription", "report", "attestation", "undertaking"]},
+    "unnamed": {"verdict": "ask", "source": "uksafety", "words": "Some medications that are legal in other countries are illegal in Qatar.", "needs": ["guide"], "note": "The ministry's guide does not name it."},
+    "transit": {"verdict": "ask", "source": "uksafety", "words": "You should expect a long prison sentence, deportation and heavy fines for possessing, using or smuggling illegal drugs, including when transiting through the airport.", "note": "We found no rule about medicines for people who stay inside the airport."},
+    "vape": {"verdict": "no", "source": "ukfo", "words": "It is illegal to import and sell vapes and electronic cigarette products.", "also": ["The law applies regardless of quantity and intended use."]},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "uksafety", "words": "Some medications that are legal in other countries are illegal in Qatar.", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "uksafety", "words": "Some medications that are legal in other countries are illegal in Qatar.", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."},
+    "days10Over": {"verdict": "no", "label": "Not allowed, over the limit", "source": "guide", "words": "Narcotic Medications: Allowed for maximum quantity enough for 10 days of prescribed medications.", "note": "The guide gives this as the most you may bring."},
+    "days60Over": {"verdict": "no", "label": "Not allowed, over the limit", "source": "guide", "words": "Psychotropic Medications: Allowed for maximum quantity enough for 60 days of prescribed medications.", "note": "The guide gives this as the most you may bring."}
+  },
+  "questions": {
+    "days10": {"ask": "How many days will your supply last?", "help": "Count what you carry, at the dose on the label.", "source": "guide", "words": "Narcotic Medications: Allowed for maximum quantity enough for 10 days of prescribed medications.", "options": [{"say": "10 days or less", "enter": "narcotic", "transit": "transit"}, {"say": "more than 10 days", "enter": "days10Over", "transit": "transit"}, {"say": "not sure", "enter": "notSure", "transit": "transit"}]},
+    "days60": {"ask": "How many days will your supply last?", "help": "Count what you carry, at the dose on the label.", "source": "guide", "words": "Psychotropic Medications: Allowed for maximum quantity enough for 60 days of prescribed medications.", "options": [{"say": "60 days or less", "enter": "psychotropic", "transit": "transit"}, {"say": "more than 60 days", "enter": "days60Over", "transit": "transit"}, {"say": "not sure", "enter": "notSure", "transit": "transit"}]},
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "uksafety", "words": "Some medications that are legal in other countries are illegal in Qatar.", "options": [{"say": "pseudoephedrine", "enter": "unnamed"}, {"say": "codeine", "enter": "?days10"}, {"say": "dihydrocodeine", "enter": "?days10"}, {"say": "pholcodine", "enter": "?days10"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "sleep": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "uksafety", "words": "Some medications that are legal in other countries are illegal in Qatar.", "options": [{"say": "zolpidem", "enter": "?days60"}, {"say": "diazepam", "enter": "?days60"}, {"say": "alprazolam", "enter": "?days60"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "uksafety", "words": "Some medications that are legal in other countries are illegal in Qatar.", "options": [{"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "unnamed"}, {"say": "codeine", "enter": "?days10"}, {"say": "tramadol", "enter": "?days60"}, {"say": "pregabalin", "enter": "?days60"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "diet": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "uksafety", "words": "Some medications that are legal in other countries are illegal in Qatar.", "options": [{"say": "phentermine", "enter": "?days60"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]}
+  },
+  "papers": {
+    "prescription": {"name": "The prescription, in English or Arabic, from the last 6 months", "source": "guide", "words": "Prescription should be in either English or Arabic language."},
+    "report": {"name": "A medical report, in English or Arabic, from the last 6 months", "source": "guide", "words": "Medical Report should be in either English or Arabic language."},
+    "attestation": {"name": "A foreign ministry's attestation on the medical report", "source": "guide", "words": "Medical report should have the Ministry of Foreign Affairs Attestation."},
+    "undertaking": {"name": "A signed letter that the medicine is for you, and a copy of your passport", "source": "guide", "words": "The patient must provide a signed undertaking letter confirming the medication is for personal use."}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "transit": "transit", "enter": "?days10", "named": "CODEINE", "namedIn": "narcotic"},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "unnamed"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "transit": "transit", "enter": "unnamed"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "transit": "transit", "enter": "unnamed"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "transit": "transit", "enter": "?days10", "named": "AMFETAMINE", "note": "The guide counts it as a narcotic, so 10 days.", "namedIn": "narcotic"},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "transit": "transit", "enter": "?days60", "named": "METHYLPHENIDATE", "namedIn": "psychotropic"},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "transit": "transit", "enter": "?days60", "named": "ZOLPIDEM", "namedIn": "psychotropic"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape", "arrests": true},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "unnamed"},
+    {"id": "pregabalin", "name": "Pregabalin", "aliases": ["lyrica"], "transit": "transit", "enter": "?days60", "named": "PREGABALIN", "namedIn": "psychotropic"},
+    {"id": "tramadol", "name": "Tramadol", "aliases": ["tramadol hydrochloride"], "transit": "transit", "enter": "psychotropic", "named": "TRAMADOL"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "transit": "transit", "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "transit": "transit", "enter": "?sleep"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "transit": "transit", "enter": "?pain"},
+    {"id": "diet-pills", "name": "Diet pills", "aliases": ["diet tablets", "slimming pills", "slimming tablets", "weight loss pills", "weight loss tablets"], "transit": "transit", "enter": "?diet"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "enter": "unnamed"}
+  ],
+  "arrests": {"source": "uksafety", "words": "It is illegal to vape or use an e-cigarette. Police can arrest you and courts can impose a fine, a prison sentence or deportation.", "note": "The UK Foreign Office says this about vapes."}
+}

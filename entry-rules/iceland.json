@@ -1,0 +1,17 @@
+{
+ "desk": "iceland",
+ "code": "IS",
+ "country": "Iceland",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["IS"],
+ "uses": "schengen",
+ "sources": {
+  "dir": {"name":"Directive 2004/38/EC, Articles 5 and 6","url":"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0038","dated":"2004-04-29","readAt":"2026-12-26","read":"https://publications.europa.eu/resource/celex/32004L0038"},
+  "eea": {"name":"EEA Joint Committee Decision 158/2007","url":"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:22007D0158","dated":"2007-12-07","readAt":"2026-12-26","read":"https://publications.europa.eu/resource/celex/22007D0158"}
+ },
+ "groups": [
+  {"answer":"no_visa","months":3,"stayWords":"Union citizens shall have the right of residence on the territory of another Member State for a period of up to three months without any conditions or any formalities other than the requirement to hold a valid identity card or passport.","also":{"source":"eea","words":"The words “Union citizen(s)” shall be replaced by the words “national(s) of EC Member States and EFTA States”."},"source":"dir","words":"No entry visa or equivalent formality may be imposed on Union citizens.","passports":["AT","BE","BG","CY","CZ","DE","DK","EE","ES","FI","FR","GR","HR","HU","IE","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK"]},
+  {"answer":"ask_first","note":"Switzerland is outside this text. The matching text for Swiss citizens did not open.","source":"eea","words":"The words “Union citizen(s)” shall be replaced by the words “national(s) of EC Member States and EFTA States”.","passports":["CH"]}
+ ],
+ "apply": {"url":"https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en","note":"The country’s own visa page did not open on the check date, so this is the European Commission’s page.","name":"European Commission, how to apply for a Schengen visa"}
+}

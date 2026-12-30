@@ -1,0 +1,61 @@
+{
+  "desk": "ghana",
+  "country": "Ghana",
+  "code": "GH",
+  "city": "Accra",
+  "airport": {"code": "ACC", "icao": "DGAA", "timeZone": "Africa/Accra", "lat": 5.6052, "lon": -0.1668},
+  "authority": "Ghana Revenue Authority and Food and Drugs Authority",
+  "contact": {"name": "Food and Drugs Authority, Ghana", "who": "the Food and Drugs Authority of Ghana", "url": "https://fdaghana.gov.gh/contact/"},
+  "sources": {
+    "customs": {"name": "Ghana Revenue Authority, customs questions", "url": "https://gra.gov.gh/customs/customs-faq/"},
+    "form": {"name": "Ghana's own form for travellers with controlled medicines, published by the UN drug control board", "url": "https://www.incb.org/documents/Travellers/files/GHA_ENG_2016.pdf", "same": "440992c3b7895d7d124072c0a2f7e5644c532eb067228eb1b5646607520a2cfb", "stated": "2016-11-29"},
+    "fda": {"name": "Food and Drugs Authority, Ghana, press release", "url": "https://fdaghana.gov.gh/wp-content/uploads/2025/02/FDA-Responds-to-BBC-Africa-Eye-Investigation-Who-is-Flooding-West-Africa-with-Opioids.pdf", "same": "9d3d555caf7a5be73f430ad63917b2a97e2e2a3c6847ec4bf612f0767f544910", "stated": "2025-02-26"},
+    "ukfo": {"name": "UK Foreign Office, safety advice for Ghana", "url": "https://www.gov.uk/foreign-travel-advice/ghana/safety-and-security", "by": "the United Kingdom"}
+  },
+  "rules": {
+    "controlled": {"verdict": "permission", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "also": ["Doctor’s certificate endorsed by the health authorities of the country of residence", "Valid medical prescription"], "note": "Ghana ticks this on its form from 2016. Customs only asks for a labelled box, so ask the Food and Drugs Authority which applies to you. The form does not name medicines. The UN lists codeine as a narcotic drug, and amfetamine, methylphenidate and zolpidem as psychotropic substances.", "needs": ["customs"], "bring": ["certificate", "doctor", "prescription", "label"]},
+    "tramadol": {"verdict": "ask", "source": "fda", "words": "Executive Instrument 168 reclassified Tramadol as a controlled substance, restricting its manufacture, sale, and distribution", "note": "That is about selling it in Ghana. We found no page that says how a traveller may bring it."},
+    "maybe": {"verdict": "ask", "source": "customs", "words": "Personal drugs/medicines being used by a passenger can be brought into Ghana.", "note": "Customs says this of medicines in general. We found no rule that names this one.", "bring": ["label"]},
+    "ordinary": {"verdict": "fine", "label": "Can be brought in, in a labelled box", "source": "customs", "words": "Yes. Personal drugs/medicines being used by a passenger can be brought into Ghana.", "also": ["They should be in a labelled box/package."], "bring": ["label"]},
+    "airport": {"verdict": "ask", "source": "ukfo", "words": "You should expect a long jail sentence and heavy fines for possessing, using or smuggling illegal drugs, including when transiting through the airport.", "note": "This is about illegal drugs. We found no rule about prescribed medicines for people who stay inside the airport."},
+    "cbd": {"verdict": "ask", "note": "We found no rule on an official page we could read that names CBD."},
+    "vape": {"verdict": "ask", "note": "We found no rule on an official page we could read that names vapes."},
+    "plastic": {"verdict": "ask", "note": "We found no rule on an official page we could read that names plastic bags in luggage."},
+    "drone": {"verdict": "ask", "note": "We found no rule on bringing a drone in."},
+    "binoculars": {"verdict": "ask", "note": "We found no rule on an official page we could read that names binoculars."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."}
+  },
+  "questions": {
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "options": [{"say": "codeine", "enter": "controlled"}, {"say": "pseudoephedrine", "enter": "maybe"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "sleep": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "options": [{"say": "zolpidem", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "options": [{"say": "codeine", "enter": "controlled"}, {"say": "tramadol", "enter": "tramadol"}, {"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "brand": {"ask": "Is paracetamol the only active ingredient?", "help": "Paracetamol is also called acetaminophen. The same brands sell cold, night and extra-strong versions with more in them.", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "options": [{"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "something else too", "enter": "?cold", "transit": "?cold"}, {"say": "not sure", "enter": "notSure", "transit": "notSure"}]}
+  },
+  "papers": {
+    "certificate": {"name": "A certificate from Ghana's health authorities", "source": "form", "words": "Certificate issued by the health authorities of the country of destination"},
+    "doctor": {"name": "A doctor's certificate, endorsed by the health authorities where you live", "source": "form", "words": "Doctor’s certificate endorsed by the health authorities of the country of residence"},
+    "prescription": {"name": "The original prescription, to show at customs", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination"},
+    "label": {"name": "The labelled box", "source": "customs", "words": "They should be in a labelled box/package."}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "controlled", "transit": "airport", "note": "The authority also says codeine cough syrup may not be made or sold in Ghana.", "needs": ["fda"]},
+    {"id": "tramadol", "name": "Tramadol", "aliases": ["tramadol painkillers", "ultram", "tramal"], "enter": "tramadol", "transit": "airport"},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "maybe"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "maybe", "transit": "airport"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "maybe", "transit": "airport"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "controlled", "transit": "airport"},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "controlled", "transit": "airport"},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "controlled", "transit": "airport"},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cannabidiol", "cbd gummies"], "enter": "cbd", "transit": "airport"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "ordinary"},
+    {"id": "plastic-bag", "name": "Plastic carrier bag", "aliases": ["plastic bag", "plastic bags", "carrier bag", "shopping bag"], "enter": "plastic"},
+    {"id": "drone", "name": "Drone", "aliases": ["drones", "unmanned aircraft"], "enter": "drone"},
+    {"id": "binoculars", "name": "Binoculars", "aliases": ["binocular", "field glasses"], "enter": "binoculars"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "transit": "airport", "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "transit": "airport", "enter": "?sleep"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "transit": "airport", "enter": "?pain"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "transit": "?brand", "enter": "?brand"}
+  ]
+}

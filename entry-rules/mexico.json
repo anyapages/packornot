@@ -1,0 +1,18 @@
+{
+ "desk": "mexico",
+ "code": "MX",
+ "country": "Mexico",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["MX"],
+ "sources": {
+  "inm": {"name":"Instituto Nacional de Migración, countries that need a visa","url":"https://www.inm.gob.mx/gobmx/word/index.php/paises-requieren-visa-para-mexico/","dated":null,"readAt":"2026-12-26"}
+ },
+ "groups": [],
+ "everyoneElse": {"answer":"ask_first","note":"This needs an answer from the authority itself. Ask before you book."},
+ "why": "The page opens, but the country list is loaded separately and is not in the text.",
+ "exceptions": [
+  {"holds":"Permanent residence in Canada, the USA, Japan, the UK, a Schengen country, Chile, Colombia or Peru","effect":"This replaces the Mexican visa.","source":"inm","words":"Documento que acredite residencia permanente en Canadá, Estados Unidos de América, Japón, el Reino Unido de la Gran Bretaña e Irlanda del Norte, cualquiera de los países que integran el Espacio Schengen, así como en los países miembros de la Alianza del Pacífico (Chile, Colombia y Perú)","passports":"visa_needed"},
+  {"holds":"A valid visa from Canada, the USA, Japan, the UK or a Schengen country","effect":"This replaces the Mexican visa.","source":"inm","words":"Visa válida y vigente de Canadá, de los Estados Unidos de América, Japón, el Reino Unido de la Gran Bretaña e Irlanda del Norte o cualquiera de los países que integran el Espacio Schengen","passports":"visa_needed"}
+ ],
+ "apply": {"url":"https://www.inm.gob.mx/gobmx/word/index.php/paises-requieren-visa-para-mexico/","noVisaList":"https://www.inm.gob.mx/gobmx/word/index.php/paises-no-requieren-visa-para-mexico/","name":"Instituto Nacional de Migración"}
+}

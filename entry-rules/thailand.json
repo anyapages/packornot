@@ -1,0 +1,26 @@
+{
+ "desk": "thailand",
+ "code": "TH",
+ "country": "Thailand",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["TH"],
+ "sources": {
+  "list": {"name":"Thailand, Department of Consular Affairs, 30-day visa exemption list","url":"https://image.mfa.go.th/mfa/0/zE6021nSnu/%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%8A%E0%B8%99/%E0%B8%9C.30.pdf","dated":"2026-09-15","readAt":"2026-12-26","same":"7292ee07ce828d5e5b514d4f21fbc46b7591895ab7f22c2925c2fd77d7a4edb2"},
+  "poster": {"name":"Thailand, Ministry of Foreign Affairs, summary of the visa exemption and visa on arrival schemes 2026","url":"https://image.mfa.go.th/mfa/0/GuK2XatnjK/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7_%E0%B8%9B%E0%B8%8A%E0%B8%AA%E0%B8%9E_%E0%B8%88%E0%B8%B2%E0%B8%81_FB/26-08-69/VISA_Exemption_and_VoA_2026.pdf","dated":"2026-08-31","readAt":"2026-12-26","same":"b2a9a83204da5c030b60a2abf66ceedab5b6ce731d64d3eb796ee18e6707a349"},
+  "embassy": {"name":"Royal Thai Embassy in Moscow, revision of the schemes","url":"https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes","dated":"2026-09-02","readAt":"2026-12-26"}
+ },
+ "groups": [
+  {"answer":"no_visa","days":30,"source":"list","words":"List of countries and territories whose nationals are entitled to Thailand’s visa exemption scheme for the purpose of tourism for a period not exceeding 30 days","passports":["AE","AT","AU","BE","BG","BH","BN","BT","CA","CH","CY","CZ","DE","DK","EE","ES","FI","FJ","FR","GB","GE","GR","HR","HU","ID","IE","IL","IN","IS","IT","JO","JP","KG","KW","LI","LT","LU","LV","MT","MV","MY","NL","NO","NZ","OM","PH","PL","PT","QA","RO","SA","SE","SG","SI","SK","TR","TW","UA","US","ZA"]},
+  {"answer":"no_visa","days":90,"line":"90 days, 5 countries","source":"poster","words":"Bilateral Agreement on Visa Exemption for Ordinary Passport Holders","passports":["AR","BR","CL","KR","PE"]},
+  {"answer":"no_visa","days":30,"line":"30 days, 9 countries and territories","source":"poster","words":"Bilateral Agreement on Visa Exemption for Ordinary Passport Holders","passports":["CN","HK","KZ","LA","MN","MO","RU","TL","VN"]},
+  {"answer":"no_visa","days":14,"line":"14 days, 2 countries","source":"poster","words":"Bilateral Agreement on Visa Exemption for Ordinary Passport Holders","passports":["KH"]},
+  {"answer":"no_visa","days":14,"line":"14 days, 2 countries","onlyIf":"The person arrives at an international airport.","onlyIfWords":"Myanmar (International Airports only)","otherwise":"visa_needed","source":"poster","words":"Bilateral Agreement on Visa Exemption for Ordinary Passport Holders","passports":["MM"]},
+  {"answer":"no_visa","days":15,"line":"15 days, 2 countries","source":"poster","words":"15-day visa exemption","passports":["MU","SC"]},
+  {"answer":"visa_needed","onArrival":"may continue to apply for a Visa on Arrival (VoA) at designated immigration checkpoints and may be permitted to stay in the Kingdom of Thailand for up to 15 days.","line":"VoA, 3 countries","source":"poster","words":"Visa on Arrival","passports":["AZ","BY","RS"]}
+ ],
+ "everyoneElse": {"answer":"visa_needed","source":"list","words":"List of countries and territories whose nationals are entitled to Thailand’s visa exemption scheme for the purpose of tourism for a period not exceeding 30 days","basis":"Not on any of the official lists of passports that need no visa.","list":"visa-free lists"},
+ "suspended": [
+  {"passports":"all","source":"embassy","endedOn":"2026-09-15","words":"The previous visa exemption allowing a stay of up to 60 days in Thailand will end."}
+ ],
+ "apply": {"url":"https://www.thaievisa.go.th/","name":"Thailand e-Visa"}
+}

@@ -1,0 +1,54 @@
+{
+  "desk": "rwanda",
+  "country": "Rwanda",
+  "code": "RW",
+  "city": "Kigali",
+  "airport": {"code": "KGL", "icao": "HRYR", "timeZone": "Africa/Kigali", "lat": -1.9686, "lon": 30.1395},
+  "authority": "Visit Rwanda, Rwanda Revenue Authority and Rwanda Civil Aviation Authority",
+  "contact": {"name": "Rwanda Food and Drugs Authority", "who": "the Rwanda Food and Drugs Authority", "url": "https://www.rwandafda.gov.rw/"},
+  "sources": {
+    "visit": {"name": "Visit Rwanda, the official tourism site", "url": "https://visitrwanda.com/facts/plastic-ban/"},
+    "embassy": {"name": "Embassy of Rwanda in Germany", "url": "https://www.rwandaingermany.gov.rw/info/practical-info"},
+    "customs": {"name": "Rwanda Revenue Authority, prohibited and restricted goods", "url": "https://www.rra.gov.rw/en/customs-services/travelers/prohibited-goods"},
+    "rcaa": {"name": "Rwanda Civil Aviation Authority", "url": "https://www.caa.gov.rw/drones"},
+    "ukfo": {"name": "UK Foreign Office, safety advice for Rwanda", "url": "https://www.gov.uk/foreign-travel-advice/rwanda/safety-and-security", "by": "the United Kingdom"},
+    "ukentry": {"name": "UK Foreign Office, entry rules for Rwanda", "url": "https://www.gov.uk/foreign-travel-advice/rwanda/entry-requirements", "by": "the United Kingdom"},
+    "canada": {"name": "Government of Canada, advice for Rwanda", "url": "https://travel.gc.ca/destinations/rwanda", "by": "Canada"}
+  },
+  "rules": {
+    "plastic": {"verdict": "no", "source": "visit", "words": "Banned by law since 2008, any plastic bags in your luggage will be confiscated at the airport or other point of entry.", "also": ["Please refrain from bringing plastic bags to Rwanda."], "note": "Rwanda's embassy in Germany says you will be given another kind of bag, at a cost.", "needs": ["embassy"], "bring": ["swap"]},
+    "vape": {"verdict": "no", "source": "ukfo", "words": "Vapes and e-cigarettes are banned in Rwanda. It is illegal to bring them into the country, including for personal use.", "also": ["If you are found in possession of vapes or e-cigarettes you will have them confiscated and could be fined."], "note": "The UK page says a vape will be taken and you could be fined."},
+    "narcotic": {"verdict": "ask", "source": "customs", "words": "Narcotic drugs under international control.", "note": "Customs lists these as prohibited goods. We found no page we could read on a traveller's own prescribed medicine. Rwanda's medicines authority has a guide, but its site refused our program."},
+    "psychotropic": {"verdict": "ask", "source": "customs", "words": "All psychotropic drugs under international control.", "note": "Customs lists these as restricted goods. We found no page we could read on a traveller's own prescribed medicine. Rwanda's medicines authority has a guide, but its site refused our program."},
+    "airport": {"verdict": "ask", "source": "ukfo", "words": "You should expect a long jail sentence and heavy fines for possessing, using or smuggling illegal drugs, including when transiting through the airport.", "note": "This is about illegal drugs. We found no rule about prescribed medicines for people who stay inside the airport."},
+    "ordinary": {"verdict": "ask", "source": "canada", "words": "If you take prescription medications, make sure they’re legal before travelling to Rwanda.", "note": "We found no page we could read that names this medicine. Rwanda’s medicines authority has a guide, but its site refused our program."},
+    "drone": {"verdict": "papers", "source": "rcaa", "words": "Declare your drone to Rwanda National Police at any point of entry into the country, failure to abide calls for penalty as stipulated in the Regulations.", "note": "The UK page adds that a drone may be taken or held until you leave. Flying one needs permission from the aviation authority.", "needs": ["ukentry"], "bring": ["held"], "label": "Declare it to the police at the border"},
+    "cbd": {"verdict": "ask", "note": "We found no rule on an official page we could read that names CBD."},
+    "binoculars": {"verdict": "ask", "note": "We found no rule on an official page we could read that names binoculars."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "customs", "words": "Narcotic drugs under international control.", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."}
+  },
+  "papers": {
+    "swap": {"name": "Money for another bag", "source": "embassy", "words": "They will be supplied with an environmentally friendly alternative at a cost."},
+    "held": {"name": "Be ready to leave the drone with officials", "source": "ukentry", "words": "They may be confiscated or held until you leave the country."}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "narcotic", "transit": "airport"},
+    {"id": "tramadol", "name": "Tramadol", "aliases": ["tramadol painkillers", "ultram", "tramal"], "enter": "ordinary", "transit": "airport"},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "ordinary"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "ordinary", "transit": "airport"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "ordinary", "transit": "airport"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "psychotropic", "transit": "airport"},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "psychotropic", "transit": "airport"},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "psychotropic", "transit": "airport"},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cannabidiol", "cbd gummies"], "enter": "cbd", "transit": "airport"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "ordinary"},
+    {"id": "plastic-bag", "name": "Plastic carrier bag", "aliases": ["plastic bag", "plastic bags", "carrier bag", "shopping bag"], "enter": "plastic"},
+    {"id": "drone", "name": "Drone", "aliases": ["drones", "unmanned aircraft"], "enter": "drone"},
+    {"id": "binoculars", "name": "Binoculars", "aliases": ["binocular", "field glasses"], "enter": "binoculars"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "transit": "airport", "enter": "notSure"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "transit": "airport", "enter": "notSure"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "transit": "airport", "enter": "notSure"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "enter": "ordinary"}
+  ]
+}

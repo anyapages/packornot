@@ -1,0 +1,18 @@
+{
+ "desk": "mauritius",
+ "code": "MU",
+ "country": "Mauritius",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["MU"],
+ "sources": {
+  "pio": {"name":"Mauritius Passport and Immigration Office, visa requirement by country","url":"https://passport.govmu.org/passport/wp-content/uploads/2021/03/Visa-Requirement-Country-2025.pdf","dated":"2025-09-02","readAt":"2026-12-26","same":"18719dc17e0f29901c61b5dfe475e526e3c8ce817f1670c51bc487404c0b23fb"}
+ },
+ "groups": [
+  {"answer":"no_visa","days":null,"daysNote":"The page gives no number of days.","source":"pio","words":"No visa required","passports":["AE","AG","AO","AR","AT","AU","BB","BE","BG","BH","BI","BJ","BN","BR","BS","BW","BZ","CA","CD","CG","CH","CL","CN","CV","CY","CZ","DE","DK","DM","EE","EG","ES","FI","FJ","FR","GA","GB","GD","GE","GH","GM","GR","HK","HR","HU","IE","IL","IN","IS","IT","JM","JP","KE","KI","KN","KR","KW","LC","LI","LS","LT","LU","LV","MC","MO","MT","MV","MW","MX","MY","MZ","NA","NL","NO","NR","NZ","OM","PG","PL","PT","PY","QA","RO","RU","RW","SA","SB","SC","SE","SG","SI","SK","SL","SM","SR","SZ","TD","TN","TO","TR","TT","TV","TZ","UA","UG","US","VA","VC","VU","WS","ZA","ZM","ZW"]},
+  {"answer":"visa_needed","onArrival":"Visa for sixty days on arrival","source":"pio","words":"Visa for sixty days on arrival","passports":["AD","AL","AM","AZ","BA","BF","BO","BT","BY","CF","CI","CM","CO","CR","CU","DJ","DO","EC","ER","ET","FM","GN","GQ","GT","GW","HN","HT","ID","JO","KG","KH","KZ","LB","LK","LR","MA","MD","MH","MK","MN","MR","NE","NI","NP","PA","PE","PH","PW","RS","SN","ST","SV","TG","TH","TJ","TL","TM","TW","UY","UZ","VE","VN"]},
+  {"answer":"visa_needed","onArrival":"Visa for two weeks on arrival","source":"pio","words":"Visa for two weeks on arrival","passports":["DZ","IR","KM","MG","MM","NG"]},
+  {"answer":"visa_needed","source":"pio","words":"Visa required prior to travel","passports":["AF","BD","IQ","KP","LA","LY","ML","PK","PS","SD","SO","SS","SY","YE"]}
+ ],
+ "everyoneElse": {"answer":"ask_first"},
+ "apply": {"url":"https://passport.govmu.org/","name":"Mauritius Passport and Immigration Office"}
+}

@@ -1,0 +1,20 @@
+{
+ "about": "A few codes, for tests.",
+ "passports": {
+  "GH": "Ghana",
+  "NG": "Nigeria",
+  "IN": "India",
+  "IE": "Ireland",
+  "US": "United States",
+  "BR": "Brazil",
+  "TH": "Thailand",
+  "PL": "Poland",
+  "NR": "Nauru",
+  "FJ": "Fiji",
+  "JP": "Japan",
+  "GB": "United Kingdom",
+  "SG": "Singapore",
+  "IT": "Italy",
+  "KE": "Kenya"
+ }
+}

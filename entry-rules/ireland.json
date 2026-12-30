@@ -1,0 +1,23 @@
+{
+ "desk": "ireland",
+ "code": "IE",
+ "country": "Ireland",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["IE"],
+ "sources": {
+  "order": {"name":"Immigration Act 2004 (Visas) Order 2014, S.I. 473 of 2014","url":"https://www.irishstatutebook.ie/eli/2014/si/473/made/en/print","dated":"2014-10-17","readAt":"2026-12-26","part":{"from":"It is hereby declared that the following classes of non-nationals are specified as classes the members of which are not required to be in possession of a valid Irish visa when landing in the State:","to":"usticeandEquality.1OJNo.","same":"dab20e296a9c3e785ac268cead0e787adee441d96115bbdb38e4b3199dac55e8"}},
+  "list": {"name":"S.I. 335 of 2024, which replaced the list of passports that need no visa","url":"https://www.irishstatutebook.ie/eli/2024/si/335/made/en/print","dated":"2024-07-04","readAt":"2026-12-26","changedBy":["https://www.irishstatutebook.ie/eli/2025/si/68/made/en/print","https://www.irishstatutebook.ie/eli/2025/si/164/made/en/print","https://www.irishstatutebook.ie/eli/2026/si/242/made/en/print"]},
+  "waiver": {"name":"S.I. 691 of 2026, Short Stay Visa Waiver Programme","url":"https://www.irishstatutebook.ie/eli/2026/si/691/made/en/pdf","dated":"2026-12-16","readAt":"2026-12-26","same":"1502ac97ff15e225c3a9b9c248cd9eee2b5fba101884dc2bf61383f217315a86"}
+ },
+ "groups": [
+  {"answer":"no_visa","also":{"source":"list","words":"SCHEDULE 1"},"days":null,"daysNote":"The order sets no number of days.","line":"Schedule 1, with the later orders applied","source":"order","words":"It is hereby declared that the following classes of non-nationals are specified as classes the members of which are not required to be in possession of a valid Irish visa when landing in the State:","passports":["AD","AE","AG","AR","AT","AU","BB","BE","BG","BN","BR","BS","BZ","CA","CH","CL","CR","CY","CZ","DE","DK","EE","ES","FI","FJ","FR","GB","GD","GR","GT","GY","HK","HR","HU","IL","IS","IT","JP","KI","KR","LI","LT","LU","LV","MC","MO","MT","MV","MX","MY","NL","NO","NZ","PA","PL","PT","PY","RO","SB","SC","SE","SG","SI","SK","SM","SV","TO","TV","TW","UA","US","UY","VA","VC","WS"],"note":"This is our reading of that order together with its later changes, up to S.I. 242 of 2026."}
+ ],
+ "everyoneElse": {"answer":"visa_needed","source":"order","words":"It is hereby declared that the following classes of non-nationals are specified as classes the members of which are not required to be in possession of a valid Irish visa when landing in the State:","basis":"Not on the official list of passports that need no visa.","list":"visa-free list","note":"This is our reading of that order together with its later changes, up to S.I. 242 of 2026."},
+ "exceptions": [
+  {"holds":"Leave to enter the United Kingdom as a visitor, still valid","effect":"no_visa","until":"2027-03-31","line":"Article 3(d) and Schedule 3","source":"waiver","words":"United Kingdom visitors who are nationals of a state or territorial entity specified in Schedule 3 and where the intended purpose of the travel to the State by the United Kingdom visitor concerned is solely for a visit of the shorter of the following periods","passports":["BA","BH","CN","CO","ID","IN","KW","KZ","ME","MK","OM","PE","PH","QA","RS","SA","TH","TR","UZ","VN","XK"]}
+ ],
+ "transit": [
+  {"line":"Article 4 and Schedule 5, with the later orders applied","source":"order","words":"It is hereby declared that non-nationals who are nationals of a state or territorial entity specified in Schedule 5 are specified as a class the members of which are required to be in possession of a valid Irish transit visa when arriving at a port in the State for purposes of passing through the port in order to travel to another state.","passports":["AF","AL","BO","BW","CD","CU","DM","ER","ET","GE","GH","HN","IQ","IR","KN","LB","LC","LK","LS","MD","NG","NI","NR","SO","SZ","TT","VU","ZA","ZW"]}
+ ],
+ "apply": {"url":"https://www.irishimmigration.ie/my-situation-is/coming-to-visit-ireland/","note":"This page refuses automated reading, so it is linked and not quoted.","name":"Irish Immigration Service"}
+}

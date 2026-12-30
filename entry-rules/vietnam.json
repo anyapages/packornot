@@ -1,0 +1,14 @@
+{
+ "desk": "vietnam",
+ "code": "VN",
+ "country": "Vietnam",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["VN"],
+ "sources": {
+
+ },
+ "groups": [],
+ "everyoneElse": {"answer":"ask_first","note":"This needs an answer from the authority itself. Ask before you book."},
+ "why": "The Foreign Ministry list did not open on the check date, twice.",
+ "apply": {"url":"https://evisa.gov.vn/","name":"Vietnam e-Visa"}
+}

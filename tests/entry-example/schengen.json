@@ -1,0 +1,81 @@
+{
+ "sources": {
+  "law": {
+   "name": "Invented page for tests, Schengen visa list",
+   "url": "https://example.org/schengen/law",
+   "readAt": "2026-12-26"
+  },
+  "code": {
+   "name": "Invented page for tests, when to apply",
+   "url": "https://example.org/schengen/code",
+   "readAt": "2026-12-26"
+  },
+  "etias": {
+   "name": "Invented page for tests, planned permission",
+   "url": "https://example.org/schengen/planned",
+   "readAt": "2026-12-26"
+  }
+ },
+ "groups": [
+  {
+   "answer": "visa_needed",
+   "source": "law",
+   "words": "Invented for tests: these travellers need a visa.",
+   "passports": [
+    "GH",
+    "TH",
+    "IN"
+   ]
+  },
+  {
+   "answer": "no_visa",
+   "days": 90,
+   "per": 180,
+   "source": "law",
+   "words": "Invented for tests: no visa for 90 days in any 180.",
+   "passports": [
+    "BR",
+    "US"
+   ]
+  },
+  {
+   "answer": "ask_first",
+   "note": "Invented for tests: nobody knows if this has begun.",
+   "source": "law",
+   "words": "Invented for tests: the exemption begins with an agreement.",
+   "passports": [
+    "NR"
+   ]
+  }
+ ],
+ "everyoneElse": {
+  "answer": "ask_first"
+ },
+ "passportValidity": [
+  {
+   "source": "code",
+   "for": [
+    "visa_needed"
+   ],
+   "words": "Invented for tests: the passport is valid for three months after the visit."
+  }
+ ],
+ "applyTimes": {
+  "source": "code",
+  "earliestMonths": 6,
+  "latestDays": 15,
+  "articles": [
+   {
+    "words": "Invented for tests: apply no more than six months and no later than 15 days before the visit."
+   },
+   {
+    "words": "Invented for tests: an answer comes within 15 days."
+   }
+  ]
+ },
+ "etias": {
+  "inOperation": false,
+  "source": "etias",
+  "words": "Invented for tests: the planned permission has not begun."
+ }
+}

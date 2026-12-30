@@ -1,0 +1,6413 @@
+{
+ "singapore": {
+  "customsGum": {
+   "checkedAt": "2026-12-29T15:54:32.000Z",
+   "same": true,
+   "pageDate": "2026-02-24",
+   "found": [
+    "gum"
+   ],
+   "sha256": [
+    "2da9dc184e12ef18259f9f1b614d4c2786242e01bb99a7f0268183f72bfe37ea"
+   ]
+  },
+  "hsa": {
+   "checkedAt": "2026-12-26T14:08:52.141Z",
+   "same": true,
+   "pageDate": "2026-10-23",
+   "found": [
+    "controlledTransit",
+    "controlledEnter",
+    "nicotineTransit",
+    "nicotineEnter",
+    "ordinary",
+    "otherCold",
+    "unsure",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet",
+    "question:brand",
+    "apply:controlledEnter",
+    "paper:approval",
+    "paper:prescription",
+    "goingIn"
+   ],
+   "sha256": [
+    "c1f0e362591c4de3df7af76b6ee1225f893c5dfc08022057a9a6ace2a38e575d",
+    "412a4bb017f7202eb97d475809562b1673a01948388fbc62527a43d7f0fca822",
+    "343666f4aed3d0b71a77413caf195eff896448a0d99d65fdc0a87932a9f8919b",
+    "5e8a466be105e66fa8f09269adc0084aa7981da02accedc496c502f7e754d8d4",
+    "db0cb021cc6bf9b3b78bbdbc36d5642145530c7da05e313132ec6f318ba82da1",
+    "88353afede5747df134404aac8140465b71d9767703309838a075bf5b0289bd3",
+    "7aa12bddf9014ffefa5f37d633322ce80d3b17a206b2ab006082a479f12d8866",
+    "ccb1c5f46d0f091ca5b1d782f1a44b1430ace2e03d64a9fdc8b758b65cc85b1e",
+    "60f57143e15f1a4ae798090825c39d1767c6f311460f4331e361c51eac31ad33",
+    "a17c8cf5069a1657f146934abac25eeccf203b40fc12f308646e55246b4fc050",
+    "505ae33642d75d2474c6db806b8e7519ec9d0a862762a23800fdf203de6c39e8",
+    "611b9f133fd46d28d959badfda60b82b615778215b3fba395d5267741830e394",
+    "898f79dcee0a0153cddb3164b704d20b829263304fedc431f364a6d83e894508",
+    "5b1060fbe9151ad4566489728c360ba2deb32bc61cffa54d9339faa3b46ed6a6"
+   ]
+  },
+  "list": {
+   "checkedAt": "2026-12-26T14:08:53.409Z",
+   "same": true,
+   "pageDate": "2026-10-23",
+   "found": [],
+   "sha256": []
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T14:08:53.468Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vapeTransit",
+    "vapeEnter"
+   ],
+   "sha256": [
+    "86b04828f62689e98b668c5cfce312b73de33f01d6f831b5c79c40a54336ae2c",
+    "2dae6bae67c44f244ff120f000cb29866d51b4c6820c075feae4cae04ec55f39"
+   ]
+  },
+  "entry_ica": {
+   "checkedAt": "2026-12-26T16:11:57.965Z",
+   "same": true,
+   "pageDate": "2026-11-25",
+   "found": [
+    "entry:visa_0",
+    "entry:visa_1",
+    "entry:free_2",
+    "entry-part:before_0",
+    "entry-part:except_0"
+   ],
+   "sha256": [
+    "c1c7db414399b41517519b7304f735685ac864a7ecfcb8fa00adba92df7e1041",
+    "b0cca7900cc8e74ccd6ea7fcc718f8e8c4dee9448a7a1723ccdb6eca2d1317cb",
+    "fb95d1b636a7c42299d1ca1d09ce2b8b1cc2e28e44bc21621f97dd8dfc3f90c4",
+    "87adca37154708be3b51da1bc0b263df0d8b58c8cad4bbcc596ace07f21c0899"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "japan": {
+  "ncd": {
+   "checkedAt": "2026-12-27T11:09:44.109Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "permit",
+    "stimulant",
+    "psychotropic",
+    "unsure",
+    "otherCold",
+    "tramadol",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet",
+    "question:brand",
+    "question:adhd",
+    "item:codeine",
+    "item:pseudoephedrine",
+    "item:lisdexamfetamine",
+    "item:methylphenidate",
+    "item:zolpidem",
+    "apply:permit",
+    "paper:certificate"
+   ],
+   "sha256": [
+    "5f51f94f5745666f328372d7123c615d195ba42f92c5201623e0b1103adf90eb",
+    "810ada815755908a38a51b07475d2a587785ce1b7cee7953a51ae4439a1f5abe",
+    "af186da54f5d15b05e261740f65783c5c78ccadf20fa13495071ed44fd69253f",
+    "dfaa3095a7218377b1580af1672f6e712e1eb5f7302eb86e9cbd9b54f164ff5b",
+    "f2ff065df48a689b176b86a41f1e7598ff4eb515a3dc402d25ac8d2145238426",
+    "21b145695a6681c6214a0ec3ae8a0c76b1bffea1f26a9c006f0219247989e938",
+    "3e6057acdd3093e78e5323654033fdaa4bb0b7bfcc7f05d753055f7881dc98d3",
+    "95d482825e812e1561d29f6e7740d98675f31aae2628bef375cf5d9531d7f164",
+    "035e817b92e26a88a6cde7a75dc7a863a45ce24b278179584248f59bd0e001bc",
+    "2e450d8e0550586bbfb66635844f71b8ef519e165bcf539d1f2ad19167d3c68d",
+    "be905b227ed84917f57cfb0a8f5c6153b0cdc1f042bb1904b3b3578a20708a8b",
+    "6a4317ce27c402d873eec88f018c71093c297fcc34853432ecda1a0cea799682",
+    "3a0b2decfb1e5206fa2e64db5d869c52cb61a6298c151db452a0eefbed23ab4c"
+   ]
+  },
+  "list": {
+   "checkedAt": "2026-12-27T11:09:46.785Z",
+   "same": true,
+   "pageDate": "2024-12-12",
+   "found": [
+    "lowCodeine",
+    "lowEphedrine",
+    "question:codeine",
+    "question:ephedrine"
+   ],
+   "sha256": [
+    "af404b83c0e7e75b7208c4db2915e452b0b3ac5b5c7f82f9c857150288533f89",
+    "1159e81a85e1312a518a7fac9407987f5bad26f59ab33f7e21a1b05cf43e7780",
+    "1c8da224248ae4c64afaf1ebcd4c7242847f2190a149da76a8ab6796ca340136"
+   ]
+  },
+  "customs": {
+   "checkedAt": "2026-12-27T11:09:47.953Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "ordinary",
+    "nicotine"
+   ],
+   "sha256": [
+    "70d35423c7a861aeea507f1ffc5b7ca7643aef57bc7a4e4d481dd9fe60a8759a"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-27T11:09:48.246Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "arrests"
+   ],
+   "sha256": [
+    "d7829847519f3c8a8c418779275bb7414eb602f4d8276799f6c3464f5d1ed5b2",
+    "4bf73de759c26e3432b98274bda62a55dbc968972535bfef37600ed229433305"
+   ]
+  },
+  "ncdja": {
+   "checkedAt": "2026-12-27T11:09:45.075Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "apply:permit:local",
+    "paper:certificate:local"
+   ],
+   "sha256": [
+    "e2321f884abd687cf695fc7a9f62f4d197823a1781584a40e18fc0a0787420b9",
+    "c8b60d882effdce0d0e37bf89b6fe8f1129b0fe76a5e9fff27294e25d4f52465"
+   ]
+  },
+  "importqa": {
+   "checkedAt": "2026-12-27T11:09:48.643Z",
+   "same": true,
+   "pageDate": "2025-06-30",
+   "found": [
+    "vape",
+    "vapePlain",
+    "vapeUnsure",
+    "question:vape"
+   ],
+   "sha256": [
+    "bd1339e825e7ffc89a5c07409c8e8f5190d143b9bbca97f9381ce4e9333d4bd2",
+    "ee107c703cbf27d8bb5a29f8e6aa18c78e311bee5c0cdacce9f6f8862574b239",
+    "2d7784e8d60b614a02328b7f9f7a1a92a4259502ad81b322926a51a0e72cc8ca"
+   ]
+  },
+  "entry_list": {
+   "checkedAt": "2026-12-27T11:09:53.332Z",
+   "same": true,
+   "pageDate": "2025-09-01",
+   "found": [
+    "entry:free_0",
+    "entry:free_1",
+    "entry:free_2",
+    "entry:free_3",
+    "entry:free_4",
+    "entry:free_5",
+    "entry:free_6",
+    "entry:free_7",
+    "entry:free_8",
+    "entry:visa_9",
+    "entry:visa_10",
+    "entry-part:free_2_if",
+    "entry-part:free_3_if",
+    "entry-part:free_4_if",
+    "entry-part:free_5_if",
+    "entry-part:free_6_if",
+    "entry-part:free_7_if",
+    "entry-part:free_8_if"
+   ],
+   "sha256": [
+    "59f797f1ca53ee76d8e841fe921179d620452acd7547bfafda9afc837dbe5cf7",
+    "9b349c3482718146c7c17554de0cd09112d92d585891832babe89f6d81da983b",
+    "522a295e8fcda8a38c7522966427b888c8648b0bd5933e8b51fbe437ffe662ef",
+    "7c59e126be05695b13859477b682abc541d9ecdef4f85945e2a056faac0b217f",
+    "8e1f2758cdc91197b07440f8db21f4477e74d620ded8847942eb9bedaf9703d6",
+    "461cd2d2d650066d6bd9c9754f0aa2de0c83bf4ab5b15c191066a0731ad887b4",
+    "8d42d94f097aa88355ac2ce6f49f8360b11c578ddcfd545ddbcba2a4728e9466",
+    "ed834ac1b02583634c2c8bc1a9228a9ce9337277890f91bef7cda18566ba8d70",
+    "0642d0f69bd071887a5afa5bb3a2bf3dd3f9b31a67cda9ae6ee474d6344722b3",
+    "4672950092d526597d2937bd2faba629ccf39f11410bde6d0b49a8b829fb1cc7"
+   ]
+  },
+  "entry_visa": {
+   "checkedAt": "2026-12-27T11:09:53.591Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:visa_11"
+   ],
+   "sha256": [
+    "2ba0349341143d7689b11420f316605ae0e6832d2245c5cd4fb60b72726af918"
+   ]
+  },
+  "taxfree": {
+   "checkedAt": "2026-12-27T11:09:51.636Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "taxFree",
+    "change:taxFree2026"
+   ],
+   "sha256": [
+    "aed6d2b35fa800002abcc7de8784c036f1446afa568d96c2349002603d3c5a0d",
+    "bdd414b9a3effc9dfd300059af07d852998d1c7b2414ce2edf79b2faf4febaf8",
+    "6fe3718a2fce31645b3ea78b86fc954641eccf66c1b62be58f00123ee4b65ba8",
+    "362195707384e8402e35d23da4cdc4c824b843b9192094232ff4717108f88520",
+    "32851b60dd2e2f3d93b75872c636354ced595527b9412ea8d2f606cd0855e351"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-27T11:09:53.965Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "thailand": {
+  "fda": {
+   "checkedAt": "2026-12-26T13:51:49.937Z",
+   "same": true,
+   "pageDate": "2024-09-13",
+   "found": [
+    "narcotic",
+    "psychotropic",
+    "psychotropic90",
+    "psychotropicOver",
+    "question:cold",
+    "question:days",
+    "question:sleep",
+    "question:pain",
+    "question:diet",
+    "question:brand",
+    "question:adhd",
+    "apply:narcotic",
+    "paper:permit",
+    "paper:certificate"
+   ],
+   "sha256": [
+    "238c88ce62e5d8d25c4644325214e5cb5e8b6b878205f72dd20c395c4ab8cc96",
+    "c83c9519963e3c31e4ca5107b5b93ffe52693eba339591de411cc713c1868de5",
+    "913efaf2730dbb42976f3367aa94bf059c1961dabafe111b2e761d905af0a5de",
+    "f5b8e21ed8fbe4dc6d9f0020e357d99cf634e0e5a5a2594cfa1f87cddab3270e",
+    "240ce2f0bd11ae27e7f1360abb40d4d1e9c83aec60d993698536c1300a1603c3",
+    "efb435b40df4224364cf3b832fb6858234cdc955dc4e5b69145767e284a0ac28",
+    "a22ea3308db46ed8fcf8fc60ca9d04e9f9351caa61bca4ff30638110cb383ccb",
+    "7a18f6fe02e873e2d144f5c6b9b797625d516ed40f193bbec0dcb3e89e295d4a",
+    "2f98e43592f9e2d30dacbb87d7c883b20d3c6029d9bfed0864b4b8ae2e6e1fbc"
+   ]
+  },
+  "guide": {
+   "checkedAt": "2026-12-26T13:51:50.391Z",
+   "same": true,
+   "pageDate": "2020-06-08",
+   "found": [
+    "prohibited"
+   ],
+   "sha256": [
+    "c72b1618a7f7c885f1463041466afe6ded7c0bf8456496c08de2be3042ae7cc5"
+   ]
+  },
+  "embassy": {
+   "checkedAt": "2026-12-26T13:51:51.959Z",
+   "same": true,
+   "pageDate": "2024-03-27",
+   "found": [
+    "ordinary",
+    "nicotine",
+    "paper:letter"
+   ],
+   "sha256": [
+    "a5e13084793c86541816f6f02cd2ab75630c9f6b28a488f4fad3fb255406e65d",
+    "edc1dd8e8e244206ad1218f9fa6715272a30b5e764a5325ecf842d716f1c57cb"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T13:51:52.030Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape",
+    "vapeTransit"
+   ],
+   "sha256": [
+    "1c1faa2857beaecd6b9060a39c2d805c5d184438a032caa045bddc418eb9a82e",
+    "e8c6c4de08f7eb52848a3762d8f56b132892c73b067936a9aa0e7607af47fe7d"
+   ]
+  },
+  "ddc": {
+   "checkedAt": "2026-12-26T13:51:53.874Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "pouches"
+   ],
+   "sha256": [
+    "f28c8a697fdbbe8e14a63a93fcff125f95d12da378ba759178138377d6cd1b57"
+   ]
+  },
+  "entry_list": {
+   "checkedAt": "2026-12-26T16:12:08.164Z",
+   "same": true,
+   "pageDate": "2026-09-15",
+   "found": [
+    "entry:free_0",
+    "entry:visa_7"
+   ],
+   "sha256": [
+    "60f5f695e6bd031c81afb099104ab759f5b8e64fbf659a897118416439262a8d"
+   ]
+  },
+  "entry_poster": {
+   "checkedAt": "2026-12-26T16:12:08.569Z",
+   "same": true,
+   "pageDate": "2026-08-31",
+   "found": [
+    "entry:free_1",
+    "entry:free_2",
+    "entry:free_3",
+    "entry:free_4",
+    "entry:free_5",
+    "entry:visa_6",
+    "entry-part:free_4_if",
+    "entry-part:visa_6_arrival"
+   ],
+   "sha256": [
+    "df420f8227043744e6e49cbc9d5ffd4f4a03c7f71d80adb56bf357ad914825f4",
+    "1e6883215f2a107111eefe06e528e959f64ae8f63d337c8c021eb58b97ba25bf",
+    "8429fe7e68a0e34c466346f536bd2a7b3ca2d5f4735f042f237ce9a6cc35887d",
+    "d208fd334b8ad3b8c01b1e15af44c37e0b94a485947c2a58ff9426a3803900fd",
+    "245434c8bdf3b7d81166c4f59d2a65db6aa75f6e9d7c64ebc27e84cfa93af38f"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "uae": {
+  "embassy": {
+   "checkedAt": "2026-12-26T15:54:49.916Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "ordinary",
+    "nicotine",
+    "notSure",
+    "apply:controlled",
+    "apply:listed",
+    "paper:prescription"
+   ],
+   "sha256": [
+    "d191224d7dbd2b4ee7322d55e390c5b7620b1f34f04dab2d0b344140ee20d8c7",
+    "8c9661ce1111da8bd74c8619e5854e9956c7972c476e688e8a58d0209cd7d45d",
+    "2592b4226bda1f8801d0dfec7eb6947dc9342082569754f08a8a89d1dc9a3001",
+    "1bc35a4b7b4d9175b16161e139eb8b53811079699d7fe5debf17ed1ce290421c"
+   ]
+  },
+  "canada": {
+   "checkedAt": "2026-12-26T15:54:51.448Z",
+   "same": true,
+   "pageDate": "2026-10-14",
+   "found": [
+    "controlled",
+    "transit",
+    "question:pain",
+    "question:brand"
+   ],
+   "sha256": [
+    "fe03df1c6632bec15ae86017c36f713d927de239a40e19e60b823a504bcdb317",
+    "589887a54f027819a7fdcb3521da1d6813905b9f7544a50448f8de8c16414a7e"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T15:54:51.535Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "arrests",
+    "paper:approval"
+   ],
+   "sha256": [
+    "e758725ddf8dc4c56086044c296545e87e3e93bc3d150752f371555f04fc552c"
+   ]
+  },
+  "government": {
+   "checkedAt": "2026-12-26T15:54:56.508Z",
+   "same": true,
+   "pageDate": "2026-10-27",
+   "found": [
+    "vape",
+    "vapeTransit"
+   ],
+   "sha256": [
+    "81c76fa2e1d43826f6dc9da21ae1fa6873310d8b49eaf7450092f75ec0012a88",
+    "8b59df41d7ca6f45fb46dfb8b4db327729c9f26eec50cfa8e484d892176f07ab"
+   ]
+  },
+  "list": {
+   "checkedAt": "2026-12-26T15:54:59.633Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "listed",
+    "pseudo",
+    "otherMedicine",
+    "question:sleep",
+    "question:cold"
+   ],
+   "sha256": [
+    "8c5caa2b46d8654d3788233baac43cc67e622b0e1710fed8b0c99fcef0c3efd3",
+    "19516169b952c9cc67b18c52a102c2030021dde0bd51f93f40db38b80bf70c66",
+    "18c65d3e51e043be6febfd1b554fa9e93f01ba9402b5ffda0b4aeb27b457e968"
+   ]
+  },
+  "entry_mofa": {
+   "checkedAt": "2026-12-26T16:12:12.749Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:free_0",
+    "entry:visa_2"
+   ],
+   "sha256": [
+    "fabc4c00b6ec6f07ef6918be02bbb04bbf68a75964233ff7743574fe0ff2d04a",
+    "78b4384f50fc317f319f6e1d092559fca4f9285a0a9078d355abdfa70fad0e06"
+   ]
+  },
+  "entry_uae": {
+   "checkedAt": "2026-12-26T16:12:19.045Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:free_1",
+    "entry-part:valid_0",
+    "entry-part:changes_0"
+   ],
+   "sha256": [
+    "a24ac82f123788b8d7eeab916ca2c6ccc3be039c16fd1fef99a73c0827685167",
+    "5e0393dceb3527e97fffd777fe0fed0911b84f3859ad5ccba3ac26e7d27afc33",
+    "7b5d35969d22398edea1d00da5210e20864e973a978e50276ab36a7347e943ca"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "finland": {
+  "fimea": {
+   "checkedAt": "2026-12-26T15:53:28.785Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled",
+    "schengen30",
+    "outside14",
+    "days30Over",
+    "days14Over",
+    "question:days30",
+    "question:days14",
+    "question:from",
+    "paper:prescription",
+    "paper:schengen"
+   ],
+   "sha256": [
+    "9bef1ccfbd0ca573a7b715abe25d85d0af17c715fde8dcc49a2bd6f4605dff0c",
+    "e98bd0842a3247b5185a0dc522f55261062e29cdbc60c55b84e727ded55221ec",
+    "b25f2b6d5f149fe90cd97d1d34ebd0f03196e55c8bffe138cb18736f80aa1a55",
+    "265306560546f3cee67d56c2686c26361b8e56e7ea0f61809eaf0c2eee5c3978"
+   ]
+  },
+  "customs": {
+   "checkedAt": "2026-12-26T15:53:29.657Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "ordinary",
+    "unsure",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:brand"
+   ],
+   "sha256": [
+    "ce07bfa3da2aca0cbaec0a30778e5208a842fd63a9c1ddfbfbb7bb735f225337",
+    "cf453da573571e41d51b3c2cd30e5c3280281a295f76070b079f49a1bae27cfe"
+   ]
+  },
+  "vapes": {
+   "checkedAt": "2026-12-26T15:53:30.730Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "d9af65e081e2acb112124863ffb6366bc1944c0fb08133811db7631b64bcd1e7"
+   ]
+  },
+  "snus": {
+   "checkedAt": "2026-12-26T15:53:31.666Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "snus",
+    "pouches"
+   ],
+   "sha256": [
+    "dca7b873f538e02e57b0da8d8ef5e8c9b86b0210019ddfd2b1b5edf109c43bfe",
+    "5621e5667cdc27ffa4ed205fed725d8f53c0f15491cb6eb846c2cf5ac7c7394a"
+   ]
+  },
+  "eufood": {
+   "checkedAt": "2026-12-26T15:53:31.827Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "meat"
+   ],
+   "sha256": [
+    "9b942da0777d2907eee699a440ff8c761bd0ecb05e5cab1d443e72aa4901405f",
+    "3eb81b75b199f5f98dba23f2810925ec8786d47f808fa7302f989901b03b01ec"
+   ]
+  },
+  "entry_dir": {
+   "checkedAt": "2026-12-26T16:11:27.532Z",
+   "same": true,
+   "pageDate": "2004-04-29",
+   "found": [
+    "entry:free_0",
+    "entry-part:free_0_stay",
+    "entry-part:free_1_stay"
+   ],
+   "sha256": [
+    "deb4f25f4847b1f4954876a524e069f60c9605e20710abb76f863511d278d075",
+    "573e345011828a4376a9489cae670f82ec21d961527d004535513a24e0e6c38d"
+   ]
+  },
+  "entry_eea": {
+   "checkedAt": "2026-12-26T16:11:27.674Z",
+   "same": true,
+   "pageDate": "2007-12-07",
+   "found": [
+    "entry:free_1"
+   ],
+   "sha256": [
+    "bef3e99a63657ef07a5809dc594413adf50780aa30bc178f75130b0b2f479d01"
+   ]
+  },
+  "entry_swiss": {
+   "checkedAt": "2026-12-26T16:11:27.822Z",
+   "same": true,
+   "pageDate": "2002-04-30",
+   "found": [
+    "entry:free_2",
+    "entry-part:free_2_stay"
+   ],
+   "sha256": [
+    "074736a35edbb3076b9948c69a589081fc475716f0e9c91a8d38263fe2273eab",
+    "f82b843f034d6152838c67f5ab71cb70efad1ff1c191a0058b228829a71b6b4f"
+   ]
+  },
+  "entry_eu_law": {
+   "checkedAt": "2026-12-26T16:11:27.973Z",
+   "same": true,
+   "pageDate": "2025-12-30",
+   "found": [
+    "entry:eu_visa_0",
+    "entry:eu_free_1",
+    "entry:eu_free_2",
+    "entry:eu_free_3",
+    "entry:eu_free_4",
+    "entry:eu_free_5",
+    "entry:eu_free_6",
+    "entry:eu_ask_7",
+    "entry-part:eu_eu_free_2_if",
+    "entry-part:eu_eu_free_3_if",
+    "entry-part:eu_eu_free_4_if",
+    "entry-part:eu_eu_free_5_if",
+    "entry-part:eu_eu_free_6_if"
+   ],
+   "sha256": [
+    "d0f81c2e68053649d5ceefc3daece512044e4ec592af5b11aa60bbc41ce9c905",
+    "829fc1dbccb4651870ec650ea557583bbbebf10133f7206adc59947fd344ed4d",
+    "eaf55cfbca8cf68e02fb2c28cb52838f1c1e8b0140e9dbeee940fdd9b839404e",
+    "6912914e6ff2af74d0aaf1a012cb836bb06379369da12fd5ad357693548d180f",
+    "99f95dff641bafce728dd2904120f18bdde5133324fe0404fe65d86d1ec10596",
+    "97c02203c3e708c381326b03ba2a9844d5508fca27fbf6eda54f3e60f899e81a",
+    "106b9bbaa4e742d7bf297e82ffa7545a578a310300e0b73514d6971d283d4f79"
+   ]
+  },
+  "entry_eu_code": {
+   "checkedAt": "2026-12-26T16:11:28.150Z",
+   "same": true,
+   "pageDate": "2024-06-28",
+   "found": [
+    "entry-part:eu_valid_0",
+    "entry-part:eu_valid_1",
+    "entry-part:eu_valid_2",
+    "entry-part:eu_window",
+    "entry-part:eu_time_0",
+    "entry-part:eu_time_1",
+    "entry-part:eu_time_2"
+   ],
+   "sha256": [
+    "149c1f9aee903f774369668ff0e22456237c7aa773752a797bc7fc2682102849",
+    "1612096b2a64d892ee81a8a437775fe8b2dc7c13c52b45420de80c3bc4d22305",
+    "dc173fc576a34c5443227af3197948121aa21d5011e464fa13b89501175e8f93",
+    "d26ddf65b3eeb27bccb981031ef6d624e53bc5e1be1a212105350acbc0e10c5b",
+    "c5b31c5396f69f91cc18c12cbe556f0a0e794959a006e2cfe95c3b186dc358de",
+    "7aea3df356b22d00a5ff43657574c9ff61335cfc6b5ea5be357d7cc6bb941dd0",
+    "a65d2b24381584e6f746eb83494828cb79e03c433d0ab69cd140375ccc6abb83"
+   ]
+  },
+  "entry_eu_etias": {
+   "checkedAt": "2026-12-26T16:11:28.403Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry-part:eu_planned"
+   ],
+   "sha256": [
+    "8ca671acbd90e40918ba35e17962de31e561011019eb0c3bce04d5ec2f56eb96"
+   ]
+  },
+  "entry_eu_vfs": {
+   "checkedAt": "2026-12-26T16:11:28.530Z",
+   "same": true,
+   "pageDate": "2026-02-20",
+   "found": [
+    "entry-part:eu_tip"
+   ],
+   "sha256": [
+    "4d6b24ece2e80730b8d6e48c1470bb5263e3fa566d1dad787f4ff3853e8a42c4"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "georgia": {
+  "customs": {
+   "checkedAt": "2026-12-26T15:53:38.332Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled",
+    "unnamed",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:brand",
+    "item:codeine",
+    "item:pseudoephedrine",
+    "item:methylphenidate",
+    "item:pregabalin",
+    "item:tramadol"
+   ],
+   "sha256": [
+    "485acd6705acba1e3f82a44baa0863233e889ad3abdd2c25dbe824be4df83a80",
+    "e665725eeffced74e80d22ca92460b779dd4d5074c402f08336a63261b47f29d",
+    "ad943c4d41b0f4c2d083fde2a595e64a203614789c0fcb7235dfd4bc09637f8b",
+    "c83b99e4b09ef7f098fae89ba0b3ac5c1718d7215e8f075f67a3c0f6445bd92e",
+    "d13e9e6812c662545f1a9b3c5745c8d98d79253ee325198d52fbb653e11cf868",
+    "340db19348a3cf1b01a3b67a557e14e2f14bf6a780c1ef61c23c61a5260ee8bb",
+    "0c9cf2d1d2bc72985ddf8e21c5fc28e65f740e1ea4173c92f14b41eb29f24082"
+   ]
+  },
+  "mfa": {
+   "checkedAt": "2026-12-26T13:39:36.961Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "transit",
+    "ordinary",
+    "packsOver",
+    "question:packs",
+    "paper:prescription",
+    "paper:doctor",
+    "paper:authority"
+   ],
+   "sha256": [
+    "6200bf178a11c403ca2d5cdc7ed32f158b753fd29e7c0ac56c82287af19cb026",
+    "aa8315f2f668bce4bdc6a1f6823e4915b12cfc2982dc2d2e234a1866c1a433d6",
+    "6bb808da39c19e30abc565d00aeb26b7be0932dae00d2a13a62bc4af4f6ca062",
+    "28fdac4a4f0df02cc75de85aa959aeaecf9fdb66958f96016d5a57658bd200a9",
+    "d2295ab44cf5235a38d180829c03e8c97e88a0a4aaae0132066034fc462ee9ac"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T15:54:08.443Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "cbd",
+    "arrests",
+    "apply:controlled"
+   ],
+   "sha256": [
+    "18b69fbb22bc67e5b6e8cf6fcfb59d4c8853a7f4552b19076d7a68a72bc08615",
+    "27c9a675226de110f9cf8453ce801e93f6b1a8fee918f22cad5128b0b5db280f",
+    "4bc71edd71787e78e8f541749a339fd07ed1356e4300d905ed0b47387b6266e1"
+   ]
+  },
+  "uksafety": {
+   "checkedAt": "2026-12-26T15:54:08.505Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "transitAsk"
+   ],
+   "sha256": [
+    "a60a0b073e3e0604d579dcd2cc72c757930d5a2e2bd46c31da935a9f9527e3a0"
+   ]
+  },
+  "allowance": {
+   "checkedAt": "2026-12-26T15:54:10.988Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "1569ec75801b7b764eb94be0fea69abf32c1483f0c9e3fe2049c16bbf13afb03"
+   ]
+  },
+  "entry_ordinance": {
+   "checkedAt": "2026-12-26T16:12:36.055Z",
+   "same": true,
+   "pageDate": "2017-01-26",
+   "found": [
+    "entry:free_0"
+   ],
+   "sha256": [
+    "f77fadbac82a4492de26974159227d2d19011c2f0145ec2089417e8e268c2327"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "iceland": {
+  "ima": {
+   "checkedAt": "2026-12-26T17:46:28.671Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled",
+    "ordinary",
+    "notSure",
+    "otherMedicine",
+    "days30Over",
+    "question:days30",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:brand",
+    "paper:proof",
+    "paper:schengen"
+   ],
+   "sha256": [
+    "182f4590ecf9859704a04c475ec4f89c5b7ee9fef0c434d4ef5bf558c2e4cab8",
+    "784ab0cf2f40e063a85c927d63a2ad1ff75de4d01c8ac37b4d9346b1182f26ce",
+    "5307baba4307151a96d19309a7dd0e76b3579c1724add4cbaf658f817c01031a",
+    "ce965ea22f683fa70b005b98239fe86778078c4cb3df040e78c62c134d4e67e7",
+    "b410c93c28a32a9935aaaf80203dfe938fc4bbd061fc85012de3980dea237059"
+   ]
+  },
+  "island": {
+   "checkedAt": "2026-12-26T17:46:29.382Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "patch",
+    "vape",
+    "pouches",
+    "snus",
+    "cbd",
+    "cbdMedicine",
+    "cbdCream",
+    "cbdAsk",
+    "knifeAsk",
+    "saddle",
+    "riding",
+    "knife",
+    "question:cbd",
+    "question:blade"
+   ],
+   "sha256": [
+    "a0f5a5d08003f9845977fd48b1196dca6f70b5a5618523129a1730f5e8f46fdb",
+    "a8c42b21031fdc1b0d03e42a38cd38cea441fc48943967afd535c91e4c776d17",
+    "140464fedc556a7c129cf7a8bb50bf7292071a8d003652f0aa09bb61a4f136c7",
+    "b7fde6d2f3304de32c85aef7808a523dca99c7b92d63f4e87050420ae2699e90",
+    "0971ce4f424c02717fcd2b3eb2e5c0433d667297f9830abf36978c69d1c262b2",
+    "cc828fa12eeee2add745b8708ca5bbf214579a57213afdda35537438ec0445f1",
+    "e8c6faf08de6412fe88dff728ba490cf3de69c336528355ea018a3736655b930",
+    "1636ba4a10285c8f0d7715ff5b004b960c3007a8f5c23e1623f64ef0ae3e193a",
+    "8cfa00a87596d33d28e9db28480e613f263ab85cccaa11aa3570e1b35d2e05b6",
+    "708152f6221c84db238cd80efcef05c3187f5d6b15ab44b2fbcf875e606ea765",
+    "6547dbf597d899da2c379a3c31b27a39352857677b052203f76b466546fb0bd2",
+    "bd10a3131ea1733d2f622c3f9a2153218eb14758334ec7dadf07c9e0fd2de422",
+    "ead846cd2271117b8f40ec09905903926c8bd1b619db13b05438cd55f095ac21"
+   ]
+  },
+  "mast": {
+   "checkedAt": "2026-12-26T17:46:29.571Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "fishing",
+    "meat",
+    "paper:disinfection"
+   ],
+   "sha256": [
+    "a5ac84aaa9f82d3efa63a781f7cc87d9152ef7360d993a74d321c52cc0d97493",
+    "4b05bf8913804942b2f0ee4e84e2820bb4bd14e8e16d0d943359b0dcc09ef4e3"
+   ]
+  },
+  "entry_dir": {
+   "checkedAt": "2026-12-26T17:46:29.970Z",
+   "same": true,
+   "pageDate": "2004-04-29",
+   "found": [
+    "entry:free_0",
+    "entry-part:free_0_stay"
+   ],
+   "sha256": [
+    "deb4f25f4847b1f4954876a524e069f60c9605e20710abb76f863511d278d075",
+    "573e345011828a4376a9489cae670f82ec21d961527d004535513a24e0e6c38d"
+   ]
+  },
+  "entry_eea": {
+   "checkedAt": "2026-12-26T17:46:30.113Z",
+   "same": true,
+   "pageDate": "2007-12-07",
+   "found": [
+    "entry:ask_1",
+    "entry-part:free_0_also"
+   ],
+   "sha256": [
+    "bef3e99a63657ef07a5809dc594413adf50780aa30bc178f75130b0b2f479d01"
+   ]
+  },
+  "entry_eu_law": {
+   "checkedAt": "2026-12-26T17:46:30.259Z",
+   "same": true,
+   "pageDate": "2025-12-30",
+   "found": [
+    "entry:eu_visa_0",
+    "entry:eu_free_1",
+    "entry:eu_free_2",
+    "entry:eu_free_3",
+    "entry:eu_free_4",
+    "entry:eu_free_5",
+    "entry:eu_free_6",
+    "entry:eu_ask_7",
+    "entry-part:eu_eu_free_2_if",
+    "entry-part:eu_eu_free_3_if",
+    "entry-part:eu_eu_free_4_if",
+    "entry-part:eu_eu_free_5_if",
+    "entry-part:eu_eu_free_6_if"
+   ],
+   "sha256": [
+    "d0f81c2e68053649d5ceefc3daece512044e4ec592af5b11aa60bbc41ce9c905",
+    "829fc1dbccb4651870ec650ea557583bbbebf10133f7206adc59947fd344ed4d",
+    "eaf55cfbca8cf68e02fb2c28cb52838f1c1e8b0140e9dbeee940fdd9b839404e",
+    "6912914e6ff2af74d0aaf1a012cb836bb06379369da12fd5ad357693548d180f",
+    "99f95dff641bafce728dd2904120f18bdde5133324fe0404fe65d86d1ec10596",
+    "97c02203c3e708c381326b03ba2a9844d5508fca27fbf6eda54f3e60f899e81a",
+    "106b9bbaa4e742d7bf297e82ffa7545a578a310300e0b73514d6971d283d4f79"
+   ]
+  },
+  "entry_eu_code": {
+   "checkedAt": "2026-12-26T17:46:30.418Z",
+   "same": true,
+   "pageDate": "2024-06-28",
+   "found": [
+    "entry-part:eu_valid_0",
+    "entry-part:eu_valid_1",
+    "entry-part:eu_valid_2",
+    "entry-part:eu_window",
+    "entry-part:eu_time_0",
+    "entry-part:eu_time_1",
+    "entry-part:eu_time_2"
+   ],
+   "sha256": [
+    "149c1f9aee903f774369668ff0e22456237c7aa773752a797bc7fc2682102849",
+    "1612096b2a64d892ee81a8a437775fe8b2dc7c13c52b45420de80c3bc4d22305",
+    "dc173fc576a34c5443227af3197948121aa21d5011e464fa13b89501175e8f93",
+    "d26ddf65b3eeb27bccb981031ef6d624e53bc5e1be1a212105350acbc0e10c5b",
+    "c5b31c5396f69f91cc18c12cbe556f0a0e794959a006e2cfe95c3b186dc358de",
+    "7aea3df356b22d00a5ff43657574c9ff61335cfc6b5ea5be357d7cc6bb941dd0",
+    "a65d2b24381584e6f746eb83494828cb79e03c433d0ab69cd140375ccc6abb83"
+   ]
+  },
+  "entry_eu_etias": {
+   "checkedAt": "2026-12-26T17:46:30.664Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry-part:eu_planned"
+   ],
+   "sha256": [
+    "8ca671acbd90e40918ba35e17962de31e561011019eb0c3bce04d5ec2f56eb96"
+   ]
+  },
+  "entry_eu_vfs": {
+   "checkedAt": "2026-12-26T17:46:31.098Z",
+   "same": true,
+   "pageDate": "2026-02-20",
+   "found": [
+    "entry-part:eu_tip"
+   ],
+   "sha256": [
+    "4d6b24ece2e80730b8d6e48c1470bb5263e3fa566d1dad787f4ff3853e8a42c4"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "ireland": {
+  "revenue": {
+   "checkedAt": "2026-12-26T13:35:03.393Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "sleeping",
+    "ordinary",
+    "notSure",
+    "otherMedicine",
+    "outside",
+    "question:from",
+    "question:fromSleep",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:brand",
+    "paper:certificate"
+   ],
+   "sha256": [
+    "0e7304ebefe89030a98b510c5949e545258f647cd3428fe9867fd382d2fec902",
+    "6a18275367a2d9056dedbf1f50185d0fd577add6122212cad48c3af277eb018c"
+   ]
+  },
+  "law": {
+   "checkedAt": "2026-12-26T13:35:03.546Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled"
+   ],
+   "sha256": [
+    "43494cfedc502465d2ff948e20df02e0b3b5c841b47526bc8c59782068077576"
+   ]
+  },
+  "list": {
+   "checkedAt": "2026-12-26T13:35:03.573Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
+  },
+  "tobacco": {
+   "checkedAt": "2026-12-26T13:35:03.735Z",
+   "same": true,
+   "pageDate": "2026-12-21",
+   "found": [
+    "snus"
+   ],
+   "sha256": [
+    "3bb9982e4861bca5be34a529f9f3cbc4e4799e7bf9ff5eed8072466f90b62024"
+   ]
+  },
+  "fsai": {
+   "checkedAt": "2026-12-26T13:35:04.731Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "cbd"
+   ],
+   "sha256": [
+    "8127009817aa11d4cd437128edf152b2975c3dcf54accf4b470a24a846e9fc62"
+   ]
+  },
+  "eufood": {
+   "checkedAt": "2026-12-26T13:35:04.990Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "meat"
+   ],
+   "sha256": [
+    "9b942da0777d2907eee699a440ff8c761bd0ecb05e5cab1d443e72aa4901405f",
+    "3eb81b75b199f5f98dba23f2810925ec8786d47f808fa7302f989901b03b01ec"
+   ]
+  },
+  "entry_order": {
+   "checkedAt": "2026-12-26T16:11:38.324Z",
+   "same": true,
+   "pageDate": "2014-10-17",
+   "found": [
+    "entry:free_0",
+    "entry:visa_1"
+   ],
+   "sha256": [
+    "ce9afb6be8142a4277e890be1dc486ac5372c41e3521bd65457eb5ada907ff4c"
+   ]
+  },
+  "entry_list": {
+   "checkedAt": "2026-12-26T16:11:38.337Z",
+   "same": true,
+   "pageDate": "2024-07-04",
+   "found": [
+    "entry-part:free_0_also"
+   ],
+   "sha256": [
+    "62f8409661a9d7883b2f9fa292adaeaa2d4bb9c251df71015570795ebd9c45b3"
+   ]
+  },
+  "entry_waiver": {
+   "checkedAt": "2026-12-26T16:11:38.358Z",
+   "same": true,
+   "pageDate": "2026-12-16",
+   "found": [
+    "entry-part:except_0"
+   ],
+   "sha256": [
+    "03a004707b9b67bf39b3755309fce6874183e040532cf9ebe623625768ece8ae"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "italy": {
+  "schengen": {
+   "checkedAt": "2026-12-26T15:54:13.334Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "paper:schengen"
+   ],
+   "sha256": [
+    "3fb55c31619e92372639e7a0d7293afb52c1cc584e0fba4c057f044ad3e21222"
+   ]
+  },
+  "charter": {
+   "checkedAt": "2026-12-26T15:54:13.789Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "ordinary",
+    "unsure",
+    "notSure",
+    "otherMedicine",
+    "question:pain",
+    "question:brand"
+   ],
+   "sha256": [
+    "642f6881960b712659827d3ff53e283d5e360c798bf57007f1619e1cd29ed144"
+   ]
+  },
+  "eufood": {
+   "checkedAt": "2026-12-26T15:54:13.977Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "meat"
+   ],
+   "sha256": [
+    "9b942da0777d2907eee699a440ff8c761bd0ecb05e5cab1d443e72aa4901405f",
+    "3eb81b75b199f5f98dba23f2810925ec8786d47f808fa7302f989901b03b01ec"
+   ]
+  },
+  "decree": {
+   "checkedAt": "2026-12-26T15:54:22.249Z",
+   "same": true,
+   "pageDate": "2007-11-29",
+   "found": [
+    "controlled",
+    "lisdex",
+    "question:sleep",
+    "question:cold",
+    "paper:decree"
+   ],
+   "sha256": [
+    "15d57697d27f2e1cd928c0a776cb39e02e9640b0542f7f80c79090900862019d",
+    "b13c3536d79011e85e896dbcd10bdb5d73913cef10d120404718589699e4dcae"
+   ]
+  },
+  "entry_dir": {
+   "checkedAt": "2026-12-26T16:11:38.670Z",
+   "same": true,
+   "pageDate": "2004-04-29",
+   "found": [
+    "entry:free_0",
+    "entry-part:free_0_stay",
+    "entry-part:free_1_stay"
+   ],
+   "sha256": [
+    "deb4f25f4847b1f4954876a524e069f60c9605e20710abb76f863511d278d075",
+    "573e345011828a4376a9489cae670f82ec21d961527d004535513a24e0e6c38d"
+   ]
+  },
+  "entry_eea": {
+   "checkedAt": "2026-12-26T16:11:38.816Z",
+   "same": true,
+   "pageDate": "2007-12-07",
+   "found": [
+    "entry:free_1"
+   ],
+   "sha256": [
+    "bef3e99a63657ef07a5809dc594413adf50780aa30bc178f75130b0b2f479d01"
+   ]
+  },
+  "entry_swiss": {
+   "checkedAt": "2026-12-26T16:11:38.929Z",
+   "same": true,
+   "pageDate": "2002-04-30",
+   "found": [
+    "entry:free_2",
+    "entry-part:free_2_stay"
+   ],
+   "sha256": [
+    "074736a35edbb3076b9948c69a589081fc475716f0e9c91a8d38263fe2273eab",
+    "f82b843f034d6152838c67f5ab71cb70efad1ff1c191a0058b228829a71b6b4f"
+   ]
+  },
+  "entry_eu_law": {
+   "checkedAt": "2026-12-26T16:11:39.082Z",
+   "same": true,
+   "pageDate": "2025-12-30",
+   "found": [
+    "entry:eu_visa_0",
+    "entry:eu_free_1",
+    "entry:eu_free_2",
+    "entry:eu_free_3",
+    "entry:eu_free_4",
+    "entry:eu_free_5",
+    "entry:eu_free_6",
+    "entry:eu_ask_7",
+    "entry-part:eu_eu_free_2_if",
+    "entry-part:eu_eu_free_3_if",
+    "entry-part:eu_eu_free_4_if",
+    "entry-part:eu_eu_free_5_if",
+    "entry-part:eu_eu_free_6_if"
+   ],
+   "sha256": [
+    "d0f81c2e68053649d5ceefc3daece512044e4ec592af5b11aa60bbc41ce9c905",
+    "829fc1dbccb4651870ec650ea557583bbbebf10133f7206adc59947fd344ed4d",
+    "eaf55cfbca8cf68e02fb2c28cb52838f1c1e8b0140e9dbeee940fdd9b839404e",
+    "6912914e6ff2af74d0aaf1a012cb836bb06379369da12fd5ad357693548d180f",
+    "99f95dff641bafce728dd2904120f18bdde5133324fe0404fe65d86d1ec10596",
+    "97c02203c3e708c381326b03ba2a9844d5508fca27fbf6eda54f3e60f899e81a",
+    "106b9bbaa4e742d7bf297e82ffa7545a578a310300e0b73514d6971d283d4f79"
+   ]
+  },
+  "entry_eu_code": {
+   "checkedAt": "2026-12-26T16:11:39.250Z",
+   "same": true,
+   "pageDate": "2024-06-28",
+   "found": [
+    "entry-part:eu_valid_0",
+    "entry-part:eu_valid_1",
+    "entry-part:eu_valid_2",
+    "entry-part:eu_window",
+    "entry-part:eu_time_0",
+    "entry-part:eu_time_1",
+    "entry-part:eu_time_2"
+   ],
+   "sha256": [
+    "149c1f9aee903f774369668ff0e22456237c7aa773752a797bc7fc2682102849",
+    "1612096b2a64d892ee81a8a437775fe8b2dc7c13c52b45420de80c3bc4d22305",
+    "dc173fc576a34c5443227af3197948121aa21d5011e464fa13b89501175e8f93",
+    "d26ddf65b3eeb27bccb981031ef6d624e53bc5e1be1a212105350acbc0e10c5b",
+    "c5b31c5396f69f91cc18c12cbe556f0a0e794959a006e2cfe95c3b186dc358de",
+    "7aea3df356b22d00a5ff43657574c9ff61335cfc6b5ea5be357d7cc6bb941dd0",
+    "a65d2b24381584e6f746eb83494828cb79e03c433d0ab69cd140375ccc6abb83"
+   ]
+  },
+  "entry_eu_etias": {
+   "checkedAt": "2026-12-26T16:11:39.311Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry-part:eu_planned"
+   ],
+   "sha256": [
+    "8ca671acbd90e40918ba35e17962de31e561011019eb0c3bce04d5ec2f56eb96"
+   ]
+  },
+  "entry_eu_vfs": {
+   "checkedAt": "2026-12-26T16:11:39.419Z",
+   "same": true,
+   "pageDate": "2026-02-20",
+   "found": [
+    "entry-part:eu_tip"
+   ],
+   "sha256": [
+    "4d6b24ece2e80730b8d6e48c1470bb5263e3fa566d1dad787f4ff3853e8a42c4"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "poland": {
+  "customs": {
+   "checkedAt": "2026-12-26T15:49:06.313Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled",
+    "ordinary",
+    "unsure",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:brand",
+    "paper:each",
+    "paper:days"
+   ],
+   "sha256": [
+    "07ec00999eb2f046129560da0afec4cd12aa192ed3243c3f444faff1e206c9c5",
+    "7c0990cc045d69f31609fa1ab78e72b73108eb338dad8c79932a45d676a93604",
+    "0bd0cee0e3375861bec6aed637cada95865964ea7ffa1b3d77274a9b778a822b",
+    "efdf305132056f49e78896da56ee76abbde272c819ed82d8819e3b6db2bd4887",
+    "f86af2cd7549cbe0124e65004f3a0eb43a3b4eab144be19ac5fc34630d59fc2c"
+   ]
+  },
+  "schengen": {
+   "checkedAt": "2026-12-26T15:49:07.381Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
+  },
+  "eufood": {
+   "checkedAt": "2026-12-26T15:49:07.566Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "meat"
+   ],
+   "sha256": [
+    "9b942da0777d2907eee699a440ff8c761bd0ecb05e5cab1d443e72aa4901405f",
+    "3eb81b75b199f5f98dba23f2810925ec8786d47f808fa7302f989901b03b01ec"
+   ]
+  },
+  "excise": {
+   "checkedAt": "2026-12-26T15:49:09.181Z",
+   "same": true,
+   "pageDate": "2026-03-12",
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "632f7ebc1bbbdf93b94b6bdb781823a2cd5a4eea11de21606ebd5600b8d675ce"
+   ]
+  },
+  "entry_dir": {
+   "checkedAt": "2026-12-26T16:11:54.622Z",
+   "same": true,
+   "pageDate": "2004-04-29",
+   "found": [
+    "entry:free_0",
+    "entry-part:free_0_stay",
+    "entry-part:free_1_stay"
+   ],
+   "sha256": [
+    "deb4f25f4847b1f4954876a524e069f60c9605e20710abb76f863511d278d075",
+    "573e345011828a4376a9489cae670f82ec21d961527d004535513a24e0e6c38d"
+   ]
+  },
+  "entry_eea": {
+   "checkedAt": "2026-12-26T16:11:54.733Z",
+   "same": true,
+   "pageDate": "2007-12-07",
+   "found": [
+    "entry:free_1"
+   ],
+   "sha256": [
+    "bef3e99a63657ef07a5809dc594413adf50780aa30bc178f75130b0b2f479d01"
+   ]
+  },
+  "entry_swiss": {
+   "checkedAt": "2026-12-26T16:11:54.889Z",
+   "same": true,
+   "pageDate": "2002-04-30",
+   "found": [
+    "entry:free_2",
+    "entry-part:free_2_stay"
+   ],
+   "sha256": [
+    "074736a35edbb3076b9948c69a589081fc475716f0e9c91a8d38263fe2273eab",
+    "f82b843f034d6152838c67f5ab71cb70efad1ff1c191a0058b228829a71b6b4f"
+   ]
+  },
+  "entry_eu_law": {
+   "checkedAt": "2026-12-26T16:11:55.004Z",
+   "same": true,
+   "pageDate": "2025-12-30",
+   "found": [
+    "entry:eu_visa_0",
+    "entry:eu_free_1",
+    "entry:eu_free_2",
+    "entry:eu_free_3",
+    "entry:eu_free_4",
+    "entry:eu_free_5",
+    "entry:eu_free_6",
+    "entry:eu_ask_7",
+    "entry-part:eu_eu_free_2_if",
+    "entry-part:eu_eu_free_3_if",
+    "entry-part:eu_eu_free_4_if",
+    "entry-part:eu_eu_free_5_if",
+    "entry-part:eu_eu_free_6_if"
+   ],
+   "sha256": [
+    "d0f81c2e68053649d5ceefc3daece512044e4ec592af5b11aa60bbc41ce9c905",
+    "829fc1dbccb4651870ec650ea557583bbbebf10133f7206adc59947fd344ed4d",
+    "eaf55cfbca8cf68e02fb2c28cb52838f1c1e8b0140e9dbeee940fdd9b839404e",
+    "6912914e6ff2af74d0aaf1a012cb836bb06379369da12fd5ad357693548d180f",
+    "99f95dff641bafce728dd2904120f18bdde5133324fe0404fe65d86d1ec10596",
+    "97c02203c3e708c381326b03ba2a9844d5508fca27fbf6eda54f3e60f899e81a",
+    "106b9bbaa4e742d7bf297e82ffa7545a578a310300e0b73514d6971d283d4f79"
+   ]
+  },
+  "entry_eu_code": {
+   "checkedAt": "2026-12-26T16:11:55.180Z",
+   "same": true,
+   "pageDate": "2024-06-28",
+   "found": [
+    "entry-part:eu_valid_0",
+    "entry-part:eu_valid_1",
+    "entry-part:eu_valid_2",
+    "entry-part:eu_window",
+    "entry-part:eu_time_0",
+    "entry-part:eu_time_1",
+    "entry-part:eu_time_2"
+   ],
+   "sha256": [
+    "149c1f9aee903f774369668ff0e22456237c7aa773752a797bc7fc2682102849",
+    "1612096b2a64d892ee81a8a437775fe8b2dc7c13c52b45420de80c3bc4d22305",
+    "dc173fc576a34c5443227af3197948121aa21d5011e464fa13b89501175e8f93",
+    "d26ddf65b3eeb27bccb981031ef6d624e53bc5e1be1a212105350acbc0e10c5b",
+    "c5b31c5396f69f91cc18c12cbe556f0a0e794959a006e2cfe95c3b186dc358de",
+    "7aea3df356b22d00a5ff43657574c9ff61335cfc6b5ea5be357d7cc6bb941dd0",
+    "a65d2b24381584e6f746eb83494828cb79e03c433d0ab69cd140375ccc6abb83"
+   ]
+  },
+  "entry_eu_etias": {
+   "checkedAt": "2026-12-26T16:11:55.234Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry-part:eu_planned"
+   ],
+   "sha256": [
+    "8ca671acbd90e40918ba35e17962de31e561011019eb0c3bce04d5ec2f56eb96"
+   ]
+  },
+  "entry_eu_vfs": {
+   "checkedAt": "2026-12-26T16:11:55.353Z",
+   "same": true,
+   "pageDate": "2026-02-20",
+   "found": [
+    "entry-part:eu_tip"
+   ],
+   "sha256": [
+    "4d6b24ece2e80730b8d6e48c1470bb5263e3fa566d1dad787f4ff3853e8a42c4"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "qatar": {
+  "guide": {
+   "checkedAt": "2026-12-26T13:35:47.897Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "narcotic",
+    "psychotropic",
+    "days10Over",
+    "days60Over",
+    "question:days10",
+    "question:days60",
+    "item:codeine",
+    "item:amphetamine",
+    "item:methylphenidate",
+    "item:zolpidem",
+    "item:pregabalin",
+    "item:tramadol",
+    "paper:prescription",
+    "paper:report",
+    "paper:attestation",
+    "paper:undertaking"
+   ],
+   "sha256": [
+    "3038455bdcac8a3c42e59ecd0a313621111c8e56a1a4e64e8bc971ef8dcaccf8",
+    "62d7e980b9100e2347fe7664d1e2fd9294b2ee2f4ace8a436210512177872afe",
+    "875a69ccf1cdd041fd244a25141184dcaccbe435738593f2ae54297e65f76b7c",
+    "1daf0304a8840f2623c0bcc9ade67b89f2dde4be742dff3d2f9876b192ba53f6",
+    "ba3a8500901c801abdd31064d3f062141df2efd95f1dce4bf18ee174d3b775bd",
+    "d13e9e6812c662545f1a9b3c5745c8d98d79253ee325198d52fbb653e11cf868",
+    "c4f3d06b71848616338b188a745bf295cb02f21820a56a0eae95e18de18dc579",
+    "340db19348a3cf1b01a3b67a557e14e2f14bf6a780c1ef61c23c61a5260ee8bb",
+    "0c9cf2d1d2bc72985ddf8e21c5fc28e65f740e1ea4173c92f14b41eb29f24082",
+    "577aaca89f9050aea0b5df67fa8200b999ee372f0585ac080d5f069c2edd46eb",
+    "52cd1e9d828a423f220fddb1a69cafa049736986562dd0b91c0298ce32d8dcf4",
+    "9110e1131cc23c8f87259b72d4ddc8356f8e9153c17a109ed3a201a7e508371c",
+    "57c1ea94c0c6a8302008eea2de99950947589da217a68bcfec50c1f523b51a3b"
+   ]
+  },
+  "cms": {
+   "checkedAt": "2026-12-26T13:35:48.808Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "apply:narcotic",
+    "apply:psychotropic"
+   ],
+   "sha256": [
+    "b052d7be8b00829ea103f74e885a8cf107ea397351a39d7070ce2a4c4b27e4cd"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T13:35:48.947Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "8d1e90040f761892c60c868e7bddf9c4df226f6ed6a7f2af11233710a36f44d6",
+    "3d43ff6a032b0f9ce00a315421c09d4752924464455d8f66cd20aa482142671e"
+   ]
+  },
+  "uksafety": {
+   "checkedAt": "2026-12-26T13:35:48.995Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "unnamed",
+    "transit",
+    "notSure",
+    "otherMedicine",
+    "arrests",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet"
+   ],
+   "sha256": [
+    "77c16402af56a44f37f853b2cfb56e54aca48f1916eede77dd888d2557b27e21",
+    "2cdec3ebed09d34700219643cba92c50052eee3a8c7f123e5402e25ace7f1135",
+    "28a538a8646c895b161637b5ffd66a0d8726f7820d6e0a275d322857c9cce84e"
+   ]
+  },
+  "entry_hayya": {
+   "checkedAt": "2026-12-26T16:11:56.366Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:free_0"
+   ],
+   "sha256": [
+    "ad64e1d399ad12ee7d0368c1ff33ebe62a1e88e40d714ae29697cc0d9806bda8"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "saudi_arabia": {
+  "sfda": {
+   "checkedAt": "2026-12-26T13:36:04.567Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled",
+    "apply:controlled"
+   ],
+   "sha256": [
+    "ac1e40100402f3d91d55d8ccd804115a312edfeefb8590f06250b4fda042f45f",
+    "808b9f940b57ef039c8110808a11d32e8a0950596996055da9dcf44078e68f35"
+   ]
+  },
+  "pilgrims": {
+   "checkedAt": "2026-12-26T13:36:05.512Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "paper:prescription",
+    "paper:passport"
+   ],
+   "sha256": [
+    "d9c1bcaf2a086e5e97509336ea139846de3afce8c31dd15da7800c0fab79be34",
+    "22934eba5b91e7986fb4d79794c3741b8ea7b8590b543e875c0b884445f2ddb0"
+   ]
+  },
+  "list": {
+   "checkedAt": "2026-12-26T13:36:06.582Z",
+   "same": true,
+   "pageDate": "2026-09-04",
+   "found": [
+    "cbd",
+    "lowCodeine",
+    "question:codeine"
+   ],
+   "sha256": [
+    "84c66f0ed4a3b6e329c5833ce5791e5a1db6227893925f12eb9b988f9627ff11",
+    "1017c7a0eba657579926794470eb028761a70f4eb321fac5f416e84ab66b3a72"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T13:36:06.685Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "alcohol"
+   ],
+   "sha256": [
+    "63008f33f915b85b38e43fb569782750bf7c4cf9691e7471f092a664fd66612f"
+   ]
+  },
+  "ukhealth": {
+   "checkedAt": "2026-12-26T13:36:06.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "unnamed",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet"
+   ],
+   "sha256": [
+    "6411401f5dda1f2bdac749d2e432229ab49f54ba3db302ec14cfa6253dfb7b56"
+   ]
+  },
+  "uksafety": {
+   "checkedAt": "2026-12-26T13:36:06.878Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "arrests"
+   ],
+   "sha256": [
+    "28575b1651c0b1a52652438e595885c5187cfda927dceb2ff5c44e2326c642e5"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "switzerland": {
+  "customs": {
+   "checkedAt": "2026-12-26T17:47:10.348Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled"
+   ],
+   "sha256": [
+    "e1650a15812c18f784d5546087340aaf0c96a187b82c94314988ade5c39bb37a"
+   ]
+  },
+  "swissmedic": {
+   "checkedAt": "2026-12-26T17:47:10.638Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "ordinary",
+    "notSure",
+    "days30Over",
+    "question:days30",
+    "question:month",
+    "paper:certificate",
+    "paper:box"
+   ],
+   "sha256": [
+    "29642d8650b361055610e3d78fa9cb275220ba291bc84cd4f6331119882f695b",
+    "4f533cbd3371aee96b8bcd20ddd4415fe7bd6d3686ee52922cb39e3d1bbf99ce",
+    "2e72a283e36c9841ddd57697088e3a0089cdce15e9dfd2f6da3a4b98d5e44b9d",
+    "a06083b768b206a4e1c9a9cd01db93f328151ea6c2c9f822d7aded59a21b6a14",
+    "838f4b2381ff7cd02abf0799dba17faa83f7bbc2894cde65f881f35db49f9a56",
+    "e07c269a93c1c88f39bd26876eb66972eee1922d80bb43a9f585320531b66a8f"
+   ]
+  },
+  "food": {
+   "checkedAt": "2026-12-26T17:47:10.713Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "meat",
+    "foodstuffs"
+   ],
+   "sha256": [
+    "81e0d741b295115d3a6c314477f39e60f40140821dbc6cc31ecf3e4f40083d33",
+    "eeb2e99ef6fbb0816acce8a222945be691cc9115d4a2c717fc2ee656c35dc681"
+   ]
+  },
+  "brochure": {
+   "checkedAt": "2026-12-26T17:47:11.280Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "fc6ab65d219de9347ae605e3471610614b1c49981ddf52c4d872b564d3c22ada"
+   ]
+  },
+  "bans": {
+   "checkedAt": "2026-12-26T17:47:11.354Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "radar"
+   ],
+   "sha256": [
+    "eac02b281391bda6d0a40b997f494e7be1b0d12ea9bd7aea605f9359e9a04ef3"
+   ]
+  },
+  "vat": {
+   "checkedAt": "2026-12-26T17:47:11.497Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "goods",
+    "goodsFree",
+    "goodsAsk",
+    "question:worth"
+   ],
+   "sha256": [
+    "0a68944511e4c1e090f7900f355c071ea2551b63ff26cca16b149ad8445a91f6",
+    "cb0c460bfad52c77a5315af1346721d0021b56e8e75f7c359c347831b0371da7",
+    "7395f5d637f579d662b66583e37a79c20f8b5b1fd1dd8aefb14b43f593d48231"
+   ]
+  },
+  "entry_free": {
+   "checkedAt": "2026-12-26T17:47:11.860Z",
+   "same": true,
+   "pageDate": "2002-04-30",
+   "found": [
+    "entry:free_0",
+    "entry:ask_1",
+    "entry-part:free_0_stay"
+   ],
+   "sha256": [
+    "074736a35edbb3076b9948c69a589081fc475716f0e9c91a8d38263fe2273eab",
+    "f82b843f034d6152838c67f5ab71cb70efad1ff1c191a0058b228829a71b6b4f"
+   ]
+  },
+  "entry_eu_law": {
+   "checkedAt": "2026-12-26T17:47:12.087Z",
+   "same": true,
+   "pageDate": "2025-12-30",
+   "found": [
+    "entry:eu_visa_0",
+    "entry:eu_free_1",
+    "entry:eu_free_2",
+    "entry:eu_free_3",
+    "entry:eu_free_4",
+    "entry:eu_free_5",
+    "entry:eu_free_6",
+    "entry:eu_ask_7",
+    "entry-part:eu_eu_free_2_if",
+    "entry-part:eu_eu_free_3_if",
+    "entry-part:eu_eu_free_4_if",
+    "entry-part:eu_eu_free_5_if",
+    "entry-part:eu_eu_free_6_if"
+   ],
+   "sha256": [
+    "d0f81c2e68053649d5ceefc3daece512044e4ec592af5b11aa60bbc41ce9c905",
+    "829fc1dbccb4651870ec650ea557583bbbebf10133f7206adc59947fd344ed4d",
+    "eaf55cfbca8cf68e02fb2c28cb52838f1c1e8b0140e9dbeee940fdd9b839404e",
+    "6912914e6ff2af74d0aaf1a012cb836bb06379369da12fd5ad357693548d180f",
+    "99f95dff641bafce728dd2904120f18bdde5133324fe0404fe65d86d1ec10596",
+    "97c02203c3e708c381326b03ba2a9844d5508fca27fbf6eda54f3e60f899e81a",
+    "106b9bbaa4e742d7bf297e82ffa7545a578a310300e0b73514d6971d283d4f79"
+   ]
+  },
+  "entry_eu_code": {
+   "checkedAt": "2026-12-26T17:47:12.260Z",
+   "same": true,
+   "pageDate": "2024-06-28",
+   "found": [
+    "entry-part:eu_valid_0",
+    "entry-part:eu_valid_1",
+    "entry-part:eu_valid_2",
+    "entry-part:eu_window",
+    "entry-part:eu_time_0",
+    "entry-part:eu_time_1",
+    "entry-part:eu_time_2"
+   ],
+   "sha256": [
+    "149c1f9aee903f774369668ff0e22456237c7aa773752a797bc7fc2682102849",
+    "1612096b2a64d892ee81a8a437775fe8b2dc7c13c52b45420de80c3bc4d22305",
+    "dc173fc576a34c5443227af3197948121aa21d5011e464fa13b89501175e8f93",
+    "d26ddf65b3eeb27bccb981031ef6d624e53bc5e1be1a212105350acbc0e10c5b",
+    "c5b31c5396f69f91cc18c12cbe556f0a0e794959a006e2cfe95c3b186dc358de",
+    "7aea3df356b22d00a5ff43657574c9ff61335cfc6b5ea5be357d7cc6bb941dd0",
+    "a65d2b24381584e6f746eb83494828cb79e03c433d0ab69cd140375ccc6abb83"
+   ]
+  },
+  "entry_eu_etias": {
+   "checkedAt": "2026-12-26T17:47:12.322Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry-part:eu_planned"
+   ],
+   "sha256": [
+    "8ca671acbd90e40918ba35e17962de31e561011019eb0c3bce04d5ec2f56eb96"
+   ]
+  },
+  "entry_eu_vfs": {
+   "checkedAt": "2026-12-26T17:47:12.408Z",
+   "same": true,
+   "pageDate": "2026-02-20",
+   "found": [
+    "entry-part:eu_tip"
+   ],
+   "sha256": [
+    "4d6b24ece2e80730b8d6e48c1470bb5263e3fa566d1dad787f4ff3853e8a42c4"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "turkiye": {
+  "mfa": {
+   "checkedAt": "2026-12-26T15:54:46.251Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "medicine",
+    "meat",
+    "paper:document"
+   ],
+   "sha256": [
+    "799faca456249ed37211366a1806f166fc53323b222c9b37f137cfdb57a749d8",
+    "8895b975a5c5870c82a182ed58465ddbc92f1479c4340a95e5114f5c66554745",
+    "6165c8e0ee66925053766f6656c6b84be340730baafd0798a7a6b58fb498307f"
+   ]
+  },
+  "ukhealth": {
+   "checkedAt": "2026-12-26T15:54:46.310Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled",
+    "notSure",
+    "otherMedicine",
+    "question:pain",
+    "question:brand"
+   ],
+   "sha256": [
+    "985688f8275d6d54af3ab820c448ea08da2508d40fca7911b63b4fa8d8332a83"
+   ]
+  },
+  "uksafety": {
+   "checkedAt": "2026-12-26T15:54:46.369Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "transit"
+   ],
+   "sha256": [
+    "29383f84c6814c5a4b3a51b57e8ad55ee8692890764b7cd6eceb8cbb0045f20e"
+   ]
+  },
+  "vapes": {
+   "checkedAt": "2026-12-26T15:54:48.130Z",
+   "same": true,
+   "pageDate": "2020-03-31",
+   "found": [
+    "vape",
+    "vapeTransit"
+   ],
+   "sha256": [
+    "a2d1c977b69af1e3e9ee6a5efe029fe30338343f829ff113e20ba3b4e29540c6",
+    "93cc8c8f8da55ae59ea71a88d6353cf2d5da8464ea4e3978be07edd20a73b4d6"
+   ]
+  },
+  "vapesChange": {
+   "checkedAt": "2026-12-26T15:54:49.703Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
+  },
+  "entry_mfa": {
+   "checkedAt": "2026-12-26T16:12:09.473Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:free_0:AD",
+    "entry:free_0:AE",
+    "entry:free_0:AL",
+    "entry:free_0:AR",
+    "entry:free_0:AT",
+    "entry:free_0:AU",
+    "entry:free_0:AZ",
+    "entry:free_0:BA",
+    "entry:free_0:BE",
+    "entry:free_0:BG",
+    "entry:free_0:BH",
+    "entry:free_0:BO",
+    "entry:free_0:BR",
+    "entry:free_0:BZ",
+    "entry:free_0:CA",
+    "entry:free_0:CH",
+    "entry:free_0:CL",
+    "entry:free_0:CN",
+    "entry:free_0:CO",
+    "entry:free_0:CZ",
+    "entry:free_0:DE",
+    "entry:free_0:DK",
+    "entry:free_0:EC",
+    "entry:free_0:EE",
+    "entry:free_0:ES",
+    "entry:free_0:FI",
+    "entry:free_0:FR",
+    "entry:free_0:GB",
+    "entry:free_0:GE",
+    "entry:free_0:GR",
+    "entry:free_0:GT",
+    "entry:free_0:HN",
+    "entry:free_0:HR",
+    "entry:free_0:HU",
+    "entry:free_0:IE",
+    "entry:free_0:IL",
+    "entry:free_0:IR",
+    "entry:free_0:IS",
+    "entry:free_0:IT",
+    "entry:free_0:JO",
+    "entry:free_0:JP",
+    "entry:free_0:KG",
+    "entry:free_0:KR",
+    "entry:free_0:KW",
+    "entry:free_0:KZ",
+    "entry:free_0:LB",
+    "entry:free_0:LI",
+    "entry:free_0:LT",
+    "entry:free_0:LU",
+    "entry:free_0:LV",
+    "entry:free_0:MA",
+    "entry:free_0:MC",
+    "entry:free_0:MD",
+    "entry:free_0:MK",
+    "entry:free_0:MT",
+    "entry:free_0:MY",
+    "entry:free_0:NI",
+    "entry:free_0:NL",
+    "entry:free_0:NO",
+    "entry:free_0:NZ",
+    "entry:free_0:OM",
+    "entry:free_0:PA",
+    "entry:free_0:PE",
+    "entry:free_0:PL",
+    "entry:free_0:PT",
+    "entry:free_0:PY",
+    "entry:free_0:QA",
+    "entry:free_0:RO",
+    "entry:free_0:RS",
+    "entry:free_0:SA",
+    "entry:free_0:SC",
+    "entry:free_0:SE",
+    "entry:free_0:SG",
+    "entry:free_0:SI",
+    "entry:free_0:SK",
+    "entry:free_0:SM",
+    "entry:free_0:SV",
+    "entry:free_0:TN",
+    "entry:free_0:TT",
+    "entry:free_0:UA",
+    "entry:free_0:US",
+    "entry:free_0:UY",
+    "entry:free_0:UZ",
+    "entry:free_0:VA",
+    "entry:free_0:VE",
+    "entry:free_0:XK",
+    "entry:free_1:BN",
+    "entry:free_1:BY",
+    "entry:free_1:CR",
+    "entry:free_1:ID",
+    "entry:free_1:MN",
+    "entry:free_1:MO",
+    "entry:free_1:TH",
+    "entry:free_2:RU",
+    "entry:free_3:HK",
+    "entry:visa_4:AG",
+    "entry:visa_4:AM",
+    "entry:visa_4:BB",
+    "entry:visa_4:BS",
+    "entry:visa_4:CY",
+    "entry:visa_4:DO",
+    "entry:visa_4:EG",
+    "entry:visa_4:FJ",
+    "entry:visa_4:GD",
+    "entry:visa_4:JM",
+    "entry:visa_4:LC",
+    "entry:visa_4:MU",
+    "entry:visa_4:MV",
+    "entry:visa_4:MX",
+    "entry:visa_4:NA",
+    "entry:visa_4:SR",
+    "entry:visa_4:TL",
+    "entry:visa_4:VC",
+    "entry:visa_4:VN",
+    "entry:visa_4:ZA",
+    "entry:visa_5:AF",
+    "entry:visa_5:BD",
+    "entry:visa_5:BT",
+    "entry:visa_5:CV",
+    "entry:visa_5:GQ",
+    "entry:visa_5:IN",
+    "entry:visa_5:LK",
+    "entry:visa_5:NP",
+    "entry:visa_5:PH",
+    "entry:visa_5:PK",
+    "entry:visa_5:PS",
+    "entry:visa_5:SB",
+    "entry:visa_5:SN",
+    "entry:visa_5:TW",
+    "entry:visa_5:VU",
+    "entry:visa_5:YE",
+    "entry:visa_6:DZ",
+    "entry:visa_6:IQ",
+    "entry:visa_6:LY",
+    "entry:visa_7:ME",
+    "entry:visa_8:AO",
+    "entry:visa_8:BF",
+    "entry:visa_8:BI",
+    "entry:visa_8:BJ",
+    "entry:visa_8:BW",
+    "entry:visa_8:CD",
+    "entry:visa_8:CF",
+    "entry:visa_8:CG",
+    "entry:visa_8:CI",
+    "entry:visa_8:CM",
+    "entry:visa_8:CU",
+    "entry:visa_8:DJ",
+    "entry:visa_8:DM",
+    "entry:visa_8:ER",
+    "entry:visa_8:ET",
+    "entry:visa_8:FM",
+    "entry:visa_8:GA",
+    "entry:visa_8:GH",
+    "entry:visa_8:GM",
+    "entry:visa_8:GN",
+    "entry:visa_8:GW",
+    "entry:visa_8:GY",
+    "entry:visa_8:HT",
+    "entry:visa_8:KE",
+    "entry:visa_8:KH",
+    "entry:visa_8:KI",
+    "entry:visa_8:KM",
+    "entry:visa_8:KN",
+    "entry:visa_8:KP",
+    "entry:visa_8:LA",
+    "entry:visa_8:LR",
+    "entry:visa_8:LS",
+    "entry:visa_8:MG",
+    "entry:visa_8:MH",
+    "entry:visa_8:ML",
+    "entry:visa_8:MM",
+    "entry:visa_8:MR",
+    "entry:visa_8:MW",
+    "entry:visa_8:MZ",
+    "entry:visa_8:NE",
+    "entry:visa_8:NG",
+    "entry:visa_8:NR",
+    "entry:visa_8:PG",
+    "entry:visa_8:PW",
+    "entry:visa_8:RW",
+    "entry:visa_8:SD",
+    "entry:visa_8:SL",
+    "entry:visa_8:SO",
+    "entry:visa_8:SS",
+    "entry:visa_8:ST",
+    "entry:visa_8:SY",
+    "entry:visa_8:SZ",
+    "entry:visa_8:TD",
+    "entry:visa_8:TG",
+    "entry:visa_8:TJ",
+    "entry:visa_8:TM",
+    "entry:visa_8:TO",
+    "entry:visa_8:TV",
+    "entry:visa_8:TZ",
+    "entry:visa_8:UG",
+    "entry:visa_8:WS",
+    "entry:visa_8:ZM",
+    "entry:visa_8:ZW",
+    "entry-part:valid_0"
+   ],
+   "sha256": [
+    "6fbdcce0ec459aa0bc07b3a7d39fab10f95efd97c7e831cffafc423937a477ec",
+    "e56bd15fde39342882d3d7afaf53e098b6e925632147acd5a8ae79ef4df9680c",
+    "36ce159aa1c985891fe6633b83f98f79593a17909b11c09ebb9c65f8ba99eb24",
+    "2d880636dac9223689fcb372e14fb51e286108548bd4ba15ca7a07cf08d9bdad",
+    "233773197623e6caab6622a0d61dc6a2b85289b79586f4b08cee1f7916b3ad65",
+    "ea45d37e5b9c0e8fd68854cd70fb78f6c7743f4d680ec59a5c5bd966e9cc2410",
+    "64c23236def71d39b484ce8ebdb0ff797f53661991b4bd4afd8f322ea292088b",
+    "e806534c50f9515d23dd828923aca2089d159abcd23656ceaf60fff9efb1f28c",
+    "01f37c5414f1ed85749513c4710588d57421db1f389c017c37ff28e19a6a3288",
+    "eb7ae4315b8e63f6c4420ce6934abbe48f039c1b947b9c9279e950f0fe57343c",
+    "f3877f141f8e5c23816c7ba4c0312d944c6917df6f32e836968320392d3a25bf",
+    "3e55fea8f205c6cc4e9afd3fa521b07ca4595e60c5d27a6f858af10ebb84f5d2",
+    "53ccef5e6696f32e1c02d3edc9bd2f32b8bae46db677b0d8069f269919f38d60",
+    "86333b2df66839486d3dbd86b4cc404fa049931ba1deee5e070914ce0db5d0c0",
+    "dfc990a0a5cd22c855e21c7f0bf0cb6667ef69f723520a88860188cc72a962ef",
+    "10e3b87442cbab47d449bb81df2cf005ffc8547ee6328de35e2366e1d8e65fdc",
+    "bf5e520c09f61a99d2980751a02bf3220442eca21b21923d1c7921f5384df265",
+    "6ccd3819bef927cf8d9b1d91dc280f6dc5d2c774550d6d089650639c6fdafdf2",
+    "fcb49a446d0d17abbf9bd506bb1d3fa51a01289639bddfc6f8e79908a93f0805",
+    "b9c2a99ca2cb9fbfe71d8a38f4aec982f93d3332737aab90b18f8e0a6a0cda22",
+    "c1c1618c04d9ae96e8a35111ab306b78355531803b4831b4bf4809663c0230a4",
+    "0f9b7d05a0b23bf11d43acabeae36dd6d5fe55780e25fa0a26867668c617f90c",
+    "3e5bd773d78f1fd8461f6c690c36f94c22072e55416537093d81b64c9d1573bd",
+    "1aa0cf2d7b751d9f44567b2a406690ab83588c335edfcd9b539b225e18ca8b5c",
+    "3453f917366e2f91bf0575804c51f03bd403df76b7366b10695d5ed771d197e0",
+    "e3eeefacead5bb1d0d5f50e2ffa5ad57021f0ec9ff45f6cc257bda99f3de15c7",
+    "8d8957e23abb57b2fda70f7ef5b170196bf8d4ca428103348c98d934d801ebae",
+    "ea3fc8205449e0c3a5ac2489024f2073d6c4f099a819e2d30f19f804798ce92a",
+    "a63d0823a733970bd5935604cf7f31bf2681f6e8c80963ce3085b4a9cc7d51bf",
+    "f58e0d8c15b477043a903fb5e3d5d9d90961cbdeb077ceb5c61ff75e37237209",
+    "cd75452ceacc2c97065614bca923070cba96b4695692e5fca8ef7b3ae5e396fc",
+    "50ada5098477962165fce474c10014f1a148253f3e601604a5f2c3e524a1bd6a",
+    "507ccec6696ee052780ee570487ccf1c862d5978d5320ff1c08dd148d61a9fe9",
+    "acceaaddbd4e00c07008cff81e940f821c38adad09bda6a36f69a100cb6eab60",
+    "41595f3f22dc3635ef519ee02b9e02ec24f043ae953d6008f88a57a45f78b72b",
+    "41879a44963c45d84f0a03291b1465149df37bde5b94b83d4610ab791090fd07",
+    "919eee512a2e3fababad28cb272f456baa32cb5f88182ce05838ab6709c51022",
+    "278ddd89f8806bb2066a71f553e4d5b62137bd451e77a6b611c702e3584394df",
+    "dfe814ae80cc43899772b4f6c6755f56bbf548171358838a8ceee5ad57a6cfbf",
+    "84683ff4144f9adbb5ac5f61dc441dc50020cc5308dd09f58bcafde170085b8b",
+    "f1f9599aa33fe1986e39f65df8b65cdd2da80c4be9c9ee1441af8e62033e4b7a",
+    "055cb5f85a53a7f1012a91bee90d90d81183b054b83809bb113c69ee42493132",
+    "feab868458777cecc0320a0a424bca5a5fd382637dab1bc989f62a58ca518a7a",
+    "ad4eabbda3fdd0b8fe318de62fdcfcdb28575fa817bb0cdb0daf33012b38093c",
+    "ff04c06e7f11f3b29ce58cba32d28f635e555a0ad2729e0b89d0eaea39d47298",
+    "6ce5fbbef7731646cc3944e7d9d024128ed684800d689bb1bf36439c7e78b3ac",
+    "a91cd147e774dfde5530a096d97133652e60c5d4ac080dcb4b00ed50daa2c52e",
+    "468ab1c16536af1e088a346d5b58ae80ce5dbe7a7c25a81608b1892ec25ed434",
+    "de63d6e2285189722b0e86010df3a139b6551a73f03b0308a93536ea67fdcb51",
+    "1312d491c037255e57f7746ca0646735120ad9ab8ba3f67f512830ec26ac126e",
+    "50886bcf1af58976a02cba1ac6e45c969866cb0549d1ffd756f4533f8d3336e7",
+    "cdd3c2c19284ea1eb02514826fa2d4fa81911fe188976ba08eb4ef077ae9543b",
+    "71f6940593d6fba8a6f70804ff736bd041bc0adf10e15f299c64f8c9858e21f4",
+    "71d0a9bd4f854e48badb29d4741857b58a71887804b384f8c5ba4044009fac8d",
+    "4c316639d8bccf4c31f47b7a2bd1efc53c3f67c11259b8e9a67e7183521e52f1",
+    "1a30e904ac1c52cf3643682ad2eb80531e58c8210abef2dc0448eaf1a24649d0",
+    "ea2f73e9734f98befe0e712edb5549d9caf0b0c3c0ac5f28fd4d43be229fde1a",
+    "bee6300588e28e50608b11d1a8ba02a9eb1851a4e3a4534166f3ec7f977fa6f1",
+    "dc8aefa8fa3fc341e7c38e28533433a78835b66c76f0e81c46cff25103280814",
+    "f3294039949fa018337530c7902c43854d85e01d1a7f233127aebfa9dfe10e49",
+    "04b93c7dac6169efbbd4d5d15e76dc8f49cf8d9deeb851917d07f3127502178c",
+    "bfeef469c4d81790e0ef97124bfc82664d416abb4404a692d19054fd32387b7d",
+    "2eeb9dafbac6f541b89684ebb391136d900710df9c431e5ff95b206b9a37e9df",
+    "0c5999632fec2d4e6c137afc3c1640a731c82f18f18eceb67ea0948acae68831",
+    "90c0b2c3be7e094506619113f1c53a173fcd4b30ec0c03f9b54b6dcf15b036a6",
+    "396e4894a930b8553c6fd8e12b42ad63981bdf5045d6aae5b69b88b95a643bf7",
+    "8a915e50e4ea8bf33fa7640ecc2e11c5e96052b4a17ee81e2d214c5ffe3bc5d3",
+    "f6a8e69578f9e2cd82bfe48b29001c7966674bf245a049220cb3090dabdc7686",
+    "6c04da52487df75c599aaff40b901160e07b1f41261557fa300f8f9b81e31e0e",
+    "6be1444992bb5b8e47d3327b656ef16896694072760b99a961b1ff4508073baf",
+    "e40fdc028d5f5106a26dbee84a3e38fb861bb8cd95964ab621a2a6374734426b",
+    "18e622fb3366298f26039f9a5d2a29261c39a6282ea6c0469ffcc76f09ca2dbb",
+    "bdb012c5c73ce48d4ff3872562528f8631075935253465801215d56e6f695d5f",
+    "9d434c34ed462811817cd881d328c85ecf1896c8adaf8bbeb62bf1f899e9b168",
+    "54d085d7e2ffb48641c776c5823c7ce41c085b4666055493efdd47110a331ea1",
+    "e4c8970a16b0419fad0acc50ef9a41e0d78dd10b45c72fb33ecc88e9b8348514",
+    "5247958b8d3c8dc5fc0f541b0b7c10a1d8d8ef5f1bdb11e55d17db773204e683",
+    "7158af610665fa7a04960d87345be63911c9bf75eddad7e2c4982ebc116d37a2",
+    "65a2f648e15e496816984d0016b1f059bb31b7a8266345372b7da69ac0c511ea",
+    "a8c05752fd4bdbff7dac06c77e3a65f2940fe61c94b41820c3077421c1a21a30",
+    "ff3eff996fb1c3c104df0fd96c545683c699a38c88565480c311eb569dcc0236",
+    "120794228aa7e217bcb4df5e50871bf926ec950f686531eaff0882a7fc814f96",
+    "e1ddd6d5e830e3eead4cb0e0c0f571b44c50096a8f21cc94db9e285f19239f79",
+    "f562969f4be8fb26a2e4783d70b786aac626ad4ae84703d173c5a76818beb73f",
+    "5fcc03070448d77d78546229532485cfd6b7d2214bec4dc179afd90389e6583b",
+    "f6cf079998a3e37117bc6d9e4f2771701fe58973fa7bc7f48e3de826d349c24a",
+    "9f21c2456f9716e40eac71f086387311299a4bba44f2429e9459b93e2d23a66c",
+    "905a8261caad5ff4d9d70147785de3338f77ced337c27063c7e4a65fc5613d21",
+    "0d8ea687ea926f9f90673d6858f6e4b85fe067ba4aec0d620af0b11fd91b68f0",
+    "eef5fe9b23fbf473c821903edad305a88c48d434f21a201d295573112e2aa61f",
+    "23bbf3251cadb60d7e241834f4f9932197d48988826e43afa6c0b3c6dc499169",
+    "fde8154da3be73fadb5da59999146fc73d0e2d8478a1e852c1db028257c7d15f",
+    "9d4ba89e97dc0fb1747f92b779834784c868ad010888f21117fc11d91ddf04bf",
+    "603261c299af54f449de98053b8174504e5e7e435ea3d276993184446f8d3c74",
+    "3a51831e98ebcd51280bf4f7e88b07eb60f16da71cd21f2165bd8f230295360e",
+    "0e81ef6956bb8f9da8f7db510f9f443405d90f757f7f1a39f084da033f304b7f",
+    "3b0bdd59e66f395c983d0c8fcd613e9c37017302b900346d10bac54c662c9825",
+    "666d340475ef967396a8f11373d1ed783e61b8744bee008c3f047df067684890",
+    "ae81b201fe8ac8ae76c42e3a9a5e229bca4ea802dc5d1181bb209b6b8136dfe3",
+    "57e45f4f588c290778548535d03632511e205d9b5f88be6a5571c5a9289140a8"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "united_kingdom": {
+  "medicine": {
+   "checkedAt": "2026-12-27T11:09:54.029Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled",
+    "ordinary",
+    "notSure",
+    "otherMedicine",
+    "months3Over",
+    "question:months3",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet",
+    "paper:letter"
+   ],
+   "sha256": [
+    "36e809a98f38f43d3740dfa241dfdaf8a46d1b4f7f01024f01712f3a0e0582f9",
+    "c4e0421cfa57aa9c3cfa3ae776ad82bad3ad1f74de35f0b31f08272d42f9c710",
+    "75d8358ef70170cdb945f5bb853f9db16ab113a8fd89e2a0d2b0bd79adc71a26",
+    "62c808523f8b1dd7368236bb330088db0041efe9e1df937d4bb439a1370ae58f",
+    "a3828cb5caa05da4b0960342f190aceb7b4fdc3bf284189e047542c9cbcc752a"
+   ]
+  },
+  "list": {
+   "checkedAt": "2026-12-27T11:09:54.097Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
+  },
+  "goods": {
+   "checkedAt": "2026-12-27T11:09:54.150Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "305708001453180c53819c0e5ab533f24749417b3b2a1fa5c9592d85d88cec8d"
+   ]
+  },
+  "food": {
+   "checkedAt": "2026-12-27T11:09:54.233Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "meat"
+   ],
+   "sha256": [
+    "9a140f4e73e828b8289b25485ee8eb46e1741cdad40c034af6c2a2f5d6e1875d"
+   ]
+  },
+  "entry_visa": {
+   "checkedAt": "2026-12-27T11:09:54.325Z",
+   "same": true,
+   "pageDate": "2026-12-10",
+   "found": [
+    "entry:visa_0",
+    "entry-part:online_2_if",
+    "entry-part:online_3_if"
+   ],
+   "sha256": [
+    "65560e38ca3c6d7d7b414546960361a7f907b98eed91628af744a81123936838",
+    "cef3735a7652ca0b9807ef336344dc2e1608c018885a73412f9ea71222b5c8db",
+    "296296b19878cbad0d3bfe8acff564254fb9bd607f13a27c98800117b04d8d25"
+   ]
+  },
+  "entry_eta": {
+   "checkedAt": "2026-12-27T11:09:54.411Z",
+   "same": true,
+   "pageDate": "2026-12-10",
+   "found": [
+    "entry:online_1",
+    "entry:online_2",
+    "entry:online_3",
+    "entry:online_4",
+    "entry-part:online_4_if"
+   ],
+   "sha256": [
+    "34514406a9951aeefbbffe82dd9f82d29ac44fa3e7922b687c1f3c78f0024164",
+    "254d66444f293f9ae6037f372190c3d8058d003602023fe75b0ac4f6a0227806"
+   ]
+  },
+  "entry_noeta": {
+   "checkedAt": "2026-12-27T11:09:54.420Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:free_5",
+    "entry-part:except_0"
+   ],
+   "sha256": [
+    "1adc2ec0352631d45de56dbe9f34a75c398bea1575201b12fb14c2427a54920c",
+    "f9bff91a89c37d24fdaca5c27fb9943dc4b32bee1e2446ec7f3ca256d96b35ad"
+   ]
+  },
+  "entry_stay": {
+   "checkedAt": "2026-12-27T11:09:54.476Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry-part:valid_0",
+    "entry-part:online_1_stay",
+    "entry-part:online_2_stay",
+    "entry-part:online_3_stay",
+    "entry-part:online_4_stay"
+   ],
+   "sha256": [
+    "3e1f75bfbccce1732bafced99eb7302a1118d160164fb826d45148c4ddac66f9",
+    "49a11f518d28b4e72227e9b691ccf43471b067d51afb22f86ad95d6f705a8b5d"
+   ]
+  },
+  "entry_apply": {
+   "checkedAt": "2026-12-27T11:09:54.485Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry-part:window"
+   ],
+   "sha256": [
+    "a7ff4073aa38e05dc3f2c6cc42baf18682f9d96a8ce2661ecf0b66bcd6e2e5ae"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-27T11:09:53.965Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "vapeduty": {
+   "checkedAt": "2026-12-27T11:09:54.192Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:vape2026"
+   ],
+   "sha256": [
+    "a755d5af95ae962f2fa8aaaac86743d8bf6b17a9350180a7abf431032ab94a5b",
+    "7f3516125bbe6a8e189db819f30be9dc4723002584dd22f0941806519ecb6c79"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "united_states": {
+  "cbp": {
+   "checkedAt": "2026-12-26T15:54:59.812Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "ordinary",
+    "meat",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:brand",
+    "paper:note",
+    "paper:container"
+   ],
+   "sha256": [
+    "c4b9554399b02d399e605ea3ba6a85d3fc67a053f07d1ada54cb5c1b1dc4be61",
+    "a9786d3c3f4ce1150d35db1bdd1517e69279de99032b9713d85b2cc33804ae42",
+    "aa22788a6d249f51583f5bc44324ab084a818f4fb6e071597346f848a0c1e2a0",
+    "4d795c1b29bd1162f4f9bd9cde6f0b86c4b5bf4f98cd6e027b0b5e729e081303",
+    "e82d9b5622dae4736c570f17c5ead3b8749458b6d1e6ceba0924aa93b7bdda6e"
+   ]
+  },
+  "dea": {
+   "checkedAt": "2026-12-26T15:55:00.160Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled"
+   ],
+   "sha256": [
+    "66e995cf0e393fc740a63b0cf7659cba2c638ef3f65f2c55f02fa473cdea785c",
+    "5132304d31f2e258a44d05705d59a23ba7878ea704d203cffe21c75914e0547e"
+   ]
+  },
+  "fda": {
+   "checkedAt": "2026-12-26T15:49:14.233Z",
+   "same": true,
+   "pageDate": "",
+   "found": []
+  },
+  "food": {
+   "checkedAt": "2026-12-26T15:55:00.199Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "declare",
+    "question:sandwich"
+   ],
+   "sha256": [
+    "99f0f6841fbd41185819124661097b85a2c4f81239c09f4ffb104060fb38e5e7"
+   ]
+  },
+  "dairy": {
+   "checkedAt": "2026-12-26T15:55:00.323Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "cheese",
+    "milk",
+    "eggs",
+    "question:cheese"
+   ],
+   "sha256": [
+    "c6110ec2584b02cef64739b0a7725561b46fbc6f82c5faa5aa395e0d0677f9c1",
+    "d92873a57eafc24698919b103b5d60e86a04f8c79554fbaac29b40a9164a4d09",
+    "a3302d0b9266eb37d12796f2ad9a280a1bf480edd659b73893d38c23d9d667cc",
+    "a7884012d7ce4500fe8f588b9759d42274f1298f606363d70fdd417e853ac5fa",
+    "9b7fb78e0db97e132616b41fb7ae25664b40b7acfc0bae793f6f064ff2518f4a"
+   ]
+  },
+  "fresh": {
+   "checkedAt": "2026-12-26T15:55:00.356Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "fruit"
+   ],
+   "sha256": [
+    "79d159ebee8bcb92bd9c57d779be4e2465ce34bfadb426d5627eafbcc7fda020",
+    "ffed95cb654338a55450eed2feb1b7ac4f48f2c9f34d9c395cece94816218dd4"
+   ]
+  },
+  "fdaguide": {
+   "checkedAt": "2026-12-26T15:55:00.550Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "917d3d4305422ce9bb9ba2152e0dbf4aef1a49a591cada791c534b0e052da1cf"
+   ]
+  },
+  "entry_dhs": {
+   "checkedAt": "2026-12-26T16:12:19.597Z",
+   "same": true,
+   "pageDate": "2026-10-28",
+   "found": [
+    "entry:online_0",
+    "entry:online_1",
+    "entry:online_2",
+    "entry-part:online_0_also",
+    "entry-part:online_1_if",
+    "entry-part:online_2_if"
+   ],
+   "sha256": [
+    "3c74181cf8305db1a874c714e2cea7c304f1c63863e67fd75bfb395197777991",
+    "ee65d658a1fbad42c2a5fef0b39464ae771ad829c86256afcdee78ed1ec7b848",
+    "aefd265e46c36fd66a63240bbebd870380d6f388786dc7c359a16da55c1acbd6",
+    "3d52d335c0608b1236f1fc339bd3bcff885919f5adb44bd8b22f51895dfe579b"
+   ]
+  },
+  "entry_usagov": {
+   "checkedAt": "2026-12-26T16:12:19.752Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:visa_6",
+    "entry-part:ask_4_also",
+    "entry-part:ask_5_also"
+   ],
+   "sha256": [
+    "b6cb68a864564feb8d69a6425a0e2040afdadd11e07232876892c4b2fe4da5a4",
+    "2cf8650d8408d4214b40c2dc9e1d558c45904b4528aff04ffafc0a3a78b1cc20"
+   ]
+  },
+  "entry_proclamation": {
+   "checkedAt": "2026-12-26T16:12:20.093Z",
+   "same": true,
+   "pageDate": "2025-12-19",
+   "found": [
+    "entry:ask_4",
+    "entry:ask_5"
+   ],
+   "sha256": [
+    "be8eb6af4e15d8f0c99993ef0455d59bce4b89648f05e04e9be6efb1ff47d68f",
+    "aa3d3f7d8dcb33dcea67674c07556157f3a43bdbddebbf6f91b65cbc4e4ef369"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "entry_cfr212": {
+   "checkedAt": "2026-12-26T12:00:00.000Z",
+   "same": true,
+   "pageDate": "2026-12-01",
+   "found": [
+    "entry:free_3"
+   ],
+   "sha256": [
+    "e50fe30adfba9b8b33678ca06545a04cafa72bfae64a4bc042b1e43f9862da6d"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "egypt": {
+  "ukfo": {
+   "checkedAt": "2026-12-26T15:53:25.944Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled",
+    "ordinary",
+    "arrests",
+    "paper:letter"
+   ],
+   "sha256": [
+    "886a25498e6c4f151ecec5eed17cf049abcaa9ce34f504df50777f18953dab8a",
+    "4ea55c1271e2e1b8d6d014e94d5759935a8e24747b9c842fe494eb88108d9558",
+    "fcabab31533d8c50b0905090ae37f0022fc6ca86d5b09aa766f93d8cceeb95ed",
+    "693fcab3275f857b3bd1b761e0e3a8ae61e015b3a39b8b5bc4c358d3ef6f7d1e"
+   ]
+  },
+  "ukdrone": {
+   "checkedAt": "2026-12-26T15:53:25.993Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "drone",
+    "drugs"
+   ],
+   "sha256": [
+    "6da6127d81edc20d5220e377f43b59e82a7d07319a9b0f2502ca8483a6b91021",
+    "34635f6d1b202ace4261ab10974361a79934776c8558273672812ce113f56988",
+    "0da26a58cd940f6863e6623685e6b7bc2fe954069f9e08b2a1b012fa9bc1e5ba"
+   ]
+  },
+  "tourism": {
+   "checkedAt": "2026-12-26T15:53:26.090Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "paper:declare"
+   ],
+   "sha256": [
+    "6e24943fa47ffe8fc1bf2d3c068ddf32332ee870da33073ce0d1e97fb0bf2e4a"
+   ]
+  },
+  "ukentry": {
+   "checkedAt": "2026-12-26T15:53:26.146Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "cashUnder",
+    "cashPoundsOver",
+    "cashForeign",
+    "cashForeignOver",
+    "cashAsk",
+    "radio",
+    "electronics",
+    "question:cash"
+   ],
+   "sha256": [
+    "ed83492b822b1739a7afefbfbc977d2b045402960b634488724c9c8584e180c8",
+    "8e63114e59c34ea460674b2916ed206ca87491242e6d11aebcadf527561dd5d1",
+    "302b0ee6b0e47c0104bb20d0aa4be2ecd82035f667e9dce523042c4ac10f0edf",
+    "a120c4dfb31f94c28a3c2f3d7bf8dd2e99ec4d88c587d23f7632f9fb3c7ecfc2"
+   ]
+  },
+  "canada": {
+   "checkedAt": "2026-12-26T15:53:27.766Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "binoculars"
+   ],
+   "sha256": [
+    "a33f9d70582e583fbcbd4c454e9c12377a6609938c86c51c49115b024b3b536f",
+    "a2cabf65f1b44f2e27e67039359db3a64e3165e4d884a6a16e3c3b513e3d003d"
+   ]
+  },
+  "entry_evisa": {
+   "checkedAt": "2026-12-26T16:11:27.130Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:visa_0",
+    "entry-part:valid_0"
+   ],
+   "sha256": [
+    "830eb07b5becbcd59555431694555ee26aad5e6e17c406718c915469da44b912",
+    "4897668d3f469feb78a72a2b4e88eeb7da68db47cf13bcd31b2bda998f342f2a"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "ethiopia": {
+  "ukfo": {
+   "checkedAt": "2026-12-26T13:41:47.365Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "approval",
+    "ivory"
+   ],
+   "sha256": [
+    "0202c6f668a09f6fa50b6835f06363e55a15cbd4c214f098dd1d5f7d5d714aaf",
+    "e6f57433c958e333c5a539fdf105d5d7475ea9dd32052bf1061fe7685aec3fbb",
+    "e6f16407bd7806463ec915220afce27e18c00d2f16f8bcbe7a99e9b0dc0c37cc",
+    "382ead57042d140bf6d95ec4bfea8e20382ca36332636502c28384c6ae03664e"
+   ]
+  },
+  "form": {
+   "checkedAt": "2026-12-26T13:41:48.070Z",
+   "same": true,
+   "pageDate": "2025-03-03",
+   "found": [
+    "controlled",
+    "maybe",
+    "notSure",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet",
+    "question:adhd",
+    "question:brand",
+    "question:rx",
+    "paper:certificate",
+    "paper:doctor",
+    "paper:prescription",
+    "paper:report"
+   ],
+   "sha256": [
+    "13b29869408c36f538def8ce153b1a9e596aa6873f9f8315b53cf2a0964224d8",
+    "ff0176659ef83d2579a6003812170e632b55ead0138b6b1f67dd462ec77dcd86",
+    "1b696a566ab35f448535dc5d2e005abbfa7463988f2ab58ca2a46474b50c5080",
+    "d948cc9bbd30c59bc67ad3ef9af75d356c06f58fd15a8783a90a0cadb7423eb2",
+    "9612300fe171ce91109247b43a0b7e60e0e9ebc0eb8740c44f353df3082ef728",
+    "b40189ae58b1e32888400b51cdc2b33ff86e8da433d8ff83fef70ba00b8a8f3d"
+   ]
+  },
+  "bank": {
+   "checkedAt": "2026-12-26T13:41:51.499Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "birrOk",
+    "birrMiddle",
+    "birrOver",
+    "fxOk",
+    "fxOver",
+    "cashAsk",
+    "question:cash"
+   ],
+   "sha256": [
+    "657ef8e87446737242f4d39de1e4916877a7fc3032fb5ecd3c0f5b2d0c854092",
+    "6cc9f147e347a347be36836c68ec250db476082c2cf116063066f578ac167790",
+    "29baa942b5889c01abbabebd542a005e925c93c159d47e54352f2483292f6d25"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "ghana": {
+  "customs": {
+   "checkedAt": "2026-12-26T13:34:17.949Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "maybe",
+    "ordinary",
+    "paper:label"
+   ],
+   "sha256": [
+    "3f999b00543cb300196a9b6488b6628d21efe0f8260297aa078aee1f75ee1bcc",
+    "095fa0841bff91b4b0b5a007de4748688baf8600e8100377214632df514227ff",
+    "5b4d3068dbd10d46babddc21711da5dc75b380c97abed94a20774038d8ddfcde"
+   ]
+  },
+  "form": {
+   "checkedAt": "2026-12-26T13:34:18.504Z",
+   "same": true,
+   "pageDate": "2016-11-29",
+   "found": [
+    "controlled",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:brand",
+    "paper:certificate",
+    "paper:doctor",
+    "paper:prescription"
+   ],
+   "sha256": [
+    "13b29869408c36f538def8ce153b1a9e596aa6873f9f8315b53cf2a0964224d8",
+    "71028edbc1abb367b9fc6187f1c6ca325319d35d90c2870ec50f86b4a0fc17d8",
+    "9612300fe171ce91109247b43a0b7e60e0e9ebc0eb8740c44f353df3082ef728",
+    "932770a578bced6a5645d0560da62a3f0d6618e307af051a13b183f848d6f04a"
+   ]
+  },
+  "fda": {
+   "checkedAt": "2026-12-26T13:34:19.127Z",
+   "same": true,
+   "pageDate": "2025-02-26",
+   "found": [
+    "tramadol"
+   ],
+   "sha256": [
+    "3c205f700f16044e67ea6c6b5d2372b1d7ac0cde861008cdf67dd32b71df0e36"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T13:34:19.297Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "airport"
+   ],
+   "sha256": [
+    "edca6b430046c28c42a88e1000ba17dc386879f8b291fee94616f34067f497d3"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "kenya": {
+  "nema": {
+   "checkedAt": "2026-12-26T15:48:42.996Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "plastic",
+    "dutyfree",
+    "zip",
+    "arrests"
+   ],
+   "sha256": [
+    "470d6677db9d5a51d54b2fc0c75a9490ca625a69d8e665f5fbc86be73a432093",
+    "eb4f0e3a63fdc8bbc0bb7f379e156cc717d11d903179c62265b0311127aebf71",
+    "27695b170d37033a03d006d704258cdf63f4e4260b413d916b28c26ef1a8db02",
+    "ae3564d65ea56441c5dfddea7972b7e22f0a88c50fb5552dff2b44c4d46ea7f6"
+   ]
+  },
+  "form": {
+   "checkedAt": "2026-12-26T15:48:43.900Z",
+   "same": true,
+   "pageDate": "2024-03-18",
+   "found": [
+    "controlled",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "paper:prescription"
+   ],
+   "sha256": [
+    "932770a578bced6a5645d0560da62a3f0d6618e307af051a13b183f848d6f04a",
+    "9612300fe171ce91109247b43a0b7e60e0e9ebc0eb8740c44f353df3082ef728"
+   ]
+  },
+  "customs": {
+   "checkedAt": "2026-12-26T15:48:47.141Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "maybe"
+   ],
+   "sha256": [
+    "e1d5eb3e8a7f979f6b32feb5fb981034dfdeedfbcc9beb14fbf5dc3778445c0c",
+    "4ce30c91fc4f9301c389f01dc1e6444a66b2684101fd72d0367b45ba6a64f456"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T15:48:47.215Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "drone",
+    "apply:drone"
+   ],
+   "sha256": [
+    "bd37b711eab1bcf0263fa5d858edf9311cd92ab5efe7a9b4b91978fe65024e5d",
+    "5c7fa7a3f5caa7c35335745d98246641521fe497b8d81e0beb1b9a690ad43d1b"
+   ]
+  },
+  "canada": {
+   "checkedAt": "2026-12-26T15:48:48.790Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "189f3e8184874ddbda3061cc228dd98b7939323a074c9fa14e7770743264a007"
+   ]
+  },
+  "entry_eta": {
+   "checkedAt": "2026-12-26T16:11:41.283Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:free_0",
+    "entry:free_1",
+    "entry:free_2",
+    "entry:online_3",
+    "entry-part:before_0"
+   ],
+   "sha256": [
+    "dd40c1d660b47aa6ec56e3773c45691dd204952a249d3335156d93c53fdc546e",
+    "4dbb7f8576a913fea9d3061fd645ea848f74cd607dabbe2f4a9653cad80d15a5",
+    "dd87bbba16d7761701e6bdbac0c1c15fc1e11ec32832b3f10e6936dfe130525c",
+    "ff3ec0eaa9b34c15c17e91558b4461c58b19e6c489b4f809e93cf7da361281c3",
+    "d3cecb0f07b8bf584c371e41047d6211e06d9a6c6058f2cd7e28c0330e727f37"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "mauritius": {
+  "tobacco": {
+   "checkedAt": "2026-12-26T13:35:33.527Z",
+   "same": true,
+   "pageDate": "2022-06-10",
+   "found": [
+    "nicotine",
+    "vape"
+   ],
+   "sha256": [
+    "4e125e01d311ba710a29a77e7ffac3bd884aeb4e90f864bfbc6926ec4e1546f5",
+    "56a7c98fec2d8fb93ba00da092a3213bc5901bb036b718728d14392d10f0b699",
+    "8beb244a1606a8747135cba9b72829ad90b378c0df252e39c3165e21c1a6dfe5",
+    "4d9248d43154f25bdbc865af495fa3425e3c719ebe3b4218fbeb464b72f25a70"
+   ]
+  },
+  "customs": {
+   "checkedAt": "2026-12-26T13:35:36.787Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "psychotropic",
+    "maybe",
+    "paper:prescription"
+   ],
+   "sha256": [
+    "945f8bddfb75cd13e03e2c29f30be4be36563ecd3a9b0d3e18e476d201b433bb",
+    "55dc2669fb396c5deff7b198f4d4f194a7557d7b126c2f86842f48c880d8617a",
+    "c2b44af14eb98391d73d1e09ca5de998c08019c2be2f96f69a5af850e8a53915"
+   ]
+  },
+  "ukhealth": {
+   "checkedAt": "2026-12-26T13:35:36.972Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "strong",
+    "ordinary",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:brand"
+   ],
+   "sha256": [
+    "09be6c766de00b3460b7a06fc03ea8d471bc8463733203349eeaf23fc4cd77f8",
+    "6764fcee1008158022dbc63db10d17494220e4ed457e5a60b439cd3837c279f9"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T13:35:37.024Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "papers",
+    "airport"
+   ],
+   "sha256": [
+    "4a943d9726a7a2a5987daeea05595ea50b0d400effec490062a84b64770449b8",
+    "edca6b430046c28c42a88e1000ba17dc386879f8b291fee94616f34067f497d3"
+   ]
+  },
+  "entry_pio": {
+   "checkedAt": "2026-12-26T16:11:49.587Z",
+   "same": true,
+   "pageDate": "2025-09-02",
+   "found": [
+    "entry:free_0",
+    "entry:visa_1",
+    "entry:visa_2",
+    "entry:visa_3"
+   ],
+   "sha256": [
+    "5a6755ec3e7860f59d9e7da5164800cf51d39dba8e152f52a18c722d5ced582d",
+    "24b18d8cb4ea4cb1acd8c7d86c9952dad8d56aa2e90a08faafd9fd6b6c079419",
+    "116fcf80cda1e908cdc2fdf67514a16fa73497749e15c85a5c277526f660abde",
+    "6d30ff8f93ec99515cc1e8a1b690adfe3e963f3fbeb6baf551df793d3e3de7d6"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "morocco": {
+  "form": {
+   "checkedAt": "2026-12-26T13:35:37.603Z",
+   "same": true,
+   "pageDate": "2026-08-10",
+   "found": [
+    "controlled",
+    "maybe",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "paper:certificate",
+    "paper:doctor",
+    "paper:prescription",
+    "paper:request",
+    "paper:release"
+   ],
+   "sha256": [
+    "13b29869408c36f538def8ce153b1a9e596aa6873f9f8315b53cf2a0964224d8",
+    "71028edbc1abb367b9fc6187f1c6ca325319d35d90c2870ec50f86b4a0fc17d8",
+    "9612300fe171ce91109247b43a0b7e60e0e9ebc0eb8740c44f353df3082ef728",
+    "3468e628348b69de61aa1837d485d9c464e171553285717eca02a73c39231988",
+    "f6a6ef89f41980e2e7b5784b1f0242e48d4e3f5bb063360ea8ecb46cd610af88"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T13:35:37.670Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "airport",
+    "drone"
+   ],
+   "sha256": [
+    "ab30e687e614cea563d972c08b573bb711ab8dc3d18dfc51dde70c97ab37865d",
+    "336f53870fa66f30537d13cf9a740297c6b5c0223c06a8e2b86396734dbcbf7c",
+    "97bc1912effdf85bb6d47e33d1c81a2c05cd8b8d4e208722f2e58687c30fba13"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "rwanda": {
+  "visit": {
+   "checkedAt": "2026-12-26T15:54:35.247Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "plastic"
+   ],
+   "sha256": [
+    "77861ed056e5fb9b3d32b3cccef4e2f9bc6e2511802bfeb6c851bac72da52ecc",
+    "dd0f2f26ba133ee8eace45e7aad8bf750e42cb2e010f98d602bbb335f03fbb1f"
+   ]
+  },
+  "embassy": {
+   "checkedAt": "2026-12-26T15:54:37.766Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "paper:swap"
+   ],
+   "sha256": [
+    "b2f4c3c3758de40df24ff99d929ec083fb276e5ded0be73746b4c689aebbbc6f"
+   ]
+  },
+  "customs": {
+   "checkedAt": "2026-12-26T15:54:40.801Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "narcotic",
+    "psychotropic",
+    "notSure"
+   ],
+   "sha256": [
+    "f28f011eb5531ed256cc47668beae7607690afc34b25873a08b522ef66cd26a1",
+    "7b6aba0612b0358b060301dfa597995aa89a2ad90d608f9645c816b16812f892"
+   ]
+  },
+  "rcaa": {
+   "checkedAt": "2026-12-26T15:54:43.776Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "drone"
+   ],
+   "sha256": [
+    "6fa3eaad37cede8c8b530ed22bcb5f2edbed57d7ebc41e0e0047de70b5a88cbc"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T15:54:43.868Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape",
+    "airport"
+   ],
+   "sha256": [
+    "13f4ba1e052e9a576693be323b94f2d9051f21ceea0294ab764570f3bcc18002",
+    "bba3d612ecc1c17ebd53df459ba121d2361dd1abac83e01ca055c28d41519901",
+    "edca6b430046c28c42a88e1000ba17dc386879f8b291fee94616f34067f497d3"
+   ]
+  },
+  "ukentry": {
+   "checkedAt": "2026-12-26T15:54:43.912Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "paper:held"
+   ],
+   "sha256": [
+    "bbd5e3b94a2da2f094289d2bf4d84ac641f2d36a3048178628bd7e07bf0bf3a8"
+   ]
+  },
+  "canada": {
+   "checkedAt": "2026-12-26T15:54:45.386Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "ordinary"
+   ],
+   "sha256": [
+    "e9dd4a44d5d9f850d868e028236f8e81a967c3930f332822d70b6827ac9d6f72"
+   ]
+  },
+  "entry_dgie": {
+   "checkedAt": "2026-12-26T16:11:57.200Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:visa_0",
+    "entry:visa_1",
+    "entry-part:valid_0"
+   ],
+   "sha256": [
+    "c02b38731ed6324ea068a2e1c38c3a379039ee523318e3ef70f0c11262f5cd1f",
+    "67c167a7224ec65d1126e56e58809d0ebe28e309a5025c785f998fd06cd7d3cc",
+    "c6bd4a1c93db1a760e01d2479b48cf0647ba42dfd27f98a5bd273f048c5eb3b1"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "south_africa": {
+  "sars": {
+   "checkedAt": "2026-12-26T13:36:09.684Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "ordinary",
+    "airportother",
+    "paper:doctor"
+   ],
+   "sha256": [
+    "cf431e9ce61be36a9021b0adaa8ea9ba010afbe0613953813c2954190177aaa6",
+    "3cb1c71add8d9301625031d7c7383cf51a651b700fc9555a7bf402803c4e8363",
+    "11e305ed61c07d627486a05d04511d008533c58f0a2c0b8bfc87b128059abcd6"
+   ]
+  },
+  "form": {
+   "checkedAt": "2026-12-26T13:36:10.182Z",
+   "same": true,
+   "pageDate": "2025-01-13",
+   "found": [
+    "controlled",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:brand",
+    "paper:certificate",
+    "paper:prescription",
+    "paper:passport"
+   ],
+   "sha256": [
+    "13b29869408c36f538def8ce153b1a9e596aa6873f9f8315b53cf2a0964224d8",
+    "9612300fe171ce91109247b43a0b7e60e0e9ebc0eb8740c44f353df3082ef728",
+    "fda77b0dab510677fb5d01e0161438b178d4181c8f996e494a28946daf74fc6f",
+    "932770a578bced6a5645d0560da62a3f0d6618e307af051a13b183f848d6f04a"
+   ]
+  },
+  "sahpra": {
+   "checkedAt": "2026-12-26T13:36:11.886Z",
+   "same": true,
+   "pageDate": "2022-07-20",
+   "found": [
+    "maybe"
+   ],
+   "sha256": [
+    "91b857d39fe7b5d23b24ddf1bd5ee930d5f2f070c1037711ce61df97a30129bc"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T13:36:12.016Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "airport"
+   ],
+   "sha256": [
+    "edca6b430046c28c42a88e1000ba17dc386879f8b291fee94616f34067f497d3"
+   ]
+  },
+  "entry_list": {
+   "checkedAt": "2026-12-26T16:11:59.004Z",
+   "same": true,
+   "pageDate": "2024-03-11",
+   "found": [
+    "entry:free_0",
+    "entry:free_1",
+    "entry:free_2",
+    "entry:free_3",
+    "entry-part:changes_0"
+   ],
+   "sha256": [
+    "666bea012336b9c1789399295304b5bfb5f00e05f95a23113b96088845e49b76",
+    "8f386ec4f228df5537734704883b7c28acd9df626ff8c4f90fad3b3865891549",
+    "80f037b77496b6fcad0df050e056dc2f66f9306c4529f2c079248de20dadd545",
+    "6a7f2fd2293c30791642b485337470e4880e386637d6d933cad21bbecd57c604"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "tanzania": {
+  "notice": {
+   "checkedAt": "2026-12-26T17:46:39.983Z",
+   "same": true,
+   "pageDate": "2019-05-16",
+   "found": [
+    "plastic",
+    "zip"
+   ],
+   "sha256": [
+    "06bb98113da3ef6e2c3900c0009cce5619adafbd01abf6762fda9b4a8254370d",
+    "0f01750c43f50126e74b27dcbeb3a328900e7f3906b0432a71a94faf79e89a9f",
+    "eb61730746bf710b3f567659f673c64905b1784021c357d3f2b1c2aba0bcd4f3"
+   ]
+  },
+  "form": {
+   "checkedAt": "2026-12-26T17:46:40.480Z",
+   "same": true,
+   "pageDate": "2024-09-10",
+   "found": [
+    "controlled",
+    "maybe",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "paper:prescription"
+   ],
+   "sha256": [
+    "932770a578bced6a5645d0560da62a3f0d6618e307af051a13b183f848d6f04a",
+    "9612300fe171ce91109247b43a0b7e60e0e9ebc0eb8740c44f353df3082ef728",
+    "7b147f6691d9a8933518ad1b2c29b6e93fabacd83f94bbd0af99235f9780faa4"
+   ]
+  },
+  "tcaa": {
+   "checkedAt": "2026-12-26T17:46:42.908Z",
+   "same": true,
+   "pageDate": "2026-10-19",
+   "found": [
+    "drone",
+    "apply:drone"
+   ],
+   "sha256": [
+    "8d8fff4e28fe975f8a6c9313a9f2bb677525ef626ffbffc67d38ee250b46e333",
+    "1f6a70026b76e91cdf84152f122d32968e2fee348861fc6831b50aaf92caba2a"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T17:46:42.986Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "cbd",
+    "vape",
+    "airport",
+    "arrests"
+   ],
+   "sha256": [
+    "fda85e358ffafb509a5ec08f6c26bded4c9202a2d77fa1c21bb4502d11224517",
+    "c0efa3d938daf480a61a4681daa166f979e59ad0fef3c8a71a43cb9b45569a77",
+    "743bb8033fd9891920bc9277f9f74e7e00147dac6bc6a33b4e1b96b4514cdb12",
+    "af64d6767f9fe24ea1c8ccad3a386f13b3945ffb1a278807a3287832c4156fa2"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "entry_visa": {
+   "checkedAt": "2026-12-26T12:00:00.000Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry-part:valid_0"
+   ],
+   "sha256": [
+    "290ab959035498d4aad65382e357c2fd5892d80115dc59f732a6c0e3bcc2c9d8"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "tunisia": {
+  "customs": {
+   "checkedAt": "2026-12-26T13:37:00.120Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "ordinary",
+    "paper:doctor"
+   ],
+   "sha256": [
+    "57a2b565a98eb57b2e68b593504518bbf7fc5937e626a0b47416f2f32cb1f73f",
+    "343f3c87548f3b22ef81ab7a3dbae4bd402dfdf4e281fdea65c61d7e67e6376b"
+   ]
+  },
+  "banned": {
+   "checkedAt": "2026-12-26T13:37:00.656Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "maybe"
+   ],
+   "sha256": [
+    "e7882f6575edf05729b64ce21753333a380624c8b3287ddc4b65912d808174a2"
+   ]
+  },
+  "form": {
+   "checkedAt": "2026-12-26T13:37:01.300Z",
+   "same": true,
+   "pageDate": "2017-12-12",
+   "found": [
+    "controlled",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:brand",
+    "paper:certificate",
+    "paper:prescription"
+   ],
+   "sha256": [
+    "e4e5353305caf62d4adf1d835967844584b9bec834451b141a269108f27a40c5",
+    "e24763d0e61f56121d4242f4d635bbb0d8d7596987ebd40c8c43068a58a160e9",
+    "bd9f7c982e48f9d95b5432a60597cc0b1f84adc3fcc12fac568d4d7213b5a85b",
+    "13b29869408c36f538def8ce153b1a9e596aa6873f9f8315b53cf2a0964224d8",
+    "9612300fe171ce91109247b43a0b7e60e0e9ebc0eb8740c44f353df3082ef728"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T13:37:01.375Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "drone"
+   ],
+   "sha256": [
+    "d955529904022186fd207d2cb263c0ac1a483f9ee14fb43027dfaae61d140bd9",
+    "5fe561863d8b08b8473892050efe5eb35a17423ed720ad3f68dcfb8eadc81df4"
+   ]
+  },
+  "ukhealth": {
+   "checkedAt": "2026-12-26T13:37:01.455Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "paper:box"
+   ],
+   "sha256": [
+    "bf4d45e614196a47b56813b05315e4f560d893496ff5c6dcb40ef2942b706502"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "australia": {
+  "odc": {
+   "checkedAt": "2026-12-26T13:32:46.778Z",
+   "same": true,
+   "pageDate": "2026-04-28",
+   "found": [
+    "prescribed",
+    "codeine",
+    "ordinary",
+    "nicotine",
+    "cannabis",
+    "metamizole",
+    "notSure",
+    "otherMedicine",
+    "dietBanned",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet",
+    "question:brand",
+    "item:methylphenidate",
+    "paper:prescription",
+    "paper:box",
+    "paper:declare"
+   ],
+   "sha256": [
+    "7966205fd790b6843ed16b0ad142843f4b5844cfa3297f4006aca200c91afd30",
+    "0ae08d887f85a20d8ca689adb392c0000972b5f014f080e35667d976f2084384",
+    "2010b1bbee703ae367eb47a71e1c4bf9b1a771af2370256899c67aa6633e7ad2",
+    "0fe4e64f10d35c169dd1ed012f7a9b30ea0b66e94925f10c500418afeefc7c34",
+    "13f4bd9d72220314ffbeecc17823b5744b7abedf1a271a70a14b4e640ec74a35",
+    "701b26b087e12a55793f1bb9e8b1fcb95b3a1875982ea8e4e347dcb36a515e27",
+    "e7bfbee3d341b13dd09632d21bdbda600772d309a234fc2d0ef9cfae5ed5a2af",
+    "a852ce5553d2c664464012bc358e5861412e36060dba217decdb0570809101e3",
+    "9286528343c79e198a365ee80d083f6225f01ff56b9d23c70273ab2f3c9a9aae",
+    "b834636c0418894b150a0ae1932a871823d820bef9758966be0ea3269bb3ab7d",
+    "e3fd76209b661dfea5638e40285fe67cd3bcd61cee68784e8a39fbfa6e336afa",
+    "f1ee225c2475bc61ff5edae131e6f8126aafd2ebde3a16fc7512ac113761c18c",
+    "4d940c00c0fdc864711b0209f02b927573a712cee6295fd916a00009e64b277c"
+   ]
+  },
+  "vapes": {
+   "checkedAt": "2026-12-26T13:32:47.220Z",
+   "same": true,
+   "pageDate": "2026-11-16",
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "ffb07b294c2d8d8201929d1326cd2427e2dd4c94004582fb09976fe57e93e750"
+   ]
+  },
+  "pouches": {
+   "checkedAt": "2026-12-26T13:32:47.355Z",
+   "same": true,
+   "pageDate": "2026-07-17",
+   "found": [],
+   "sha256": []
+  },
+  "abf": {
+   "checkedAt": "2026-12-26T13:32:47.934Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "pouches"
+   ],
+   "sha256": [
+    "3d565a00aaa41171db86e55f25b04e12179acd6c58346c1cb6c7df371d15f9c8"
+   ]
+  },
+  "goods": {
+   "checkedAt": "2026-12-26T13:32:49.380Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "shells",
+    "shellsAsk",
+    "bakery",
+    "chocolate",
+    "noodles",
+    "dairyFood",
+    "jerky",
+    "meat",
+    "eggs",
+    "question:shells"
+   ],
+   "sha256": [
+    "eac73cb9f16217bd2927503a08a6f44b8d35c56ae32697ed22512d0255b8f373",
+    "c3c97ce52cc30923bbb90e3c7657e5063ccce054598c10a2860989132073f7e3",
+    "cc16b7e4a9263322ef6ff8355671e6ed1a85ce4470fbeb9bd6be0ef7f23f2dc7",
+    "3d5e0d9b689e66437301f00153d5482d9967f23a97058c0623ddf1f01cf5ee6a",
+    "ccff17bf53cc8e3438aa5400f4cdccea17aadde4d1b8a1dfad2b5b00894b192f",
+    "01dbe27879822a47032a2815f426cec437ae2a3d97e0b2ea1ded406f52546441",
+    "7c721801b28f8a27dd8542e1e03c2675ee14e2fee459eeb39dc1973474cb1dc1",
+    "ba134374ba2c3246022023b7d209cc52adcf8797f5df8b6add9a26b766da9e17",
+    "4def3d4897c6760d666b48c25c40102cceced9b1a9099ba1fcb4d0f78e745d94",
+    "13ece9a540fb230e4d64f7ecae988515f9e5b598252542668f623c49745d43c1",
+    "f6c0c43b8feb91717589ef235fd8a2b6a2074e039d8d6011f5e87c8d85c51204",
+    "c9d39cd88fde46cbbe2e38250e8b384e9868fcc16b02cf751e9e49e8d2f9b866",
+    "21f4b2f7d74ef71dbe37dfcc9577e6743cd410102a514ff750aac5c0c54c35f6"
+   ]
+  },
+  "arrival": {
+   "checkedAt": "2026-12-26T13:32:50.274Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "foodDeclare",
+    "question:snacks"
+   ],
+   "sha256": [
+    "536796dfb401e25d0c5e4b9efca4f4fce715a1a2e42ca2f30521c42fac7f1eb0"
+   ]
+  },
+  "entry_evisitor": {
+   "checkedAt": "2026-12-26T16:11:14.972Z",
+   "same": true,
+   "pageDate": "2026-11-28",
+   "found": [
+    "entry:online_0",
+    "entry:online_1",
+    "entry:online_2",
+    "entry-part:online_0_stay",
+    "entry-part:online_1_stay",
+    "entry-part:online_1_if",
+    "entry-part:online_2_stay",
+    "entry-part:online_2_if"
+   ],
+   "sha256": [
+    "72fa7d62a7de0792760aa02a3d9651ea7f1c23e5f9526d51a148f96814dbdeed",
+    "849674c561231e34c5854643351968bc65ad7fa3b763e9a94598c27f9a517735",
+    "33a8d3b81f443fe4bfce2566d9676ad44cba08c6c837962f499f2460150550c4",
+    "afa828cb362b84e38171f67a23af148f61a9edd29f8759e75258168995259964"
+   ]
+  },
+  "entry_eta": {
+   "checkedAt": "2026-12-26T16:11:15.265Z",
+   "same": true,
+   "pageDate": "2026-11-28",
+   "found": [
+    "entry:online_3",
+    "entry-part:online_3_stay"
+   ],
+   "sha256": [
+    "d8b08ba43d3cd9ee9cdb58184c59ba3e436ea4e1e84bcf0d85120b72ed943771",
+    "57e37e565c499912bc8612d4b97da396db39cc2d2afd4715a5f16c54195da8d1"
+   ]
+  },
+  "entry_scv": {
+   "checkedAt": "2026-12-26T16:11:15.977Z",
+   "same": true,
+   "pageDate": "2026-11-05",
+   "found": [
+    "entry:visa_4",
+    "entry-part:visa_4_arrival"
+   ],
+   "sha256": [
+    "798a13ecc379749e84abf38c1e962250a4b91fb9b9309368c3dd0c6da33560c6",
+    "7ba27b1928d822c7908381522286b3a2b9643d3bca1a623c2e5fa6b9f822af26"
+   ]
+  },
+  "entry_entry": {
+   "checkedAt": "2026-12-26T16:11:16.893Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:visa_5"
+   ],
+   "sha256": [
+    "fdf06ec9a43e1df9f289ea92d03144d7cf7fea3f361462aaae49ce39a67483fe"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "hong_kong": {
+  "drugoffice": {
+   "checkedAt": "2026-12-26T13:34:22.790Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "dangerous",
+    "maybe",
+    "codeine",
+    "ordinary",
+    "notSure",
+    "otherMedicine",
+    "moreCodeine",
+    "namedDangerous",
+    "question:codeine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet",
+    "apply:dangerous",
+    "paper:approval",
+    "paper:certificate"
+   ],
+   "sha256": [
+    "936eabd89afbac125bfb1c13ae811c7add963216f99070c606c9b9ad139010b2",
+    "e9fe6f4a85ef46c5d939ddbe89eb4dbe78b12a3a84108ec0954411a2d08c3889",
+    "1e7bf6f091f79b9ad6d98bbd2fa9cc1ba58b8a2fbfe294af2f557144ba4c85ef",
+    "5449d28b9ffa79984f87575386dba0325508145af64891b13514dc2e3ab11d0c",
+    "5de921cf31e259710a7743715c5a31cc5bc506cc3ace95bbb38cda48ae358093",
+    "54b36912ec100520f9d90746e888b2ee1080abf544b029a215b4bc11c749da16",
+    "2e368ed0e6d459fdec7c9bc1692370a97b18d3d04937bb2a275a8069c6e6bc60"
+   ]
+  },
+  "customs": {
+   "checkedAt": "2026-12-26T13:34:26.636Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
+  },
+  "release": {
+   "checkedAt": "2026-12-26T13:34:29.025Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "prescribed",
+    "lowCodeine",
+    "paper:prescription"
+   ],
+   "sha256": [
+    "fe2cdb55ef62f157098caa0ca64103bf0168883ed64fb47e437ee064b07834af",
+    "6d86fd178e654ef1e9df002917a420a2c5d6467ee8b7c4a31b91570910abb855"
+   ]
+  },
+  "poisons": {
+   "checkedAt": "2026-12-26T13:34:30.018Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
+  },
+  "taco": {
+   "checkedAt": "2026-12-26T13:34:33.660Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vapeEnter",
+    "vapeTransit"
+   ],
+   "sha256": [
+    "8f21a1ec5cdaaa793be1317503cc04e1e23fe9f87f976581838eff0768ca8fc4",
+    "1911525811617eaea23f5198d709cbc6456a75ff8aa42a5ea11ea4e5a4a30338"
+   ]
+  },
+  "narcotics": {
+   "checkedAt": "2026-12-26T13:34:36.754Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "arrests"
+   ],
+   "sha256": [
+    "46b922fb09c812f8d03d93abb3befaae9c9eb786c3050384a47a0d4471906d34",
+    "8d0e1c59342cc5be696c66211511e6c790a053ee697cfeb714c090538d8ba7bd"
+   ]
+  },
+  "office": {
+   "checkedAt": "2026-12-26T13:34:39.364Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "cbd"
+   ],
+   "sha256": [
+    "52938b823e8f00b50725687355a85b99a84bcdd2f5d03e0bc51c525e07378e2c",
+    "d30281d67ae0aac47a807d6406f2ecb3183efe85fda112b6bd8df64a57988d3b"
+   ]
+  },
+  "entry_immd": {
+   "checkedAt": "2026-12-26T16:11:33.919Z",
+   "same": true,
+   "pageDate": "2026-09-22",
+   "found": [
+    "entry:free_0",
+    "entry:free_1",
+    "entry:free_2",
+    "entry:free_3",
+    "entry:free_4",
+    "entry:free_5",
+    "entry:free_6",
+    "entry:online_7",
+    "entry:visa_8",
+    "entry-part:free_5_if",
+    "entry-part:free_6_if"
+   ],
+   "sha256": [
+    "8237494af18ed3070da6ec3dc8f2efdd992795912c76e88112880df04f74975e",
+    "e18dac3355a17a77987187e623fe06e6b063a9b1d5e8e814ed37bd193460570a",
+    "c80cb5f6da5cec34f8d192c99c945da4cc2a897877c408dc866a36596b0c77e9",
+    "9c6330b95948ebd2ef27aaa1884f571ebe973d268ee5c3f6c3f7a88b2b5e0709",
+    "4a3cd10514705117c28359b2b9405a96cf4f3ae62f34524d9963f3542a2438e6",
+    "f079e957d66bb9821a3cae2c5e3db62762c6ea240e279f50fb1ace063ba142be"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "india": {
+  "revenue": {
+   "checkedAt": "2026-12-26T13:34:44.366Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:pain",
+    "apply:controlled",
+    "paper:permission"
+   ],
+   "sha256": [
+    "0ecc590d71d33fa1ca96d208f89b0bcf7456147e5e3bcbc8b2ab9e8260f7942e",
+    "cf1eb28d33164b0829bfe401050e3c0436f9a484eff7f1a34a696fe30c51af3f",
+    "ec8720c9584faebb41a511aedb05ace587dc91ac69fec0d228ea60a053af7f98"
+   ]
+  },
+  "consulate": {
+   "checkedAt": "2026-12-26T13:34:47.494Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "unnamed",
+    "paper:prescription"
+   ],
+   "sha256": [
+    "9c96feff4bb2846a4a687156ae657e7da59e62357748fee70d71f39108443ab4",
+    "1db6346bc56548f25533136e6760a641babaff8a7e13ed0c96d7bf4d8136a4c6"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T13:34:47.682Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape",
+    "satellite",
+    "arrests"
+   ],
+   "sha256": [
+    "c813d27dfcd4ccb3d07c327762b14f63ed772021fc516278a84186e948a2bfb5",
+    "d3d3da0837be6edef56dc47d7dcd56eea92b26fce28d529c3cbc697394e6bd13",
+    "ad31eba117a404431629e9513aab4849c043970ecf1636877b331e5d6548630f",
+    "f50b38f5f0d7502eb13b811257e28e3b2f9ed10c1dc3771c72f166667d7d6a3f",
+    "f7870858158af2fcfae98e5b749936b7ccd442a59e8a2ceee2c9e31a413a1d84"
+   ]
+  },
+  "aviation": {
+   "checkedAt": "2026-12-26T13:34:48.898Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "drone"
+   ],
+   "sha256": [
+    "b1d3d661722acc3d331d4fb5a53cb09d305f01df677ee244e6132859810636fa"
+   ]
+  },
+  "baggage": {
+   "checkedAt": "2026-12-26T13:34:52.740Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
+  },
+  "entry_evisa": {
+   "checkedAt": "2026-12-26T16:11:37.430Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:visa_0",
+    "entry:visa_1",
+    "entry:visa_2",
+    "entry-part:valid_0",
+    "entry-part:window"
+   ],
+   "sha256": [
+    "8a8978c9eff652fffc4da34669622d6fdbc084744fbdb3a3aca78b56c0d9bd53",
+    "7c323a19057644db4b56daf87cafa7a67b7143940ee0ee1cc831c990070fac89",
+    "0930a14d1c128aec71e331bd6af5ada2d06174b3d322e3526ca4b4c6c5b9a9b0",
+    "762d7e96db6883b1734944c60644847f686ba85efcc7a205f8ef15f3ca4c3ded",
+    "fc46a9bc002921599adde9bbc635fad73566a638dddfaecddc448455253def4c"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "indonesia": {
+  "bpom": {
+   "checkedAt": "2026-12-26T13:34:56.178Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "narcotic",
+    "psychotropic",
+    "precursor",
+    "unnamed",
+    "ordinary",
+    "notSure",
+    "otherMedicine",
+    "shopOver",
+    "days60Over",
+    "question:days3",
+    "question:days60",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet",
+    "question:brand",
+    "paper:form",
+    "paper:prescription"
+   ],
+   "sha256": [
+    "008b392d771ea3a7914b40583da29ed2a3c1b7b024811fd791910c10488c77fb",
+    "e84b3921cf46cfe48955c02ba0fecd59944a6988fa6d2f936ca0ff5c780a4091",
+    "dc6ab670d8b50c451ff63b08adf49495e3c73800bde29f7ced0552f6be3f9d98",
+    "8166a82064c8e0ea4f42c588505a9f81f7f931f240b6e86767d69eeb3013f6f4",
+    "9dc2b0303ff1624ad36ae644aca8c995c59f60b080ad0104d560306c2703498c",
+    "eb707c31f83c1835e5ddfce5e4ce4440d2f8d99d3fb2b256b91a88835be53045"
+   ]
+  },
+  "narcotics": {
+   "checkedAt": "2026-12-26T13:34:59.209Z",
+   "same": true,
+   "pageDate": "2025-11-21",
+   "found": [],
+   "sha256": []
+  },
+  "psychotropics": {
+   "checkedAt": "2026-12-26T13:35:00.718Z",
+   "same": true,
+   "pageDate": "2025-11-21",
+   "found": [],
+   "sha256": []
+  },
+  "customs": {
+   "checkedAt": "2026-12-26T13:35:02.381Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "dae100b399fa1243599df554dc9c1069348014058ed1f423c03d15b7836970f6"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T13:35:02.561Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "cbd"
+   ],
+   "sha256": [
+    "15777566d97093cb90119187957f00c376d889e0ed631d0a8df9388cfaf68f2a"
+   ]
+  },
+  "entry_imigrasi": {
+   "checkedAt": "2026-12-26T16:11:38.284Z",
+   "same": true,
+   "pageDate": "2026-12-26",
+   "found": [
+    "entry:free_0",
+    "entry:visa_1",
+    "entry:visa_2",
+    "entry:ask_3"
+   ],
+   "sha256": [
+    "d776f271ec97bf05fd37ea46f90580c2473f6ed4e53a527492e7f45195102ab2",
+    "478a8b79736d15f1793ffa4aca5a398b0818abcd52250cdf494387543e38ab51",
+    "b85082906c43e4036ab4ae39d9bbb07cb8f279d5bfe818eebdb0c00cb4707eb3",
+    "03b18c388ca534b5ba456988c6b3e1fdc3734cd921d43ea91c663830ae60c182"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "malaysia": {
+  "mission": {
+   "checkedAt": "2026-12-26T15:54:23.717Z",
+   "same": true,
+   "pageDate": "2025-01-06",
+   "found": [
+    "ordinary",
+    "maybe",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet",
+    "question:adhd",
+    "question:brand",
+    "paper:prescription",
+    "paper:box"
+   ],
+   "sha256": [
+    "1129e0644a47817c4a4b77b5cdf189a8493c53aa21394c707ff87915bf274a43",
+    "670e9f1b67d0846603915adbbb5fbd87decd80ba2754a99b6547e7b916d50f35",
+    "d4fbd4d1d849cfae0bedf4d3cfa8c1368b528e2f62b5a8d158dcec1df6af425a",
+    "cf8f34e5aba5717c3ce0c663cd2d41c81c7184a33adf692d2f751a9c915f3192",
+    "4d02374d630f87b683fd35136e9dc810b231a943b4145047d681a375fc31a454"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T15:54:23.794Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "arrests"
+   ],
+   "sha256": [
+    "544514c4ba11c9a03567ae18df9b306a44f9cc39ce246565d0052a5f0e77e9a7",
+    "c231a3a4458b683b81b43124480b8abfee1ce7b041365e53451d95d04109c8f4"
+   ]
+  },
+  "form": {
+   "checkedAt": "2026-12-26T15:54:24.366Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
+  },
+  "customs": {
+   "checkedAt": "2026-12-26T14:41:06.931Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled",
+    "cannabis",
+    "vape",
+    "prescribed",
+    "cbd",
+    "cashUnder",
+    "cashOver",
+    "cashAsk",
+    "drink",
+    "tobacco",
+    "question:cash"
+   ],
+   "sha256": [
+    "bf4be81a13dcb65c9a74310291cc428d84272810518805782182c10966f53293",
+    "a3daf7aa665e36c66795759bca888bacc85b2367fc4efea6037ae43df5c49f3f",
+    "fcd5e864908909dd53a25a7a1bd7aed70cf86f2378f9ad79d66a884621f8a879",
+    "a7733e9b42fc8057ac9cc3df4ef8fe831efe1aae06d2d42b3d8e862ac653a84d",
+    "8707de622be2667a457ad45805b4e986c923d8d1e414f43e6d5f9ae65dad5475"
+   ]
+  },
+  "prohibition": {
+   "checkedAt": "2026-12-26T15:54:28.057Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "10b63e74ffac12c211f659e51369c48343173bc8f87be7d253f3d6240bcac7f0"
+   ]
+  },
+  "entry_imi": {
+   "checkedAt": "2026-12-26T16:12:37.633Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:visa_0",
+    "entry:free_1",
+    "entry:free_2",
+    "entry:free_3",
+    "entry:ask_4",
+    "entry-part:free_3_stay"
+   ],
+   "sha256": [
+    "f3b57652e748c74827741fe8ac77d5dd54b44ad352351d5d38c0715ac4f770bb",
+    "e90f46e192d3bf0e1e4373dcae29002d42d416f1ef7539c2b4974b3b4fc4a490",
+    "45da4ea2f27c16dd2147a105f1a852bd94bf4ea14fd61d2394a3c1f52699a390",
+    "7d9731e61b5826959654dfed61afe7350befe6436bc3927573cc5457505b0deb",
+    "2b194369a62821a7ce5cdf8b5a98c8753a3f8da3cff1300ba18876ed2f2ce93c",
+    "3b5e454e3892b532cc28e7187deee8cb459188d1ae0a1d1e32e950821bb45050"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "new_zealand": {
+  "customs": {
+   "checkedAt": "2026-12-27T13:10:59.563Z",
+   "same": true,
+   "pageDate": "2025-07-09",
+   "found": [
+    "controlled",
+    "pseudoephedrine",
+    "magnets",
+    "boots",
+    "notSure",
+    "otherMedicine",
+    "monthOver",
+    "question:monthPseudo",
+    "question:month",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:brand"
+   ],
+   "sha256": [
+    "f888e0e59444f33cee77cc249131de6b2262c21970b305c8725e6e1abe6c8d00",
+    "eefaf20d3f475bdd9e870c9f08a6058d3af8b9db7e91136952a12cc096bdc97b",
+    "5da190959246b1aa8b00a2e02945bf15b092b2c6d6c57b7a338a9f8b57c7f708",
+    "2614869c73d17b9f4f665043ed4bc5126ea23ef1a922fde2342bf1af706a48ad",
+    "29d884574ec41048e8964d5d3a29c7aa9ae1e17f781e2e6d63e2fe7e673d1755",
+    "56580b9dbe4b62c5eb69f839b64b9a9f2fdb880ad726669e72587c3bc8ef41bf",
+    "2f790652272367cf719a98a777d850c7d5a5563c9aed000166f6917511f4cb99"
+   ]
+  },
+  "medsafe": {
+   "checkedAt": "2026-12-27T13:11:01.005Z",
+   "same": true,
+   "pageDate": "2021-11-12",
+   "found": [
+    "prescribed",
+    "ordinary",
+    "cbd",
+    "paper:prescription"
+   ],
+   "sha256": [
+    "40e5169592578d0ab72fcfb18f0301c263c9888e2409d8077d0ef727962e4f94",
+    "f0a0bcb1c34cad44c1713390d2b1de56615e64e2b8bc328a17e20ee36b6033da",
+    "ca6c39fd75217570754fb2412777e21cc6f814f5f14fec1a752269cef5b1b398",
+    "282e851edd467784f53c90304bc56f0d424bb3bdb6ca42b8914929776c6286b3",
+    "309b2a61a6da17dd1851e26b8501c2ccfe97cf0d50780dc78b1a1d7497cfdb9d"
+   ]
+  },
+  "list": {
+   "checkedAt": "2026-12-27T13:11:01.317Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-27T13:11:01.399Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
+  },
+  "vaping": {
+   "checkedAt": "2026-12-27T13:11:02.710Z",
+   "same": true,
+   "pageDate": "2024-12-18",
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "b178d97123ffe0d22af5a5d2375e4a73e3849961195461914a0121a96a2eabd7"
+   ]
+  },
+  "entry_nz": {
+   "checkedAt": "2026-12-27T13:11:07.210Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:online_0",
+    "entry:online_1",
+    "entry:online_2",
+    "entry:online_3",
+    "entry:online_4",
+    "entry:online_5",
+    "entry:online_6",
+    "entry:online_7",
+    "entry:free_8",
+    "entry:visa_9",
+    "entry:visa_10",
+    "entry-part:online_0_stay",
+    "entry-part:online_1_stay",
+    "entry-part:online_1_if",
+    "entry-part:online_2_stay",
+    "entry-part:online_2_if",
+    "entry-part:online_3_stay",
+    "entry-part:online_3_if",
+    "entry-part:online_4_stay",
+    "entry-part:online_4_if",
+    "entry-part:online_5_stay",
+    "entry-part:online_5_if",
+    "entry-part:online_6_stay",
+    "entry-part:online_6_if",
+    "entry-part:online_7_stay",
+    "entry-part:online_7_if"
+   ],
+   "sha256": [
+    "9832828ec8f019a330cc6df526a5b195ab85e537714c3171682dfec54d25a240",
+    "cb4dfda06d377eb1867adf18f4b310dc54f86887580c5dbe6c8483e657cc8e15",
+    "017c36ed11310a71a939760c5085c5d996606294634b84934c852eec0f163779",
+    "02b6ec2c91d44ec99472f2d8508fcf2525599e9cf6534d7e2bda96629e8eb129",
+    "136d9c5543e7909fde3455b96858118b0c7e3d20e04ab991fcca360ea53ce13f",
+    "1428aecb81642d801a1500605807362af1c88f94ebb383cb55bffe589f7a7472",
+    "a6b65b1cc2ec87759cbd9e3d1b26d1c031081f75e80c71afa57c8d8d1ea90340",
+    "bdb9c2e60bdb5640d4e5e6daeff6b03c069b36de2be9c4ce6b533bcb9fbe75ff",
+    "351a38236e3fd8624374c2ba5691f2a4a79f1bf06e81fad1d119b54fddbe7228",
+    "d31ca102fd8850f99b1876703e1beb378b883a5bff30c58bcab07beb0adb531b",
+    "42deb482cc8e4c69bc5fa33dcc97a864f3134a1114f53e36af64d57ee20591a6",
+    "1621078b51a4994b9913e5ff9b9772b6cabe543043b7b9304aa6aac74a3f5237"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-27T13:11:07.827Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "arrive": {
+   "checkedAt": "2026-12-27T13:11:01.468Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "food"
+   ],
+   "sha256": [
+    "bb55ed26000e6c5dfa2022952587eb7f1766f6017b5122d7f357eabd8d9445bf",
+    "16ccfe9551104162a7c63c1cb57d95a802e44b9e2d2545d32abb3ca2bbfeb5ec",
+    "9ff7d48855f82fc932408dfb36020c83fd84595b5937dc2417c7423dc318c735"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "philippines": {
+  "pdea": {
+   "checkedAt": "2026-12-26T13:42:07.998Z",
+   "same": true,
+   "pageDate": "2015-03-13",
+   "found": [
+    "controlled",
+    "overDays",
+    "daysAsk",
+    "notSure",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet",
+    "question:adhd",
+    "question:brand",
+    "question:days",
+    "question:rx",
+    "paper:prescription",
+    "paper:box"
+   ],
+   "sha256": [
+    "bb102a84151efc1915bd400ac7e4880bf795f57a53ea71cc06ceab7d04a424f5",
+    "d9098044a1cef54bd68b8693e0b747e9dc4d72d96c178ff725dbc7f3d279dc86",
+    "c53a7d0f66dff347065e16e87db06b15a58174f6c25702fcfb90b031cb88ca7a",
+    "d1956ce5719162c99af3ad907595b121fa8595917c14fbfe5782b70b5bd9df83"
+   ]
+  },
+  "list": {
+   "checkedAt": "2026-12-26T13:42:08.659Z",
+   "same": true,
+   "pageDate": "2026-07-20",
+   "found": [
+    "precursor",
+    "precursorAsk",
+    "cannabis",
+    "question:pseudo"
+   ],
+   "sha256": [
+    "0d5477ebc95ecf619507d5e672ac9755bd161e0426da1f8a56f78e431e8e8884",
+    "b17cde108974556696b87e19d6f5bd83b48a37621929331b526f84593810c598"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T13:42:08.718Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "pesoOk",
+    "pesoOver",
+    "fxOk",
+    "fxOver",
+    "cashAsk",
+    "question:cash"
+   ],
+   "sha256": [
+    "f0d4c20935226af498bd30192def56372abb8149d0ea34a9f9bd3974017301ea",
+    "760e109a72ff5a90aa8ddea92f7455f392d9c310e51aece40dfbf8bd3aac2cd8"
+   ]
+  },
+  "bai": {
+   "checkedAt": "2026-12-26T13:42:11.205Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "meatCooked",
+    "meatCured",
+    "meatFresh",
+    "question:meat"
+   ],
+   "sha256": [
+    "ff16fe9092d1c8aebea00423498dc8d8cd5d9a938a67f3ebe4612b8c80c10662",
+    "4f835724baa6878d6faf0b6b6e92d8724fad6aa1c8e7f8b4f17d6f84b7b1b423",
+    "a7d90c98f2face9029823e3a9c85b1d76ff4cbaed36a2e37154ce8c2ec657352",
+    "14e16c73090c0ce316c58971e6fcd1abc3d0fc6200a4cf1eb8d83228d52686ba"
+   ]
+  },
+  "entry_dfa": {
+   "checkedAt": "2026-12-26T16:11:54.236Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:free_0",
+    "entry:free_1",
+    "entry:free_2",
+    "entry:free_3",
+    "entry:free_4",
+    "entry:free_5",
+    "entry:online_6",
+    "entry:visa_7",
+    "entry-part:valid_0",
+    "entry-part:free_3_if",
+    "entry-part:except_0"
+   ],
+   "sha256": [
+    "d66d0ebffe5847f27234d2b306c3c344f81b8433bfaa6dff3fac7d0375587583",
+    "d32fd994a4592357decdda0eb5e62c073081d60f51b497e7ed7afec9f50b5856",
+    "54c177a4ebd9b66fb342f04faa17c424ce1ae142514a8aa7416fe656aeaaa5e3",
+    "8dbc64743f5e3ebbdaf8aafc9b7a4aa69e5104b118973bc655fd46f6ed1b01b4",
+    "10a9817574f6664e23770906bc40a94b9541dc5debddd51c22d270cb6998eb7c",
+    "b827aebe9655e83bd165f7715066cb3d8e67d9d113c7f8c703c3acaa02a4ae53",
+    "3c35f2877679c3b5b7182167da99d92284f0b8925e084ba2bb4d162f4e3849df",
+    "63bf3496a4b28a79cb0b4175e096428b9c36f25a279a19654536d009a3c0117a",
+    "d09bb6ac51736ca0167b33ca3fba6121c40d06dd9af7423670fd8835fc0004b0",
+    "4ecf51d102a0560bf74f362dba6a0b26bdf007c077dc6126385cafc6e565c7c4",
+    "208831a9f7f4745620451c82ab473ed3423c012c60421dc5f1eba4458334706f"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "south_korea": {
+  "mfds": {
+   "checkedAt": "2026-12-26T14:08:57.259Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled",
+    "unnamed",
+    "apply:controlled",
+    "apply:listedPsychotropic",
+    "apply:listedNarcotic",
+    "paper:permit"
+   ],
+   "sha256": [
+    "83d08f5b857d4d12638506a03c2a8716f27732a66d179197477ed98972ff85f3",
+    "4b4816959c4e0b0318b61b53c4bfc41d79346180bc3d310378dfd7e96a5afe06"
+   ]
+  },
+  "customs": {
+   "checkedAt": "2026-12-26T13:51:10.522Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "listed",
+    "cough",
+    "cbd",
+    "notSure",
+    "otherMedicine",
+    "listedPsychotropic",
+    "listedNarcotic",
+    "diet",
+    "arrests",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:brand",
+    "question:adhd",
+    "item:codeine",
+    "item:zolpidem",
+    "item:dextromethorphan"
+   ],
+   "sha256": [
+    "ce4d64c15195c2bd55a1755e88ef1debce2029187b7791571f61ea48a34dc5bb",
+    "0259bf52ebc3990d9263eb3baf9aa8479084e0c9d89c63e4b2fbbd306e717388",
+    "66deccbc8c39657691c0274b6f41065d63f190878ce9feec56fde4e0e02a73e2",
+    "5305b276c7d8201816ab2f56bf288a8741a3985edcb67700dc131cc77cf5b16e",
+    "c099f1a86351cd49dcbbac7c1b901f70d1ad11b3b113980954535da592b4a960",
+    "775c84f6dc2b3e3aba57fbbf06c6b1f9ce79934148fdd7bb11a2709ed05677c2",
+    "f72e41b9ecea27cb3bed7d069f00ca95e5e068399cb5ab2e7b90e1c913546fb6",
+    "e6a89f5618aa3d5e0354da282a7b6cf380137ae9a8855c32ba4303b32f550cd4",
+    "6521e03bd8e2ff8225f3853b84463fcd50af7255080132e7829679112a302bc1",
+    "5cae44fe49b9d8888c36e28730d6736ccdd7ae56412cbaaa5a3e70cb7f137391",
+    "7b9540e1882c666c83558cce8f6feb4677b29f3733072daff7243aff61ae05ed",
+    "d1ef710e177f250c905837cd6d135e11e341dd653c0d2a79c341d8833e8bb848",
+    "207df6ba45ad9a5757ab022dcbd6155783dc126aa5b330448b14f26845ea6715"
+   ]
+  },
+  "allowance": {
+   "checkedAt": "2026-12-26T14:09:21.510Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "cfaedda41d1597500a778f219b01ef49e1dc9acadc303fec281866de07e1d8be"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T14:09:21.582Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "ordinary",
+    "paper:prescription"
+   ],
+   "sha256": [
+    "86b4184bff376a024bd3cb70e8583439ccf0675a49a61f8ca474e141ccf528a4",
+    "48608fbfc49373d8c0fd5afeef56ac9bb104594d2cb9d41182ebdc6c87bf97ee"
+   ]
+  },
+  "personal": {
+   "checkedAt": "2026-12-26T14:09:27.034Z",
+   "same": true,
+   "pageDate": "2026-11-12",
+   "found": [
+    "prescribed",
+    "tooMuch",
+    "noPrescription",
+    "question:prescription"
+   ],
+   "sha256": [
+    "7c702bf732c6d8ed656547db22c8f7a93a5830d36b41c27ac57a39392d5b05d7",
+    "cd1f44445316032a6b603d20b1b9e276e66bb70ce1d5e6b234431cfcd9ba1a13"
+   ]
+  },
+  "airport": {
+   "checkedAt": "2026-12-26T14:09:34.245Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "cold",
+    "misuse",
+    "misuseNone",
+    "misuseMore",
+    "question:tadalafil"
+   ],
+   "sha256": [
+    "09d14d159645d8469c645d9bf103df6dd3f48fd586bec74f5a4efb3daeea189a",
+    "96a80c67ed763b011dbd7cad4d02c11c4643bde48429d5311283c0d92f2cbfbd",
+    "be462503ad9e557363055ef091b84cb47f3ac3a312c0f9e5a26edd42ee8fea23",
+    "89169f71168aa1fb29b702330be921dff486d86b6bb5e8516be91fa4010f20ca"
+   ]
+  },
+  "entry_keta": {
+   "checkedAt": "2026-12-26T16:12:01.858Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:online_4",
+    "entry:online_5",
+    "entry:online_6",
+    "entry:online_7",
+    "entry:online_8",
+    "entry:online_9",
+    "entry:online_10",
+    "entry-part:except_0"
+   ],
+   "sha256": [
+    "723b93b0f68184dcd3f3bd112074d1b23aa7c245f023ac2aa938537af378a8d5",
+    "f7af90c9ef081d6913c29d43199c09882229396fe63084727a709fcc6a55c3f1"
+   ]
+  },
+  "entry_notice": {
+   "checkedAt": "2026-12-26T16:12:02.715Z",
+   "same": true,
+   "pageDate": "2026-11-23",
+   "found": [
+    "entry-part:free_0_also",
+    "entry-part:free_1_also",
+    "entry-part:free_2_also"
+   ],
+   "sha256": [
+    "aa3e516e97d8da357cb277b502a2331bd0f4a252e4ad5b143591f9c7b4697678"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "entry_exempt": {
+   "checkedAt": "2026-12-26T12:00:00.000Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:free_0",
+    "entry:free_1",
+    "entry:free_2"
+   ],
+   "sha256": [
+    "cf31e098468c7b9e4e7d6fdb68e753d8168a5c58c40e167905e0499669800eed"
+   ]
+  },
+  "entry_irish": {
+   "checkedAt": "2026-12-26T12:00:00.000Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:free_3",
+    "entry:visa_11"
+   ],
+   "sha256": [
+    "cb94b16eca306ad7661e9c983bcc16eb9972e1168457618b8e99eac82b67d05a",
+    "504e3f102a50a6c27da2bcffad346b8a3ba59d4c6375819983660d09c63d6a9f"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "taiwan": {
+  "customs": {
+   "checkedAt": "2026-12-26T13:36:39.954Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled",
+    "ordinary",
+    "cold",
+    "lenses",
+    "ampoule",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet",
+    "question:brand"
+   ],
+   "sha256": [
+    "803e8de0405e7f7add77fadac1e2c2f91257bbc56b48229237c8aca592558aec",
+    "3c6a08d217bf8d13c0fe0f25923b9423e0f5a379af1b4a6187278ded71d721f7",
+    "e3858e03e2cf4bd11d803dd8e6b32ad171c0f7897d3174c796e2bf977084f956",
+    "666df827c231f9ae1c50c91d68442560fb377ef6e957f7850def1f35ade9051f"
+   ]
+  },
+  "tfda": {
+   "checkedAt": "2026-12-26T13:36:42.042Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "paper:prescription"
+   ],
+   "sha256": [
+    "3fe9539461d83f65df222be67ef71ae663ceec601cb4319262b3c0a638648ee2"
+   ]
+  },
+  "list": {
+   "checkedAt": "2026-12-26T13:36:43.730Z",
+   "same": true,
+   "pageDate": "2017-12-13",
+   "found": [],
+   "sha256": []
+  },
+  "vapes": {
+   "checkedAt": "2026-12-26T13:36:45.970Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vapeEnter",
+    "vapeTransit"
+   ],
+   "sha256": [
+    "a5ef59d8f9d9b116c7d12c62d621685e2385daf602b8140bfb55f5fce15f71ff",
+    "eda4a3b7740d4acc8bea49d65fdf599c81cb6170704c1a104d7db64da54cf470",
+    "cebe7c754f81bf98490364f9950dfc9f5aaa2caa54f88a4f721d4dda15657361"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T13:36:46.095Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "cbd"
+   ],
+   "sha256": [
+    "28f11b2768ca4c14dcec5954d1ebf39868ec0b88c23ada7d42ee0efdfdbbc26b"
+   ]
+  },
+  "entry_boca": {
+   "checkedAt": "2026-12-26T16:12:38.819Z",
+   "same": true,
+   "pageDate": "2026-07-17",
+   "found": [
+    "entry:free_0",
+    "entry:free_1",
+    "entry:free_2",
+    "entry:free_3",
+    "entry:free_4",
+    "entry:free_5",
+    "entry:free_6",
+    "entry:free_7",
+    "entry:free_8",
+    "entry:free_9",
+    "entry:free_10",
+    "entry:free_11",
+    "entry:free_12",
+    "entry:ask_13",
+    "entry:visa_14",
+    "entry-part:valid_0",
+    "entry-part:free_2_if",
+    "entry-part:free_3_if",
+    "entry-part:free_5_if",
+    "entry-part:free_6_if",
+    "entry-part:free_7_if"
+   ],
+   "sha256": [
+    "61c6e8e6157d114e5b6b377378398e7fd9b790e06ece7d32119868fd00f9d9fa",
+    "2948a6419abd6b4d3e61dfe2df8e9881a5813cbcc97eae820bcf2a6a9d100063",
+    "b12bb04c77d4502259c8c73148088a5a4f7777e5ed7da9c9e455c9cc630d5b88",
+    "63ebb8c2d9f0b76691090c6ae78299340720dc4a707432adde435da5b618cb69",
+    "45231b5ebfc602a9e5b544fbac0a38a169e629ec351e2b3c786c2d242213f4b5",
+    "02633eaec0e3ffacbde8cd01a857bfb1111aac52bdd627937124f4240ec02f13",
+    "539039d12c6b860ceeacd6520cd5f2e01542707a9e3c9e1b81ac516542db6bb0",
+    "5196febc6a6950e70e6c5b1738739f48a98fa3a7fed39540c0d2a18ff4c2ae88",
+    "32e5e4e25c050f336b4caaa07eadd244b10b70ec49b380df011e003b64e97662",
+    "3bc2f83656e29c91ca3288e1f497306b20e1f9a31afb21666a8ddef5e499dd3e",
+    "424aceeb60f6238152b604eccc35054fa35b0f9e6e5313098c2fd453b5a71d0c",
+    "a4924023a8bbb9afdb3025d89a1a55a46a4127d41a2d249d88f0b482e92d21ec",
+    "b7555337c60a8dec6be9c4c47b2861458fee183367a84ec4e2a7341639c6b7ef",
+    "0938476cb118145dc2296f0022360f7e8f52686b3c0fd8d3ae7cea1fae3fae2c"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "vietnam": {
+  "health": {
+   "checkedAt": "2026-12-26T13:42:20.299Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "sleep",
+    "daysAsk",
+    "question:sleep",
+    "question:days",
+    "question:rx",
+    "paper:prescription"
+   ],
+   "sha256": [
+    "e6698714308ecab07074fe4ee7a52e954a65f512f29416dd57003e3960234694",
+    "dbc7e71c76f21d2e45ccd596f8dd3d5103d1b509a6a925dfffc5131925b58e2f",
+    "35b9feb047db0cc32aaee6000f2ebe43b7c13f56ef9db3adbae085a3c6633dd7"
+   ]
+  },
+  "safety": {
+   "checkedAt": "2026-12-26T13:42:20.378Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape",
+    "cannabis",
+    "cbd"
+   ],
+   "sha256": [
+    "18019acd79ed9e0d7c68e130f9ac83b96a54e4ed418827c16dd0deae3419c049",
+    "d3d3da0837be6edef56dc47d7dcd56eea92b26fce28d529c3cbc697394e6bd13",
+    "2f496e83ddc5e6b17b8ea1e9e68bde83fddb013dbfc32c7ae9250b7922df0b39"
+   ]
+  },
+  "entry": {
+   "checkedAt": "2026-12-26T13:42:20.495Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "unnamed",
+    "cashUnder",
+    "cashOver",
+    "cashAsk",
+    "question:cash"
+   ],
+   "sha256": [
+    "cb69fe00cefead006da28403018bf4ad1a0264fb3ae3bdb5f7f7c15de49587bb",
+    "565a00f52efcdc809ab921fc2d7371f749c70b591bf1070a973514079fef70ab"
+   ]
+  },
+  "hue": {
+   "checkedAt": "2026-12-26T13:42:21.928Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "maybe",
+    "overDays",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:pain",
+    "question:diet",
+    "question:adhd",
+    "question:brand"
+   ],
+   "sha256": [
+    "8b7dd895f7cba3f56b1249b94cd6ee862041b8244ac44d9eecc2454661d65e57"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "china": {
+  "caac": {
+   "checkedAt": "2026-12-26T18:03:11.459Z",
+   "same": true,
+   "pageDate": "2025-06-26",
+   "found": [
+    "bankNo",
+    "bankInternational",
+    "bankAsk",
+    "question:bank",
+    "question:bankFlight"
+   ],
+   "sha256": [
+    "2c9051115d81e2d2782871337f0cecec41b06efeaa1775be97b26a1e8050bb9c"
+   ]
+  },
+  "caacEn": {
+   "checkedAt": "2026-12-26T18:03:12.173Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
+  },
+  "cabin": {
+   "checkedAt": "2026-12-26T18:03:13.908Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "bankFine",
+    "bankAirline",
+    "bankTooBig",
+    "bankUnmarked",
+    "question:bankSize"
+   ],
+   "sha256": [
+    "f17270d4034a9348e6d78947bc18ff60763af28f4321003c7af1a41550178a5a",
+    "71932fe6ed35282e77cfaa85bcc4515312f2559c4819beae40b49bc63461965e",
+    "64e808f3b018a8e38e8536fdca0953d8d9b65079c102dd02510be24306138d0a",
+    "03278b52c3bd9a4042d3f34862befb40deed1463917328ef8966a69d8738427e",
+    "3527237fd2eb1f76b4fb5d057a7f7c3809f007ac54904b6aa7ecdfb8ea4af3d1",
+    "e953171dff84d93dd569d8b8e414494c85542f45d6a528ea82c1441405d8766a"
+   ]
+  },
+  "draft": {
+   "checkedAt": "2026-12-26T18:03:16.049Z",
+   "same": true,
+   "pageDate": "2026-12-14",
+   "found": [],
+   "sha256": []
+  },
+  "medicine": {
+   "checkedAt": "2026-12-26T18:03:18.819Z",
+   "same": true,
+   "pageDate": "2026-10-14",
+   "found": [
+    "controlled",
+    "controlledLong",
+    "secondList",
+    "ordinary",
+    "unnamed",
+    "pseudo",
+    "notSure",
+    "otherMedicine",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet",
+    "question:adhd",
+    "question:brand",
+    "question:rx",
+    "paper:certificate",
+    "paper:identity",
+    "paper:prescription"
+   ],
+   "sha256": [
+    "172accd34e04451e9079ca122a98a807d61406c43f42f9c841be6cc1acc81177",
+    "8becc50f7f325597974092caabfbe8070321d1c6267d2b4fcbd24c131c4f899f",
+    "e63625515300674892f1ab7c6784f9448c3e97e77f8e947c00f0041e1a22a8e7",
+    "c3d75c9471f42f6bd863603a8045d6152ec58c3d550aae03f2aae22e120f7c8e",
+    "59ca7452e2f3fd1df93527c455b4d4800ef8b2d955cbdb772e2ef3d02fc5934b",
+    "14e117b552a54fcf2edbc42ec5f39a2328bbefac05980825401ff6d3b85f5ddb"
+   ]
+  },
+  "narcoticList": {
+   "checkedAt": "2026-12-26T18:03:19.886Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
+  },
+  "psychotropicList": {
+   "checkedAt": "2026-12-26T18:03:21.231Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
+  },
+  "days": {
+   "checkedAt": "2026-12-26T18:03:26.567Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "question:days"
+   ],
+   "sha256": [
+    "c8428d2fc42daae46fe89c75ab85c4c860f7c09eca3ff7be648a586953a7fdbe"
+   ]
+  },
+  "lists": {
+   "checkedAt": "2026-12-26T18:03:29.069Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "cannabis",
+    "cbd",
+    "meat",
+    "dairy",
+    "eggs",
+    "fruit",
+    "flowers",
+    "seeds",
+    "fish",
+    "fishCooked",
+    "shells",
+    "pet",
+    "formula",
+    "weapon",
+    "question:sandwich",
+    "question:fish"
+   ],
+   "sha256": [
+    "712bc2b862d2c2dc136b58d6fbef6530da61d9d3f186bbff2cd3325abe1f288e",
+    "a0d708a9464db4348676f91be7db0a6e3b612465c48f737fc01d5340c854594c",
+    "cc9219ebdd694e0a1663da23058a8585ea7c86e81c72382cbc41bf667afbf73a",
+    "9453cb27c3cf02d5063255ed450a897642bb94b43d887005bf53a89aab70f0b3",
+    "ceffa22214a1341e6802c3052304e311d5fb03077bd10ed0d05d1da072f4e7f6",
+    "29bdd3cd6a40883de144744ec8a53cee81b9a823d034b2eb569c9570d5f7325b",
+    "eeb6649f430e9b06374906ef086aafb5e6e1d7f69c17333ffcb6bf7611e360ff",
+    "4a13d2c1098efe03a9d8e68b428815487b83f989dffda55a11d544dd891fafd0",
+    "97cb62f7fb7b4c5c5650a8351880ceb3803b35ca446ee1bfe2c8a280de8f8268",
+    "855efae030c39b4a95cad4bec2406a2192d1e5efab7ed2c4ef7d7f2c39df86d2",
+    "c9adf1817ec385b9c723e0cc4a92cd2216b4f692dadcbd40c7b8335467ae61ec",
+    "f6c542aba4b0c9f6d85b0642c4340f1e26f2db70b3236dd610f3ea55d6e73cbf",
+    "5e3f2d38ca944742bb345f767e2ab777081a22ee935e5eaa777269456b37caa8",
+    "4d9be48237384fe2f1841e0d976d9415b5c2a6ccf4f182008651ba77094662c9"
+   ]
+  },
+  "guide": {
+   "checkedAt": "2026-12-26T18:03:30.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "food",
+    "cashUnder",
+    "cashOver",
+    "cashAsk",
+    "drinkUnder",
+    "drinkHalf",
+    "drinkOver",
+    "drinkAsk",
+    "radio",
+    "question:cash",
+    "question:alcohol",
+    "question:cigarettes"
+   ],
+   "sha256": [
+    "1f2d020362e4f6e948830371678011b7719899b8cd1c26b65ff07538eed534b5",
+    "7ca8e80248fb40b568c17602142ca5d964a25221d548f493c3c36782d8fbca44",
+    "9f94bc1b441be5d531ec6ebcc935c5f88e683bf33a56890831d7df68c0b87d4b",
+    "8c3b45e211ab1151af16ed8291f7ea7d132d09e6dbb8e17829d0625f27b81f9f",
+    "3261c82a9ef18594c17e329f3e3d32aaf338dab2fb96e12351c7f18cf0b161e3",
+    "0b062b330634ac3d2aa9ae784e31dcdd5c0ecf47a7cf0853c69afcea158601cf"
+   ]
+  },
+  "vapes": {
+   "checkedAt": "2026-12-26T18:03:32.251Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vapeFine",
+    "vapeMiddle",
+    "vapeOver",
+    "vapeUnmarked",
+    "vapeChild",
+    "vapeAsk",
+    "question:vape"
+   ],
+   "sha256": [
+    "1d3936f5a0b2b40b09f85b2028fcf5f4cdc9b4f1ea90803468b178008146453a",
+    "10261ccff8a25ff878619389c1f197899a94068c201a115e9916624d4b35d5ae",
+    "629ef340117ea6593c6b113f76843a27b342cb26a988a72bb713849e9d7d6b8e",
+    "489ee9fdc34a6bb906f6945730450dd4082d8342c1ce1fa121e6b211682e9b04",
+    "83681bb18232fb1b607ec96671e4e3c2db64aae6230c0b69aa6f1cdceb1f5aec"
+   ]
+  },
+  "vapeAge": {
+   "checkedAt": "2026-12-26T18:03:32.572Z",
+   "same": true,
+   "pageDate": "",
+   "found": [],
+   "sha256": []
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T18:03:32.771Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "drone"
+   ],
+   "sha256": [
+    "15d9cbda709d5d538b85b67b5713a12dafb49a130e82cf576de99dd44ac7c6f5"
+   ]
+  },
+  "entry_unilateral": {
+   "checkedAt": "2026-12-26T18:03:35.977Z",
+   "same": true,
+   "pageDate": "2026-12-01",
+   "found": [
+    "entry:free_0"
+   ],
+   "sha256": [
+    "b7cfab618925d08dd7aeaf8f69595882ea1a71eec63ab4c308a8d3dc8b08a18e"
+   ]
+  },
+  "entry_qa": {
+   "checkedAt": "2026-12-26T18:03:36.465Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry:free_1",
+    "entry-part:valid_0"
+   ],
+   "sha256": [
+    "f0f2efcbbdbdbb717471a02e731d75c4714ecbf12e9a093a6cda9c567aa6f808",
+    "c03726d4d3fc757c5820754534a6e2d9990c057a7f8e83c4c228316f3e55e7d5"
+   ]
+  },
+  "entry_mutual": {
+   "checkedAt": "2026-12-26T18:03:37.382Z",
+   "same": true,
+   "pageDate": "2025-04-14",
+   "found": [
+    "entry:free_2",
+    "entry:free_3",
+    "entry:free_4",
+    "entry:free_5"
+   ],
+   "sha256": [
+    "6a6922c598fe56644c620298e1f0fc993ae82f58587f3570975a6b04d495f235",
+    "9ccd56471f164004ee06568a3802d678942f49accdb97d86213427b0a6b596d7"
+   ]
+  },
+  "entry_transit": {
+   "checkedAt": "2026-12-26T18:03:37.854Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry-part:except_0"
+   ],
+   "sha256": [
+    "ad9ef14ccce40c6b77288c369dbd84f5e06759e97fdf04d6a0d632466e2be2aa"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "mexico": {
+  "bag": {
+   "checkedAt": "2026-12-26T17:46:31.587Z",
+   "same": true,
+   "pageDate": "2026-11-10",
+   "found": [
+    "ordinary",
+    "psychotropic",
+    "pseudo",
+    "maybe",
+    "notSure",
+    "otherMedicine",
+    "cashUnder",
+    "cashOver",
+    "cashAsk",
+    "luggage",
+    "overLuggage",
+    "minor",
+    "pet",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet",
+    "question:adhd",
+    "question:brand",
+    "question:rx",
+    "question:cash",
+    "question:alcohol",
+    "question:cigarettes"
+   ],
+   "sha256": [
+    "a71836685efacdadbb826ac5874d1bb52f06ddbfa9909b3e763b7bf91fa41452",
+    "25549db16511d7cc0d628ea31f5ac9c47d50bd2b64ab747a4e72e11a30a1b00f",
+    "17ffc8d71c9b5a74db93620eb0edf3aa017245b129fb894ce676919fa5206c9e",
+    "28cc7cf98d74f991741ed212497ed1f1214943240ab076651570479ce43c169b"
+   ]
+  },
+  "food": {
+   "checkedAt": "2026-12-26T17:46:31.853Z",
+   "same": true,
+   "pageDate": "2026-11-25",
+   "found": [
+    "meat",
+    "meatAsk",
+    "freshCheese",
+    "homeMade",
+    "eggs",
+    "fruit",
+    "seeds",
+    "sandwich",
+    "foodAsk",
+    "question:sandwich",
+    "question:cheese",
+    "question:meat"
+   ],
+   "sha256": [
+    "54805697d3e4f906c74bfb86287bc818d35e460f823738459221c21990718dfd",
+    "ec8b6eb2316693bb94eee15cb9c1e3b0cd7e55f3cd62dad5af5964095850ce7c",
+    "fc72dcce1734a2f6d330ad1281abbf71cc7d1d303a2b954355a029b6b931afee",
+    "678476af912bfdb1b4a08f990292672d6e3f77d41bce768d4811a05cff0e213b",
+    "b0a30ae71105408cb5d6d03406a8caf870249adea9db4e2897bd65a275b7e0be",
+    "8cd538d60b22927696fe66ec9c647713a6a1510829dd1d88edaed84f49002337",
+    "0f2fbcc93f8c18e72d6219d68be7c60e4722a77e0ec61e97987b9e535b7789ac",
+    "c37292443cae996d16a241e5fd51d095d3e14a8e9a301213f6306824934f360f",
+    "b751148317872177257f09b85da1a6d0dba25e294a7e1170d7afe6794f6c9dcd"
+   ]
+  },
+  "form": {
+   "checkedAt": "2026-12-26T17:46:32.362Z",
+   "same": true,
+   "pageDate": "2016-10-18",
+   "found": [
+    "narcotic",
+    "cannabis",
+    "cbd",
+    "paper:prescription"
+   ],
+   "sha256": [
+    "932770a578bced6a5645d0560da62a3f0d6618e307af051a13b183f848d6f04a",
+    "9612300fe171ce91109247b43a0b7e60e0e9ebc0eb8740c44f353df3082ef728",
+    "c6db1359329038206050037316fc138b605b537ecdc2d981cdf89616f4e3d1f5",
+    "6217087ee8f09dca5370657e234365ed59a9e2c3ea0c932616ecf129f35c3369"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T17:46:32.437Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vape"
+   ],
+   "sha256": [
+    "686be6d7c0a84fe41a9d81fd14bad2c5c31d3cf443baf9ccb74a107f46b1661f",
+    "c10ea7412f991e50fc5e67c27c2fffa53c55ebb37f920302b1c3c1c0471c64fd"
+   ]
+  },
+  "entry_inm": {
+   "checkedAt": "2026-12-26T17:46:35.097Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "entry-part:except_0",
+    "entry-part:except_1"
+   ],
+   "sha256": [
+    "b0d2ab492fa3ffd42c78ae3a9afd55c642890d3aec82cb4c80b25d0580c06b22",
+    "cf8fa5fde2a2e08c8bfb592d33f421deb373ec20cca2b299593e44d2ef83fb63"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "nigeria": {
+  "customs": {
+   "checkedAt": "2026-12-26T15:54:29.070Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "cashUnder",
+    "cashOver",
+    "cashAsk",
+    "question:cash"
+   ],
+   "sha256": [
+    "d5384d4387802fcb45e50efc265d01c379d93276702f7e558d277db56415f4df",
+    "e34fb84f8d02d6a52fd4a22685ac8d304644543947d980a0a6899709b7de5e75",
+    "c8311977ff9d61013c0b08fb05512e67a2566e8ff9cbc21357dbe2ef2056fd73"
+   ]
+  },
+  "ukfo": {
+   "checkedAt": "2026-12-26T15:54:29.164Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "ukBan",
+    "ukBanCloth",
+    "ukBanJewel",
+    "question:alcohol",
+    "question:snacks"
+   ],
+   "sha256": [
+    "bf7c8651e0284a920735ab2a37cb3e90e3274c5424d387f26181517d0d3fecdb"
+   ]
+  },
+  "canada": {
+   "checkedAt": "2026-12-26T15:54:30.751Z",
+   "same": true,
+   "pageDate": "2026-12-08",
+   "found": [
+    "medicine"
+   ],
+   "sha256": [
+    "e6c26dcee8f6a2c9db412a2544cf82247bb1d98fc0611aa05bc0170694bc1d32",
+    "b38ec55c07c0d6d2b4489929bced64553697e003b3b7f66de4fd1a70945dcc4d"
+   ]
+  },
+  "trade": {
+   "checkedAt": "2026-12-26T15:54:32.285Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "banMedicine",
+    "banMeat"
+   ],
+   "sha256": [
+    "4a3ba30d9566327d60eb764616fba9e8d0b4be86970fb8cd104a9354333b6d9e",
+    "6ba6dcd4e66420b9fb9faf21a12e96ed6c4cb91802e70e3ebcc55430cbd33635",
+    "9866282b0950fa3efcfff15f1fd17e5b1ede17da0a07a06dfa7386752ab5b8c3",
+    "91f0c1e90b35df7f824374cd3e3544cf1d02650f307214c996864e54a3aabf3b"
+   ]
+  },
+  "uksafety": {
+   "checkedAt": "2026-12-26T15:54:32.355Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "cannabis"
+   ],
+   "sha256": [
+    "4ec6f8763bc55ba1fb88139355f1aecc5d08fa62b5c194640d5bfe86476f1532"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "senegal": {
+  "customs": {
+   "checkedAt": "2026-12-26T13:50:53.285Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "cashUnder",
+    "cashOver",
+    "cashAsk",
+    "question:cash"
+   ],
+   "sha256": [
+    "89adb43a0fe8fc2217442f2866e2dd3e144b067ee66ee49e63fc5d1c30996f59"
+   ]
+  },
+  "australia": {
+   "checkedAt": "2026-12-26T13:50:54.342Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "controlled",
+    "askMinistry",
+    "notSure",
+    "otherMedicine",
+    "cbd",
+    "adult",
+    "computer",
+    "question:cold",
+    "question:sleep",
+    "question:pain",
+    "question:diet",
+    "question:adhd",
+    "question:brand"
+   ],
+   "sha256": [
+    "ee020cd7b00bbfedc396ccb7d9008a141402a24d11a16cc9a9ee8bcd157fdc0b",
+    "06a4de5814d9941999d6c32a1a39f79cb885feab3b3e9a84ab5f45d02d7bb531",
+    "ad8a32bd7554077130ab1c76eaa893ff3884e5e40e6c9797c343ffb657be92fc",
+    "da7a6836e78b25af30f8d78bf450c7b5ea8b0cee9cc6591140a43bcb1981c1b5",
+    "f5c4e3369ae579972be7e8b1b899a64fecf912bd1c0916c3145adaadde93460a"
+   ]
+  },
+  "france": {
+   "checkedAt": "2026-12-26T13:50:54.493Z",
+   "same": true,
+   "pageDate": "2026-11-25",
+   "found": [
+    "askOrdinary",
+    "drugs",
+    "radio",
+    "taxFree"
+   ],
+   "sha256": [
+    "135bd0ca451bd6571f6e12770e119c63b498d15ee424ba649c25bac46d3092c6",
+    "770b4c81ac14d3ae7cc1486e026500272fe670f77401d5fc91a0eaf97982eefc",
+    "41dd91218288067218369670180175e96b7d6b092b6121c66f542762d31ed402",
+    "a3a17c57e9a57cb82b84ca8961ced63b692b03b4794449619bbd87e5aa49c0d7",
+    "b291093935902c5e3a8831137ac708a66165f11a5ef53d783dc7569404ae085a"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-26T18:03:38.229Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:banks2027",
+    "change:spares2027"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "change:bankCount",
+    "change:bankApproval"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "52dbedff94cdf4f265dfac7dd92e7afff9d6c56f3634ba7581f74b91f82b6736",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac",
+    "baa36b26e77ac9fcedf6d12baaefa8be74e4eeda68205c20aa67d7a5a7ca4a4f"
+   ]
+  }
+ },
+ "airports": {
+  "holdUK": {
+   "checkedAt": "2026-12-29T23:06:30.000Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "holdUK"
+   ],
+   "sha256": [
+    "59d36b1623a8d12b2256541b11b5fcaeee8ad781eaf484e7098d5d79fd4dd070"
+   ]
+  },
+  "general": {
+   "checkedAt": "2026-12-27T13:18:36.430Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "pasteUK",
+    "spreadUK",
+    "sprayUK",
+    "sealedUK",
+    "general"
+   ],
+   "sha256": [
+    "82fef35e689e3b0b7ef3ebefc5c5a89ba9080f6d5cc9df3ddcc3c3ba656c194a",
+    "c6a29bf899391123cab44804fe5e0655c94b09ff7c16d91d0bfe94fbdb2bf2dc",
+    "de35440e1580d104a1a0c20078036c98c88c2f40d72264e4a098417810c36f32",
+    "c4b5b8628ab60af5e735df421e5e48e8b2177eac442cf669c4ccd6cc42ee08f2",
+    "e7a26a1cbba02dcd2dcf5671e12beb69b5e7633375a6e451f1e8c0f30e33bb64",
+    "b691fa1e0fbd707cd10dba58dfe4728524e90b5ea12f1f51167d7fa6995d1211",
+    "834efc310fea3035a1f52147e7ecadbdd62e47c33b2403762bf5ff4d4146e652",
+    "54956b369744ba7af9a85457268fc323d8783938492dae3a9156b87b099f6baf",
+    "b2b00c4f33ec99463df48dee4245002d0d0d4f7cc1970e4ee387395957cf2392"
+   ]
+  },
+  "DUB": {
+   "checkedAt": "2026-12-27T13:18:37.682Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "DUB"
+   ],
+   "sha256": [
+    "efd3ed6c65c21c111ec904bd1b73c18fdc5896d1e4816816cba9d5e8c7fef3ef"
+   ]
+  },
+  "LHR": {
+   "checkedAt": "2026-12-27T13:18:37.976Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "LHR"
+   ],
+   "sha256": [
+    "99932d54c64888b952e506e7b7348acfce34c896f6fd43f9cf2e98be62f08d0d",
+    "8e064abce79321f17161456f48f8bf9a96a28b81e038829a8cae6512a3748321"
+   ]
+  },
+  "FCO": {
+   "checkedAt": "2026-12-27T13:18:38.213Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "FCO"
+   ],
+   "sha256": [
+    "6afaaf23e072f5652b7567489bcb6628ff6926752111f1f9d4fe691ba7983374"
+   ]
+  },
+  "FRA": {
+   "checkedAt": "2026-12-27T13:18:38.404Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "FRA"
+   ],
+   "sha256": [
+    "115a48083fe750e4db875b16daa69a31562507e9ce34b880f24a9d9bf2f09db7"
+   ]
+  },
+  "MUC": {
+   "checkedAt": "2026-12-27T13:18:39.053Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "MUC"
+   ],
+   "sha256": [
+    "835d4b8db0da5738a70f1154abf8a0bb7ac3dff41ccc0ab86f3ce849ea01e92a"
+   ]
+  },
+  "DXB": {
+   "checkedAt": "2026-12-27T13:18:39.290Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "DXB"
+   ],
+   "sha256": [
+    "314a138843c720c37d7ee3fd6ae6c318f03dc7d539ec8fa3b3944c24a3713b1f"
+   ]
+  },
+  "milk": {
+   "checkedAt": "2026-12-27T13:18:36.440Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "milkUK",
+    "babyUK"
+   ],
+   "sha256": [
+    "6bfb6fad8068c8cf7c4a68e53c2f076d2c2a2e94accbfda01f6fe8b4416d60b7",
+    "b2c733a82c7fc273dbee1bf76d8146f57c3ef0c5d063d61ead3f421e66ca4948",
+    "ebfe271e0f67e120ecf2c2e149500123d338a7a0d0d6944c0e5f6987756f98be",
+    "37e86e02b52fd14ff5f1db6c4e28bcc385e0f5927793b6b5c26f3db55ba90763",
+    "6b1d6f76d692cb07a662579ea410bc765f00dca6c2a8bb96f08e39df6b519cbb"
+   ]
+  },
+  "frozen": {
+   "checkedAt": "2026-12-27T13:18:36.450Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "iceUK"
+   ],
+   "sha256": [
+    "308256ea15821af40d4886176835776afec60edcde6f505dce66b4531d76b1d6"
+   ]
+  },
+  "tsa": {
+   "checkedAt": "2026-12-27T13:18:36.521Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "pasteUS",
+    "sealedUS"
+   ],
+   "sha256": [
+    "d3db75b458d2ddbf115fba01c132218f211acb33906d1bcfc6658d4c80952990",
+    "437890af5d0adbaf533f2728746fe9fe9ae9583052eb8f62f6ea6725dccfc3ae",
+    "792e7ba2840eaee4e9c987a94de01dd7909ff1c10dab6856c0859e69a170d42a",
+    "90dda3d0d8589b5c7c0162abd07850abfa6a0055580011eef4fa1aa4a19dc5ff",
+    "e613cbee8a7d22e5eb792f908adcbc7b2395d5e76ca56c74f490f82e1dbce1ec"
+   ]
+  },
+  "tsaPeanut": {
+   "checkedAt": "2026-12-27T13:18:36.545Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "spreadUS"
+   ],
+   "sha256": [
+    "d87fdc06782c5356248247599e7cd31e546ac4bda1ee9bed69dab3f9791c8f09"
+   ]
+  },
+  "tsaGlobe": {
+   "checkedAt": "2026-12-27T13:18:36.564Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "globeUS"
+   ],
+   "sha256": [
+    "29cb84b5177e573134fa2b9f60cb7d3997cddab0a53fe629efbebfea5f4751b1",
+    "23825b4d722cb3476c01741b9572df0b3b2aaf1a9e98e14f7d196252fb17be39"
+   ]
+  },
+  "tsaMilk": {
+   "checkedAt": "2026-12-27T13:18:36.584Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "milkUS",
+    "iceUS"
+   ],
+   "sha256": [
+    "faacdbd2ebc9830ee8092658ea4b00e1009d0856c5ad9ca45e89d2d2533d22cb",
+    "101de81fb0fccd190dce9dfabd8fcbc5dd79899e8d2ed4aecd5ae30fdb1ad9a2",
+    "7e01ca4e7d1b55dae93eefc33fa698bd40d99381cae5b05654514c9a8f9f2cbc",
+    "3f0d00a61dbb08a30acde98c89c6502dbc7a7cdd113d2c2c91cc58af2f79dc6f"
+   ]
+  },
+  "tsaSpray": {
+   "checkedAt": "2026-12-27T13:18:36.603Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "sprayUS"
+   ],
+   "sha256": [
+    "5c22c64ac6eb83b42421ea61c715508219d45bdeeb96427b6df4de4e593f8d55",
+    "706530e4c66168d20563f57427ab59a7d471491ab0c01ef90c5d95ad4f58129f"
+   ]
+  },
+  "catsa": {
+   "checkedAt": "2026-12-27T13:18:37.491Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "spreadCA",
+    "globeCA",
+    "milkCA",
+    "babyCA",
+    "iceCA",
+    "sprayCA"
+   ],
+   "sha256": [
+    "fe4d5a31af3c5fa5388f4a66199f2109f79c6c4a08bdcf0663317a99da0c8759",
+    "37561905e40edf0c2db9582b49be0227f1a26bbc17f193c0e00fb333f6e4107d",
+    "1e3f1df04bba16eb971a85c30dffa7d15d64f2a5b3c78531b20ebcf7edbe79b9",
+    "942e5ea3c25aa3daae47ca401ddf85a866c9e383691394115bdeaabcb940b242",
+    "24dfa3a5c00e023b56adb058e3b69ff2ca0fdb3bff35d59ad0f156b70ee99dc5",
+    "af7d845ae672a6f461edea86887205db799c12b2b04c0d81981506cfbfbb09ba",
+    "5c6710efe6b553f537aaccf7dbfc5dc57188c6b813b0ecc44d24ad61bdb50a7c"
+   ]
+  },
+  "tsaBank": {
+   "checkedAt": "2026-12-27T13:18:36.632Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "batteryUS"
+   ],
+   "sha256": [
+    "ca306b0b6bb1daa965f1d25d95f2597065298b73396c8afbc65e977251f552e8",
+    "4b38d2cc346593d6d76b9abc52274700b535f11e7ad3454eb009b2320032ba50"
+   ]
+  },
+  "tsaVape": {
+   "checkedAt": "2026-12-27T13:18:36.653Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "vapeUS"
+   ],
+   "sha256": [
+    "b45250ae22c4de335e9d42aa39b990cad819912d56f19603401cc8cbca2ead65",
+    "d3bf9275fc6befb815b7fa96a531d58f4cdb2092c6979223ca1a0fd427da5980"
+   ]
+  },
+  "tsaScissors": {
+   "checkedAt": "2026-12-27T13:18:36.682Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "scissorsUS"
+   ],
+   "sha256": [
+    "5048aebea73635298107a62c2af78dabad468d85ee025d15c76f2ed0238246eb"
+   ]
+  },
+  "tsaNeedles": {
+   "checkedAt": "2026-12-27T13:18:36.702Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "needlesUS"
+   ],
+   "sha256": [
+    "82059eff5e63df8db86e813ac7cd26ee45f2b56bc70b69cf4e2ea884c7c85d48",
+    "fcc644bdde80ff63a6a3b6c4aa9702014bf51fc6e4b5fda9cbce226f1b9dfc8e"
+   ]
+  },
+  "tsaFood": {
+   "checkedAt": "2026-12-27T13:18:36.747Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "foodUS"
+   ],
+   "sha256": [
+    "6bb9c31dc93acc236c6811332c6ad415eb92d00addbf1289bedec85d6ced1553"
+   ]
+  },
+  "iata": {
+   "checkedAt": "2026-12-27T13:18:36.957Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "batteryAir"
+   ],
+   "sha256": [
+    "e5eb8b218da675ed9fe938be715e13c0badeec68ea31ac1c82a023952e8d60fd",
+    "48ea24e2c9e6557f0983be42a4642745d5d5a1e897a1122739fd7f7e02d790e9"
+   ]
+  },
+  "tsaRazor": {
+   "checkedAt": "2026-12-27T13:18:36.726Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "razorUS"
+   ],
+   "sha256": [
+    "b24e688e9304720706ba009e8928c4466c764ccbcf3e279aa1034088e0a0b0ae",
+    "f96bd4ba49a2145f2bd98dab1e7ec2aa03bb38d871aa15693eb046179936740f"
+   ]
+  },
+  "iataGuidance": {
+   "checkedAt": "2026-12-28T18:13:43.822Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "batteryGuidance"
+   ],
+   "sha256": [
+    "c6d65569762f836f35ab0dd48c5761769e626c146d9fbbdd0658e646e357dc17",
+    "2cf1cfca4d93e637f01940ee09b21c4f9fef51a2b01244ff2389e03b8eb796ac"
+   ]
+  },
+  "personalGB": {
+   "checkedAt": "2026-12-29T23:40:06.904Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "knifeGB",
+    "cartridgeGB",
+    "instrumentGB"
+   ],
+   "sha256": [
+    "5cf2158cdd7bf5c2db4b18f1c4c97f56c98a912fa94983b2cfc1ccadc95f1dd7",
+    "06bdc0b07c6470fcbf8e0d2d85830eb1455216015842ad4cdc663fa938e36f31",
+    "6d84a52a9ab1b21edb6e6aa8d6c33c6c32051ec813b4f1e93162db863f05ac72"
+   ]
+  },
+  "toolsGB": {
+   "checkedAt": "2026-12-29T23:40:06.906Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "toolsGB"
+   ],
+   "sha256": [
+    "49f4baf6402745bd0fb24947d94537c459185165f80a50329bbf2d261f15bb60",
+    "ab590d186b3f3b62b75fca94f51ba06e256a9bb55cead4bd51f0c831826de6e4",
+    "1649e0d2da75371e4587d120f30947a7ca880d1dc5078491d3c8250441740532",
+    "57dce14d291b7284a7dfcf1679beff5af84c5a66ea797fffb44bd3c0fa4610e5",
+    "ed240bcbcc9c116896f12e49a212b885398635b5907d710616f273c05e0b032a",
+    "feb44616c0c43219c5eb7cc0c5c40b5e0cc4af53fb66118dbdd1c76c0481eafc"
+   ]
+  },
+  "medicineGB": {
+   "checkedAt": "2026-12-29T23:40:06.906Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "syringeGB",
+    "medicineGB",
+    "medicalGB"
+   ],
+   "sha256": [
+    "c1eb05a79045d8fbc67ab16dd62e2e95e7055729f0ccfa5dc03ff4059fb4b735",
+    "0ddb6d183378447bde8b46b5e22ca61371ac2401a7b9e8845d484967b4bbba13",
+    "55d1f65ba7c945ab38a4e232d370198c37acc06bf500c168553237c5443b7801",
+    "e580b80e18054de9504eacb61069dfb0fbca3ce0817180bdc4ddacf7c59f8466",
+    "64869da1260c97099734bd7c21dae8ba9371051560bd64d1e4c524465057106f",
+    "a3414a1adce0ce4368e04ecdb961b03578f381efbf59a702fa2a94693a4e7111",
+    "305b3d17dca7df10072b174cb0c1f44fed3f59e2c986c059e177dc65c00d4ab4"
+   ]
+  },
+  "sportsGB": {
+   "checkedAt": "2026-12-29T23:40:06.906Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "polesGB"
+   ],
+   "sha256": [
+    "eae6fcdf259b07b430b4144e8042a9e42f5fcc0cf6415c585ad077fdae774207"
+   ]
+  },
+  "electricalGB": {
+   "checkedAt": "2026-12-29T23:40:06.906Z",
+   "same": true,
+   "pageDate": "",
+   "found": [
+    "straightenerGB"
+   ],
+   "sha256": [
+    "c07132cf457dae46dfac3e50318468cb5539b72f5831d74b27d3d48ca5bbe32d"
+   ]
+  },
+  "glueFAA": {
+   "checkedAt": "2026-12-29T23:40:06.906Z",
+   "same": true,
+   "pageDate": "2024-01-24",
+   "found": [
+    "glueUS"
+   ],
+   "sha256": [
+    "9d4501e91cb86373e19de52e3a010fff896df7f9f51dfdd123f96a3a047fdc3a",
+    "2fe1639c2984c704e6ff4415b41eeb5d2f72fb5d19823a62ea8546256dbb4708"
+   ]
+  },
+  "stoveFAA": {
+   "checkedAt": "2026-12-29T23:40:06.906Z",
+   "same": true,
+   "pageDate": "2026-04-13",
+   "found": [
+    "stoveUS"
+   ],
+   "sha256": [
+    "72b990f62ecbd019b3c9e5130ed0feaa74b1a17fdc5f0e4180741810beba56e4",
+    "e732986ad7581c6370e782b0e99fa2c3fb943abb86d725c99ac38162da4b0223"
+   ]
+  },
+  "diabetesCA": {
+   "checkedAt": "2026-12-29T23:40:06.906Z",
+   "same": true,
+   "pageDate": "2025-12-29",
+   "found": [
+    "insulinCA",
+    "syringeCA"
+   ],
+   "sha256": [
+    "9838e3019b0d6c275d8ef2210d7d593e80c36b4bb17162af429d57d81a1b45a1",
+    "f04be5f9e1bf30f62b029f598f4f1d8039c67fd10f6d84f0a94e0f8ae98a9c35",
+    "8d619cf1e30063617c0002c293493452c376082f289ee46239dc361f17b719fd",
+    "ff31810496f0c5ecf9184146f012141ad17c2994d0a5752cf2978f4b32cdba99"
+   ]
+  }
+ }
+}

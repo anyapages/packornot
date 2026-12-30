@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>%COUNTRY% bag desk</title>
+  %SHARE%
+  <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <script type="module" src="js/page.js"></script>
+  <script type="module" src="js/assistant.js"></script>
+</head>
+<body>
+  <main class="wrap desk">
+    <p class="tagline">%COUNTRY% bag desk</p>
+    <h1>What can you carry into %COUNTRY%?</h1>
+    <p class="lead">Sentences from the %AUTHORITY%, checked on the page when you ask. This desk answers for %COUNTRY% and nowhere else.</p>
+    <section aria-labelledby="ask-title">
+      <h2 id="ask-title">Ask the desk</h2>
+      <p>Try <strong>%SAMPLE%</strong></p>
+      <div id="agent-app">
+        <div data-ns-slot="chat"></div>
+        <div hidden><div data-ns-slot="header"></div><div data-ns-slot="agents"></div></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+      <p id="assistant-status" class="note" role="status">Connecting the desk.</p>
+    </section>
+    <section aria-labelledby="rules-title">
+      <h2 id="rules-title">The rules it uses</h2>
+      <div id="rules" class="rules">%RULES%</div>
+      <div id="entry" class="rules" hidden></div>
+      <p class="note">For agents: <a href="agent-manifest.json">agent-manifest.json</a></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+ "desk": "philippines",
+ "code": "PH",
+ "country": "Philippines",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["PH"],
+ "sources": {
+  "dfa": {"name":"Philippine Department of Foreign Affairs, visa policy","url":"https://evisa.gov.ph/page/policy","dated":null,"readAt":"2026-12-26","part":{"from":"provided that they are holders of passports valid for at least six (6) months beyond the contemplated period of stay","to":"AholdersmayenterthePhili","same":"4d594f1461dd8becd5a973535b1226db5a09800a274edd249b98b56954d6f8ac"}}
+ },
+ "groups": [
+  {"answer":"no_visa","days":30,"source":"dfa","words":"Nationals from the following countries are allowed to enter the Philippines without a visa for an initial stay of thirty (30) days:","passports":["AD","AE","AG","AO","AR","AT","AU","BB","BE","BF","BG","BH","BI","BJ","BN","BO","BS","BT","BW","BZ","CA","CD","CF","CG","CH","CI","CL","CM","CO","CR","CV","CY","CZ","DE","DJ","DK","DM","DO","EC","EE","ER","ES","ET","FI","FJ","FM","FR","GA","GB","GD","GH","GM","GN","GQ","GR","GT","GW","GY","HN","HR","HT","HU","ID","IE","IS","IT","JM","JP","KE","KG","KH","KI","KM","KN","KR","KW","KZ","LA","LC","LI","LR","LS","LT","LU","LV","MA","MC","MG","MH","ML","MM","MN","MR","MT","MU","MV","MW","MX","MY","MZ","NA","NE","NI","NL","NO","NP","NZ","OM","PA","PE","PG","PL","PT","PW","PY","QA","RO","RU","RW","SA","SB","SC","SE","SG","SI","SK","SM","SN","SR","ST","SV","SZ","TD","TG","TH","TJ","TM","TN","TR","TT","TV","TZ","UG","US","UY","UZ","VA","VC","VE","VN","VU","WS","ZA","ZM","ZW"]},
+  {"answer":"no_visa","days":59,"source":"dfa","words":"Countries that are allowed to enter the Philippines visa-free for a stay of fifty-nine (59) days based on existing agreements.","passports":["BR","IL"]},
+  {"answer":"no_visa","days":14,"since":"2025-06-08","source":"dfa","words":"Indian nationals may enter the Philippines without a visa for a non-extendible and non-convertible period of 14 days for tourism and business purposes","passports":["IN"]},
+  {"answer":"no_visa","days":14,"since":"2026-01-16","onlyIf":"The person arrives at Manila (Ninoy Aquino) or Mactan-Cebu airport.","onlyIfWords":"Entry under this visa-free privilege shall be allowed only through the following designated ports of entry:","otherwise":"visa_needed","source":"dfa","words":"Chinese nationals may enter the Philippines without a visa for a non-extendible and non-convertible period of 14 days for tourism and business purposes","passports":["CN"]},
+  {"answer":"no_visa","days":14,"source":"dfa","words":"Hong Kong SAR passport holders may enter the Philippines visa-free for an initial stay of fourteen (14) days.","passports":["HK"]},
+  {"answer":"no_visa","days":14,"source":"dfa","words":"Macau SAR passport holders may enter the Philippines without a visa for an initial stay of fourteen (14) days","passports":["MO"]},
+  {"answer":"online_permission","name":"MECO ETA","days":30,"source":"dfa","words":"MECO ETA holders may enter the Philippines visa-free for an initial stay of thirty (30) days.","passports":["TW"]}
+ ],
+ "everyoneElse": {"answer":"visa_needed","source":"dfa","words":"Nationals of other countries not indicated/included in the above-mentioned Executive order No. 408 are considered VISA-REQUIRED NATIONALS"},
+ "exceptions": [
+  {"holds":"A valid visa or residence permit from the USA, Japan, Australia, Canada, a Schengen country, Singapore or the UK","effect":"no_visa, 30 days","source":"dfa","words":"may enter the Philippines without a visa for a non-extendible period of 30 days for tourism","passports":["IN"]}
+ ],
+ "transit": [
+  {"source":"dfa","words":"Chinese nationals transiting through the Philippines en route to a third country are required to obtain a Philippine transit visa prior to entry.","passports":["CN"]}
+ ],
+ "passportValidity": [
+  {"source":"dfa","words":"provided that they are holders of passports valid for at least six (6) months beyond the contemplated period of stay","for":["no_visa"]}
+ ],
+ "apply": {"url":"https://evisa.gov.ph/","name":"Philippine e-Visa"}
+}

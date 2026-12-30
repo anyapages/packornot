@@ -1,0 +1,22 @@
+{
+ "desk": "singapore",
+ "code": "SG",
+ "country": "Singapore",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["SG"],
+ "sources": {
+  "ica": {"name":"Immigration & Checkpoints Authority, visa guidelines","url":"https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines","dated":"2026-11-25","readAt":"2026-12-26","part":{"from":"If you hold a travel document issued by one of the countries or places listed below, you will need a valid Singapore entry visa to travel to, and seek entry, into Singapore.","to":"eople'sRepublicofChina(P","same":"a74f544471779d25ec022757152a83bd9de350f64dce4b860a37b01317f8313b"}}
+ },
+ "groups": [
+  {"answer":"visa_needed","source":"ica","words":"If you hold a travel document issued by one of the countries or places listed below, you will need a valid Singapore entry visa to travel to, and seek entry, into Singapore.","passports":["AF","AM","AZ","BD","BY","DZ","EG","GE","IN","IQ","IR","JO","KG","KP","KZ","LB","LY","MA","MD","ML","NG","PK","RU","SD","SO","SS","SY","TJ","TM","TN","UA","UZ","XK","YE"]},
+  {"answer":"visa_needed","line":"Other Travel Documents that Require a Visa","source":"ica","words":"A Palestinian Authority passport","passports":["PS"]}
+ ],
+ "everyoneElse": {"answer":"no_visa","days":null,"daysNote":"Your period of stay is determined by the electronic visit pass (e-Pass) issued to you at the checkpoint.","source":"ica","words":"If you hold a travel document issued by one of the countries or places listed below, you will need a valid Singapore entry visa to travel to, and seek entry, into Singapore.","basis":"Not on the official list of passports that need a visa.","list":"visa list"},
+ "exceptions": [
+  {"effect":"Transit without a visa may be possible.","source":"ica","words":"You may be eligible for the Visa Free Transit Facility (VFTF) if you are a national of:","passports":["AM","AZ","BY","GE","IN","KG","KZ","MD","RU","TJ","TM","UA","UZ"]}
+ ],
+ "before": [
+  {"source":"ica","words":"The SG Arrival Card is not a visa. You must still submit your SG Arrival Card within 3 days before arriving in Singapore."}
+ ],
+ "apply": {"url":"https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines","missions":"https://www.mfa.gov.sg/i-need-help-overseas/find-an-overseas-mission/","name":"Immigration & Checkpoints Authority"}
+}

@@ -1,0 +1,58 @@
+{
+  "desk": "morocco",
+  "country": "Morocco",
+  "code": "MA",
+  "city": "Casablanca",
+  "airport": {"code": "CMN", "icao": "GMMN", "timeZone": "Africa/Casablanca", "lat": 33.3675, "lon": -7.59},
+  "authority": "Moroccan Agency for Medicines and Health Products, with UK Foreign Office advice for Morocco",
+  "contact": {"name": "Controlled Substances Unit, phone and email are on this form", "who": "the Controlled Substances Unit in Morocco", "url": "https://www.incb.org/incb/uploads/documents/Travellers/files/MOR_ENG_2026.pdf"},
+  "sources": {
+    "form": {"name": "Morocco's own form for travellers with controlled medicines, published by the UN drug control board", "url": "https://www.incb.org/incb/uploads/documents/Travellers/files/MOR_ENG_2026.pdf", "same": "8c5f398b8659ca7b48e3cb46440b8c196a90795548f7f74f180f5cf08157dd36", "stated": "2026-08-10"},
+    "ukfo": {"name": "UK Foreign Office, safety advice for Morocco", "url": "https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security", "by": "the United Kingdom"}
+  },
+  "rules": {
+    "controlled": {"verdict": "permission", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "also": ["Doctor’s certificate endorsed by the health authorities of the country of residence", "Valid medical prescription"], "note": "Morocco ticks this on its form, and gives no time for how long it takes. The form does not name medicines. The UN lists codeine as a narcotic drug, and amfetamine, methylphenidate and zolpidem as psychotropic substances.", "bring": ["certificate", "doctor", "prescription", "request", "release"]},
+    "maybe": {"verdict": "ask", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "note": "The form is for medicines under UN control and does not name this one."},
+    "ordinary": {"verdict": "ask", "note": "We found no rule on an official page we could read that names everyday medicines."},
+    "airport": {"verdict": "ask", "source": "ukfo", "words": "You should expect a long jail sentence and heavy fines for these actions, including when transiting through the country.", "note": "This is about illegal drugs. We found no rule about prescribed medicines for people who stay inside the airport."},
+    "drone": {"verdict": "permission", "source": "ukfo", "words": "If you plan to bring a drone to Morocco, you must get permission from the Directorate General for Civil Aviation (in French) to fly a drone.", "also": ["If you do not, you risk fines and confiscation of your equipment."], "note": "The UK page says that without it you risk fines and losing the drone."},
+    "cbd": {"verdict": "ask", "note": "We found no rule on an official page we could read that names CBD."},
+    "vape": {"verdict": "ask", "note": "We found no rule on an official page we could read that names vapes."},
+    "plastic": {"verdict": "ask", "note": "We found no rule on an official page we could read that names plastic bags in luggage."},
+    "binoculars": {"verdict": "ask", "note": "We found no rule on an official page we could read that names binoculars."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."}
+  },
+  "questions": {
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "options": [{"say": "codeine", "enter": "controlled"}, {"say": "pseudoephedrine", "enter": "maybe"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "sleep": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "options": [{"say": "zolpidem", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Certificate issued by the health authorities of the country of destination", "options": [{"say": "codeine", "enter": "controlled"}, {"say": "tramadol", "enter": "maybe"}, {"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]}
+  },
+  "papers": {
+    "certificate": {"name": "A certificate from Morocco's health authorities", "source": "form", "words": "Certificate issued by the health authorities of the country of destination"},
+    "doctor": {"name": "A doctor's certificate, endorsed by the health authorities where you live", "source": "form", "words": "Doctor’s certificate endorsed by the health authorities of the country of residence"},
+    "prescription": {"name": "Your prescription", "source": "form", "words": "Valid medical prescription"},
+    "request": {"name": "Your request in writing", "source": "form", "words": "Patient’s written request"},
+    "release": {"name": "A release paper, if the medicine is not sold in Morocco", "source": "form", "words": "Authorization of release for consumption (for medicines not sold in Morocco), issued by the Moroccan health authorities"}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "controlled", "transit": "airport"},
+    {"id": "tramadol", "name": "Tramadol", "aliases": ["tramadol painkillers", "ultram", "tramal"], "enter": "maybe", "transit": "airport"},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "ordinary"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "maybe", "transit": "airport"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "maybe", "transit": "airport"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "controlled", "transit": "airport"},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "controlled", "transit": "airport"},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "controlled", "transit": "airport"},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cannabidiol", "cbd gummies"], "enter": "cbd", "transit": "airport"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "ordinary"},
+    {"id": "plastic-bag", "name": "Plastic carrier bag", "aliases": ["plastic bag", "plastic bags", "carrier bag", "shopping bag"], "enter": "plastic"},
+    {"id": "drone", "name": "Drone", "aliases": ["drones", "unmanned aircraft"], "enter": "drone"},
+    {"id": "binoculars", "name": "Binoculars", "aliases": ["binocular", "field glasses"], "enter": "binoculars"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "transit": "airport", "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "transit": "airport", "enter": "?sleep"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "transit": "airport", "enter": "?pain"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "enter": "ordinary"}
+  ]
+}

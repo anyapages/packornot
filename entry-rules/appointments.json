@@ -1,0 +1,20 @@
+{
+  "about": "What one outside visa company says on its own public pages. Link only. Never sign in to, search or automate a booking site.",
+  "company": "VFS Global",
+  "readAt": "2026-12-26",
+  "free": {
+    "url": "https://www.vfsglobal.com/en/PDF/media-releases/2026/MR_EN_Turkeiy-pre-peak-media-Alert_2022026-002.pdf",
+    "words": [
+      "It is vital to remember that visa appointments are free and must only be booked through our official website.",
+      "VFS Global does not partner with external agents for appointments, nor do we influence visa decisions."
+    ]
+  },
+  "terms": {
+    "url": "https://www.vfsglobal.com/en/general/terms-and-conditions.html",
+    "words": [
+      "it is not permitted to license, add, modify, deface, hack, misuse or abuse VFS Global’ website or the contents therein.",
+      "Appointments and services are either paid for in advance online, or during your actual appointment within VFS Global offices."
+    ],
+    "automatedAccess": "The page we read has no sentence about automated access. The booking sites may have their own terms. We did not open them."
+  }
+}

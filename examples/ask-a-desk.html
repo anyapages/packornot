@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ask a desk</title>
+<script type="module">
+// Ask
+const desk = "http://localhost:4914";
+const request = "Entering the country: vape, paracetamol?";
+const prompt = document.createElement("p");
+prompt.textContent = `Ask Japan’s desk on its own website? This sends “${request}”`;
+const yes = document.createElement("button");
+const no = document.createElement("button");
+yes.textContent = "Yes, ask";
+no.textContent = "No";
+const result = document.createElement("pre");
+document.body.append(prompt, yes, no, result);
+no.onclick = () => {
+  yes.disabled = no.disabled = true;
+  result.textContent = "Nothing sent.";
+};
+yes.onclick = async () => {
+  yes.disabled = no.disabled = true;
+  const { ActionBridgeClient } = await import(`${desk}/runtime/action-transport.js`);
+  const bridge = new ActionBridgeClient(`${desk}/bridge/action-bridge.html`, "Japan");
+  try {
+    await bridge.connect();
+    const { answers } = await bridge.request("execute", {
+      name: "check_items", args: { request, visit: "Entering the country" },
+      requestId: crypto.randomUUID(), slyData: {},
+    });
+    result.textContent = JSON.stringify(answers, null, 2);
+  } finally {
+    bridge.dispose();
+  }
+};
+// Show
+</script>
+<body></body>
+</html>

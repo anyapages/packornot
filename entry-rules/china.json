@@ -1,0 +1,29 @@
+{
+ "desk": "china",
+ "code": "CN",
+ "country": "China",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["CN"],
+ "sources": {
+  "unilateral": {"name":"National Immigration Administration, visa-free policy for 49 countries","url":"https://en.nia.gov.cn/n147418/n147463/c243290/content.html","dated":"2026-12-01","readAt":"2026-12-26","part":{"from":"Holders of ordinary passports from the countries listed below may enter China without a visa for business, tourism, visiting relatives and friends, exchange visits, or transit, for stays of no more than 30 days.","to":"alImmigrationAdministrat","same":"922f1edd71abd7189cd705c1706b392e64635fd5f7bc7db4c02929b9b97423b6"}},
+  "qa": {"name":"National Immigration Administration, questions on the visa waiver","url":"https://en.nia.gov.cn/n147418/n147463/c243408/content.html","dated":null,"readAt":"2026-12-26"},
+  "mutual": {"name":"National Immigration Administration, mutual visa exemption agreements","url":"https://en.nia.gov.cn/n147418/n147463/c181470/content.html","dated":"2025-04-14","readAt":"2026-12-26","part":{"from":"Details of Mutual Visa Exemption Agreements","to":"acumulativetotalof90days","same":"2d7dfdfc38c0b28daa8bac05137b24239b298eec51b18c31cfb30aeb4b2bd2b9"}},
+  "transit": {"name":"National Immigration Administration, visa-free transit","url":"https://en.nia.gov.cn/n147418/n147463/c183412/content.html","dated":null,"readAt":"2026-12-26"}
+ },
+ "groups": [
+  {"answer":"no_visa","days":30,"until":"2028-12-31","source":"unilateral","words":"Holders of ordinary passports from the countries listed below may enter China without a visa for business, tourism, visiting relatives and friends, exchange visits, or transit, for stays of no more than 30 days.","passports":["AD","AR","AT","AU","BE","BG","BH","BR","CA","CH","CL","CY","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU","IE","IS","IT","JP","KR","KW","LI","LU","LV","MC","ME","MK","MT","NL","NO","NZ","OM","PE","PL","PT","RO","RU","SA","SE","SI","SK","UY"]},
+  {"answer":"no_visa","days":30,"source":"qa","words":"They can stay in China for no more than 30 days without a visa.","passports":["BN"]},
+  {"answer":"no_visa","days":90,"per":180,"line":"Ordinary passports","source":"mutual","words":"The maximum stay is limited to 90 days within every 180-day period.","passports":["AL","AM","BA"]},
+  {"answer":"no_visa","days":30,"line":"Ordinary or valid passports, 30 days","note":"For many of these the total is also limited, for example to 90 days in 180.","source":"mutual","words":"Details of Mutual Visa Exemption Agreements","passports":["AE","AG","BB","BS","BY","DM","EC","FJ","GD","GE","KZ","MV","QA","RS","SB","SC","SG","SR","TH","TO","WS"]},
+  {"answer":"no_visa","months":3,"line":"Valid passports, Within 3 months","source":"mutual","words":"Details of Mutual Visa Exemption Agreements","passports":["SM"]},
+  {"answer":"no_visa","days":60,"line":"Valid passports, 60 days","source":"mutual","words":"Details of Mutual Visa Exemption Agreements","passports":["MU"]}
+ ],
+ "everyoneElse": {"answer":"ask_first","source":"unilateral","words":"Those who do not meet the visa-free requirements must still obtain a visa before traveling to China.","note":"The list of agreements is from April 2025, so a newer agreement may be missing. Hong Kong, Macao and Taiwan have their own arrangements."},
+ "passportValidity": [
+  {"source":"qa","words":"For foreign nationals, an ordinary passport valid for at least the duration of intended stay in China is needed.","for":["no_visa"]}
+ ],
+ "exceptions": [
+  {"holds":"An onward ticket to a third country or region","effect":"no_visa for transit only","source":"transit","words":"may enter visa-free through any of the designated 65 open exit-entry ports in 24 provinces, autonomous regions and municipalities directly under the Central Government and stay in the permitted areas for no more than 10 days","passports":["AE","AL","AR","AT","AU","BA","BE","BG","BN","BR","BY","CA","CH","CL","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU","ID","IE","IS","IT","JP","KG","KR","LT","LU","LV","MC","ME","MK","MT","MX","NL","NO","NZ","PL","PT","QA","RO","RS","RU","SE","SG","SI","SK","UA","US","VN"]}
+ ],
+ "apply": {"url":"https://www.visaforchina.cn/globle/","note":"Or the nearest Chinese embassy or consulate.","outside":"Chinese Visa Application Service Center","name":"Chinese Visa Application Service Center"}
+}

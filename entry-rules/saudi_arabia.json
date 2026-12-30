@@ -1,0 +1,14 @@
+{
+ "desk": "saudi_arabia",
+ "code": "SA",
+ "country": "Saudi Arabia",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["SA"],
+ "sources": {
+
+ },
+ "groups": [],
+ "everyoneElse": {"answer":"ask_first","note":"This needs an answer from the authority itself. Ask before you book."},
+ "why": "The official page shows its text only with a script.",
+ "apply": {"url":"https://ksavisa.sa/","name":"Visit Saudi, visas"}
+}

@@ -1,0 +1,64 @@
+{
+  "desk": "finland",
+  "country": "Finland",
+  "code": "FI",
+  "city": "Helsinki",
+  "airport": {"code": "HEL", "icao": "EFHK", "timeZone": "Europe/Helsinki", "lat": 60.3184, "lon": 24.9633},
+  "authority": "Finnish Medicines Agency (Fimea) and Finnish Customs",
+  "contact": {"name": "Finnish Medicines Agency (Fimea)", "who": "the Finnish Medicines Agency", "url": "https://fimea.fi/en/for_public/travellers_medicines"},
+  "sources": {
+    "fimea": {"name": "Finnish Medicines Agency (Fimea)", "url": "https://fimea.fi/en/for_public/travellers_medicines"},
+    "customs": {"name": "Finnish Customs, travellers' medicines", "url": "https://tulli.fi/en/restrictions/medicines/travel"},
+    "vapes": {"name": "Finnish Customs, e-cigarettes", "url": "https://tulli.fi/en/restrictions/e-cigarettes/traveller-imports"},
+    "snus": {"name": "Finnish Customs, snus and nicotine pouches", "url": "https://tulli.fi/en/restrictions/snus/traveller-imports"},
+    "eufood": {"name": "European Union, Your Europe", "url": "https://europa.eu/youreurope/citizens/travel/carry/meat-dairy-animal/index_en.htm"}
+  },
+  "rules": {
+    "controlled": {"verdict": "papers", "label": "Papers, 30 days from Schengen or 14", "source": "fimea", "words": "If you carry a medicinal product classified as a narcotic, you can bring a quantity equivalent to 30 days’ supply", "also": ["If you carry a medicinal product classified as a narcotic, you can bring a quantity equivalent to 14 days’s supply", "For carrying products, you also need a Schengen certificate"], "note": "From a Schengen country such as Switzerland: 30 days, with a Schengen certificate. From outside Schengen, Dublin and London included: 14 days. The page does not list which medicines count as narcotics, so check yours with Fimea.", "bring": ["prescription", "schengen"]},
+    "ordinary": {"verdict": "fine", "label": "Up to 3 months from outside the EEA", "source": "customs", "words": "If you are arriving in Finland from outside the EU and the EEA, you may bring in medicines for personal use in a quantity corresponding to no more than three months’ use.", "note": "From the EU or EEA, up to one year's use. A prescription medicine needs its prescription."},
+    "unsure": {"verdict": "ask", "source": "customs", "words": "Even if a medicine is freely available in your travel destination, in Finland it may require a prescription or may be classified as a narcotic substance.", "note": "The pages we read do not name this one."},
+    "vape": {"verdict": "fine", "label": "Up to 10 ml of liquid, from age 18", "source": "vapes", "words": "From your travels, you can bring in 10 millilitres of nicotine liquid at most.", "note": "That is five 2 ml vapes, from anywhere, only for yourself."},
+    "snus": {"verdict": "fine", "label": "Up to 1 kg a day, from age 18", "source": "snus", "words": "This means that during one calendar day, you can bring in for example 800 grams of snus and 200 grams of nasal tobacco.", "note": "Only for yourself, not as a gift."},
+    "pouches": {"verdict": "fine", "label": "Up to 1 kg, from age 18", "source": "snus", "words": "You can bring a total of 1 000 grams i.e. one kilogram of nicotine pouches to Finland.", "note": "Only for yourself, not as a gift."},
+    "cbd": {"verdict": "ask", "note": "The Finnish pages we could read do not name CBD."},
+    "meat": {"verdict": "no", "label": "Not allowed from outside the EU", "exceptFrom": ["EU"], "source": "eufood", "words": "If you travel to the EU from a non-EU country, you are not allowed to bring any meat or dairy products with you.", "also": ["If you are carrying any meat or dairy products, which you have not declared they will be confiscated and destroyed, you may also be fined or face criminal prosecution."], "note": "This is for journeys that start outside the EU, London included. The page has other rules for journeys inside the EU."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "customs", "words": "Even if a medicine is freely available in your travel destination, in Finland it may require a prescription or may be classified as a narcotic substance.", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "customs", "words": "Even if a medicine is freely available in your travel destination, in Finland it may require a prescription or may be classified as a narcotic substance.", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."},
+    "schengen30": {"verdict": "papers", "label": "Bring your papers, 30 days at most", "source": "fimea", "words": "If you carry a medicinal product classified as a narcotic, you can bring a quantity equivalent to 30 days’ supply", "also": ["For carrying products, you also need a Schengen certificate"], "note": "From a Schengen country you also need a Schengen certificate.", "bring": ["prescription", "schengen"]},
+    "outside14": {"verdict": "papers", "label": "Bring your papers, 14 days at most", "source": "fimea", "words": "If you carry a medicinal product classified as a narcotic, you can bring a quantity equivalent to 14 days’s supply", "note": "This is for journeys from outside Schengen, Dublin and London included.", "bring": ["prescription"]},
+    "days30Over": {"verdict": "no", "label": "Not allowed, over the limit", "source": "fimea", "words": "If you carry a medicinal product classified as a narcotic, you can bring a quantity equivalent to 30 days’ supply"},
+    "days14Over": {"verdict": "no", "label": "Not allowed, over the limit", "source": "fimea", "words": "If you carry a medicinal product classified as a narcotic, you can bring a quantity equivalent to 14 days’s supply", "note": "This is for journeys from outside Schengen."}
+  },
+  "questions": {
+    "days30": {"ask": "How many days will your supply last?", "help": "Count what you carry, at the dose on the label.", "source": "fimea", "words": "If you carry a medicinal product classified as a narcotic, you can bring a quantity equivalent to 30 days’ supply", "options": [{"say": "30 days or less", "enter": "schengen30"}, {"say": "more than 30 days", "enter": "days30Over"}, {"say": "not sure", "enter": "notSure"}]},
+    "days14": {"ask": "How many days will your supply last?", "help": "Count what you carry, at the dose on the label.", "source": "fimea", "words": "If you carry a medicinal product classified as a narcotic, you can bring a quantity equivalent to 14 days’s supply", "options": [{"say": "14 days or less", "enter": "outside14"}, {"say": "more than 14 days", "enter": "days14Over"}, {"say": "not sure", "enter": "notSure"}]},
+    "from": {"ask": "Where does your journey start?", "help": "Switzerland, Germany and France are in Schengen. Ireland and the United Kingdom are not.", "source": "fimea", "words": "If you carry a medicinal product classified as a narcotic, you can bring a quantity equivalent to 14 days’s supply", "options": [{"say": "a Schengen country", "enter": "?days30"}, {"say": "outside Schengen", "enter": "?days14"}, {"say": "not sure", "enter": "notSure"}]},
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "customs", "words": "Even if a medicine is freely available in your travel destination, in Finland it may require a prescription or may be classified as a narcotic substance.", "options": [{"say": "pseudoephedrine", "enter": "unsure"}, {"say": "codeine", "enter": "?from"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "sleep": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "customs", "words": "Even if a medicine is freely available in your travel destination, in Finland it may require a prescription or may be classified as a narcotic substance.", "options": [{"say": "zolpidem", "enter": "?from"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "customs", "words": "Even if a medicine is freely available in your travel destination, in Finland it may require a prescription or may be classified as a narcotic substance.", "options": [{"say": "codeine", "enter": "?from"}, {"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "brand": {"ask": "Is paracetamol the only active ingredient?", "help": "Paracetamol is also called acetaminophen. The same brands sell cold, night and extra-strong versions with more in them.", "source": "customs", "words": "Even if a medicine is freely available in your travel destination, in Finland it may require a prescription or may be classified as a narcotic substance.", "options": [{"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "something else too", "enter": "?cold"}, {"say": "not sure", "enter": "notSure"}]}
+  },
+  "papers": {
+    "prescription": {"name": "The prescription, or a medical certificate", "source": "fimea", "words": "For prescription drugs, you must have a prescription or a medical certificate issued by an authorised person"},
+    "schengen": {"name": "The Schengen certificate, if you come from a Schengen country", "source": "fimea", "words": "For carrying products, you also need a Schengen certificate"}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "?from"},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "unsure"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "unsure"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "?from"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "?from"},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "?from"},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "?from"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "ordinary"},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cannabidiol", "hemp oil"], "enter": "cbd"},
+    {"id": "snus", "name": "Snus", "aliases": ["oral tobacco", "chewing tobacco"], "enter": "snus"},
+    {"id": "nicotine-pouches", "name": "Nicotine pouches", "aliases": ["nicotine pouch", "zyn", "velo"], "enter": "pouches"},
+    {"id": "meat", "name": "Meat or cheese", "aliases": ["meat", "cheese", "sausage", "ham", "dairy"], "enter": "meat"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "enter": "?sleep"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "enter": "?pain"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "enter": "?brand"}
+  ]
+}

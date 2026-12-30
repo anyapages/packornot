@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- A made-up guest house with the box on its page. Start the sites, then serve this folder from
+     any other address, for example with `python3 -m http.server 5000`. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example guest house</title>
+<style>body { font: 1.1rem/1.5 Georgia, serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; } iframe { max-width: 100%; }</style>
+<h1>Your stay in Japan</h1>
+<p>This guest house is made up. It shows the box on somebody else’s page.</p>
+<h2>Before you pack</h2>
+<!-- Box -->
+<iframe src="http://localhost:4900/box.html?to=japan" title="Can I bring it?" width="360" height="600" style="border:0"></iframe>
+<!-- End -->
+<p>Check-in starts at three in the afternoon.</p>
+</html>

@@ -1,0 +1,59 @@
+{
+  "desk": "tanzania",
+  "country": "Tanzania",
+  "code": "TZ",
+  "city": "Dar es Salaam",
+  "airport": {"code": "DAR", "icao": "HTDA", "timeZone": "Africa/Dar_es_Salaam", "lat": -6.8735, "lon": 39.2073},
+  "authority": "Government of Tanzania and Tanzania Civil Aviation Authority",
+  "contact": {"name": "The health authority, phone and email are on this form", "who": "the health authority of Tanzania", "url": "https://www.incb.org/documents/Travellers/files/URT_ENG_2024.pdf"},
+  "sources": {
+    "notice": {"name": "Government of Tanzania, notice to travellers", "url": "https://www.il.tzembassy.go.tz/resources/view/notice-to-travelers-planning-to-visit-tanzania", "dated": "Visit Tanzania (\\d{1,2} \\w+ \\d{4}) News and Events"},
+    "form": {"name": "Tanzania's own form for travellers with controlled medicines, published by the UN drug control board", "url": "https://www.incb.org/documents/Travellers/files/URT_ENG_2024.pdf", "same": "889b42e62b8a83a286f81e9dfcb05a5be6ab41ad792b6d7e3f3001e9a5c4d6fc", "stated": "2024-09-10"},
+    "tcaa": {"name": "Tanzania Civil Aviation Authority", "url": "https://www.tcaa.go.tz/pages/drones", "dated": "Last updated: (\\d{1,2} \\w+ \\d{4})"},
+    "ukfo": {"name": "UK Foreign Office, safety advice for Tanzania", "url": "https://www.gov.uk/foreign-travel-advice/tanzania/safety-and-security", "by": "the United Kingdom"}
+  },
+  "rules": {
+    "plastic": {"verdict": "no", "source": "notice", "words": "from 1st June 2019 all plastic carrier bags, regardless of their thickness will be prohibited from being imported, exported, manufactured, sold, stored, supplied and used in Mainland Tanzania.", "also": ["Special desk will be designated at all entry points for surrender of plastics carrier bags that visitors may be bringing into Tanzania."], "note": "The notice asks visitors not to pack them in a suitcase or hand luggage, and names a desk at each entry point where you hand them over. It speaks of mainland Tanzania."},
+    "zip": {"verdict": "fine", "label": "Permitted for toiletries", "source": "notice", "words": "Plastics carrier items known as \"ziploc bags\" that are specifically used to carry toiletries will be permitted", "note": "Take it home again. The notice expects it to stay with you."},
+    "controlled": {"verdict": "papers", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination", "also": ["Valid medical prescription", "30 days dose"], "note": "Up to a 30 days dose. The form does not name medicines. The UN lists codeine as a narcotic drug, and amfetamine, methylphenidate and zolpidem as psychotropic substances.", "bring": ["prescription"]},
+    "maybe": {"verdict": "ask", "source": "form", "words": "Valid medical prescription", "note": "The form is for medicines under UN control and does not name this one."},
+    "ordinary": {"verdict": "ask", "note": "We found no rule on an official page we could read that names everyday medicines."},
+    "cbd": {"verdict": "ask", "label": "Best left at home. Ask first", "source": "ukfo", "words": "Some ‘herbal highs’ and products containing cannabidiol (CBD) are illegal in Tanzania.", "also": ["Travellers are advised to ensure they do not try to enter Tanzania with skincare products and e-cigarette refills containing CBD."], "note": "The sentence does not say if every CBD product is meant."},
+    "vape": {"verdict": "ask", "source": "ukfo", "words": "Travellers are advised to ensure they do not try to enter Tanzania with skincare products and e-cigarette refills containing CBD.", "note": "That is about refills with CBD. We found no rule about vapes without it."},
+    "airport": {"verdict": "ask", "source": "ukfo", "words": "There may be severe penalties, including lengthy prison sentences which can be applied both for supplying and simple possession of any drugs, including when transiting through the airport.", "note": "This is about illegal drugs. We found no rule about prescribed medicines for people who stay inside the airport."},
+    "drone": {"verdict": "permission", "source": "tcaa", "words": "Without TCAA Import Permit, the drone will be confiscated at the entry point upon arrival", "apply": {"days": 21, "words": "The above applications shall be done by an applicant at least THREE WEEKS before coming to Tanzania."}},
+    "binoculars": {"verdict": "ask", "note": "We found no rule on an official page we could read that names binoculars."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."}
+  },
+  "questions": {
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination", "options": [{"say": "pseudoephedrine", "enter": "maybe"}, {"say": "codeine", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "sleep": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination", "options": [{"say": "zolpidem", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination", "options": [{"say": "tramadol", "enter": "maybe"}, {"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "ordinary"}, {"say": "codeine", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]}
+  },
+  "papers": {
+    "prescription": {"name": "The original prescription, to show at customs", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination"}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "controlled", "transit": "airport"},
+    {"id": "tramadol", "name": "Tramadol", "aliases": ["tramadol painkillers", "ultram", "tramal"], "enter": "maybe", "transit": "airport"},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "ordinary"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "maybe", "transit": "airport"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "maybe", "transit": "airport"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "controlled", "transit": "airport"},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "controlled", "transit": "airport"},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "controlled", "transit": "airport"},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cannabidiol", "cbd gummies"], "enter": "cbd", "transit": "airport", "arrests": true},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "ordinary"},
+    {"id": "plastic-bag", "name": "Plastic carrier bag", "aliases": ["plastic bag", "plastic bags", "carrier bag", "shopping bag"], "enter": "plastic"},
+    {"id": "zip-bag", "name": "Zip bag for toiletries", "aliases": ["ziploc", "ziploc bag", "zip bag", "toiletries bag"], "enter": "zip"},
+    {"id": "drone", "name": "Drone", "aliases": ["drones", "unmanned aircraft"], "enter": "drone"},
+    {"id": "binoculars", "name": "Binoculars", "aliases": ["binocular", "field glasses"], "enter": "binoculars"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "transit": "airport", "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "transit": "airport", "enter": "?sleep"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "transit": "airport", "enter": "?pain"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "enter": "ordinary"}
+  ],
+  "arrests": {"source": "ukfo", "words": "Penalties for importing and trafficking controlled substances can be severe, including up to 30 years’ imprisonment in some cases.", "note": "The UK Foreign Office says this about controlled drugs in Tanzania, right after its lines on CBD."}
+}

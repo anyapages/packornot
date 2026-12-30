@@ -1,0 +1,60 @@
+{
+  "desk": "kenya",
+  "country": "Kenya",
+  "code": "KE",
+  "city": "Nairobi",
+  "airport": {"code": "NBO", "icao": "HKJK", "timeZone": "Africa/Nairobi", "lat": -1.3189, "lon": 36.9282},
+  "authority": "National Environment Management Authority, Pharmacy and Poisons Board, and Kenya Revenue Authority",
+  "contact": {"name": "Pharmacy and Poisons Board", "who": "the Pharmacy and Poisons Board of Kenya", "url": "https://web.pharmacyboardkenya.org/"},
+  "sources": {
+    "nema": {"name": "National Environment Management Authority, Kenya", "url": "https://nema.go.ke/ban-on-plastic-carrier-bags/"},
+    "form": {"name": "Kenya's own form for travellers with controlled medicines, published by the UN drug control board", "url": "https://www.incb.org/documents/Travellers/files/KEN_ENG_2024.pdf", "same": "6341922cea2c8064d5f0bb84c18e0fc2d6c0575826946af6e2899eb90ba91d72", "stated": "2024-03-18"},
+    "customs": {"name": "Kenya Revenue Authority, questions from passengers", "url": "https://www.kra.go.ke/helping-tax-payers/faqs/passenger-terminal-clearance-in-kenya"},
+    "ukfo": {"name": "UK Foreign Office, entry rules for Kenya", "url": "https://www.gov.uk/foreign-travel-advice/kenya/entry-requirements", "by": "the United Kingdom"},
+    "canada": {"name": "Government of Canada, travel advice for Kenya", "url": "https://travel.gc.ca/destinations/kenya", "by": "Canada"}
+  },
+  "rules": {
+    "plastic": {"verdict": "no", "source": "nema", "words": "Category 1: Plastic carrier bags- All bags in this category are banned.", "also": ["Flat bags used for carrying items outside industrial setting e.g. groceries, garbage, are banned."], "note": "We found no line about small zip bags for toiletries on a page this file can quote. Leave carrier bags at home."},
+    "dutyfree": {"verdict": "no", "label": "Not allowed past the entry point", "source": "nema", "words": "However, any traveler coming into Kenya with duty free bags shall be required to leave the same at the entry points.", "note": "Leave the bag at the entry point. This sentence does not settle what you can bring up to the checkpoint or what you can keep from inside the bag."},
+    "zip": {"verdict": "ask", "source": "nema", "words": "Flat bags used for carrying items outside industrial setting e.g. groceries, garbage, are banned.", "note": "The page does not say whether a small zip bag for toiletries counts."},
+    "controlled": {"verdict": "papers", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination", "also": ["Valid medical prescription"], "note": "The form gives a limit of 30 for each kind, under a heading that reads Days or Quantities/Doses. The form does not name medicines. The UN lists codeine as a narcotic drug, and amfetamine, methylphenidate and zolpidem as psychotropic substances.", "needs": ["customs"], "bring": ["prescription"]},
+    "maybe": {"verdict": "ask", "source": "customs", "words": "All restricted goods imported into the country need authorization by relevant Government Institutions", "also": ["Drones Medicaments Plants and Plant material"], "note": "Customs lists medicines among restricted goods and does not say how much a traveller may carry. The page does not name this one."},
+    "drone": {"verdict": "permission", "source": "ukfo", "words": "It is illegal to import or export drones without prior approval from the Kenya Civil Aviation Authority ( KCAA ) .", "apply": {"words": "Contact the KCAA well in advance of travel if you wish to bring a drone to Kenya."}},
+    "cbd": {"verdict": "ask", "note": "We found no rule on an official page we could read that names CBD."},
+    "vape": {"verdict": "ask", "source": "canada", "words": "Smoking, including the use of shishas and e-cigarettes, is prohibited in all public places.", "note": "That is about using one in public. We found no rule on bringing one in."},
+    "binoculars": {"verdict": "ask", "note": "We found no rule on an official page we could read that names binoculars."},
+    "notSure": {"verdict": "ask", "label": "Read the box before you fly", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination", "note": "The answer depends on what is in it. Until you know, treat it as a medicine that needs permission."},
+    "otherMedicine": {"verdict": "ask", "label": "Check its other ingredients first", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination", "note": "We only have rules here for the ingredients this desk named. Ask with the name on the box."}
+  },
+  "questions": {
+    "cold": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination", "options": [{"say": "pseudoephedrine", "enter": "maybe"}, {"say": "codeine", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "sleep": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination", "options": [{"say": "zolpidem", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]},
+    "pain": {"ask": "Does the packet list any of these?", "many": true, "help": "Look for “active ingredients” on the box. Choose every one of these that it lists.", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination", "options": [{"say": "tramadol", "enter": "maybe"}, {"say": "only paracetamol", "also": ["only acetaminophen"], "enter": "maybe"}, {"say": "codeine", "enter": "controlled"}, {"say": "none of these", "enter": "otherMedicine"}, {"say": "not sure", "enter": "notSure"}]}
+  },
+  "papers": {
+    "prescription": {"name": "The original prescription, to show at customs", "source": "form", "words": "Presentation of the original prescription at the Customs of the country of destination"}
+  },
+  "items": [
+    {"id": "codeine", "name": "Codeine painkillers", "aliases": ["co-codamol", "tylenol 3", "solpadeine"], "enter": "controlled"},
+    {"id": "tramadol", "name": "Tramadol", "aliases": ["tramadol painkillers", "ultram", "tramal"], "enter": "maybe"},
+    {"id": "nicotine-patch", "name": "Nicotine gum or patches", "aliases": ["nicotine patch", "nicotine patches", "nicorette", "nicotinell", "nicotine gum", "nicotine chewing gum", "nicotine lozenge", "nicotine lozenges"], "enter": "maybe"},
+    {"id": "pseudoephedrine", "name": "Pseudoephedrine tablets", "aliases": ["pseudoephedrine hydrochloride"], "enter": "maybe"},
+    {"id": "lisdexamfetamine", "name": "ADHD medicine with lisdexamfetamine", "aliases": ["vyvanse", "elvanse"], "enter": "maybe"},
+    {"id": "amphetamine", "name": "ADHD medicine with amphetamine", "aliases": ["adderall", "dexamfetamine"], "enter": "controlled"},
+    {"id": "methylphenidate", "name": "ADHD medicine with methylphenidate", "aliases": ["ritalin", "concerta"], "enter": "controlled"},
+    {"id": "zolpidem", "name": "Zolpidem sleeping tablets", "aliases": ["ambien", "stilnoct"], "enter": "controlled"},
+    {"id": "cbd", "name": "CBD oil or cream", "aliases": ["cbd", "cannabidiol", "cbd gummies"], "enter": "cbd"},
+    {"id": "vape", "name": "Vape", "aliases": ["vapes", "e-cigarette", "vaporiser"], "enter": "vape"},
+    {"id": "paracetamol", "name": "Paracetamol", "aliases": ["acetaminophen"], "enter": "maybe"},
+    {"id": "plastic-bag", "name": "Plastic carrier bag", "aliases": ["plastic bag", "plastic bags", "carrier bag", "shopping bag"], "enter": "plastic", "arrests": true},
+    {"id": "duty-free-bag", "name": "Duty free bag", "aliases": ["duty free bags", "duty-free bag", "airport shopping bag"], "enter": "dutyfree"},
+    {"id": "zip-bag", "name": "Zip bag for toiletries", "aliases": ["ziploc", "ziploc bag", "zip bag", "toiletries bag"], "enter": "zip"},
+    {"id": "drone", "name": "Drone", "aliases": ["drones", "unmanned aircraft"], "enter": "drone"},
+    {"id": "binoculars", "name": "Binoculars", "aliases": ["binocular", "field glasses"], "enter": "binoculars"},
+    {"id": "cold-medicine", "name": "Cold or cough medicine", "aliases": ["cold medicine", "cough medicine", "cold and flu medicine", "cough and cold medicine", "cold tablets", "cold and flu tablets", "flu tablets", "cough tablets", "cough syrup", "cough drops", "decongestant", "sudafed", "tylenol cold", "tylenol cold and flu", "panadol cold and flu", "nyquil", "dayquil", "robitussin", "mucinex", "delsym"], "enter": "?cold"},
+    {"id": "sleeping-tablets", "name": "Sleeping tablets", "aliases": ["sleeping pills", "sleeping medicine", "sleep aid", "sleeping aid"], "enter": "?sleep"},
+    {"id": "painkillers", "name": "Painkillers", "aliases": ["pain killers", "painkiller tablets", "pain relief", "pain medicine", "strong painkillers"], "enter": "?pain"},
+    {"id": "paracetamol-brand", "name": "A branded paracetamol medicine", "aliases": ["tylenol", "panadol"], "enter": "maybe"}
+  ],
+  "arrests": {"source": "nema", "words": "Those found culpable have been fined between Ksh 50,000 and Ksh 150,000 with some jailed.", "note": "Kenya's environment authority says this about its ban on plastic carrier bags. It is about people in Kenya, not only travellers."}
+}

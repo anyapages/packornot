@@ -1,0 +1,14 @@
+{
+ "desk": "ethiopia",
+ "code": "ET",
+ "country": "Ethiopia",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["ET"],
+ "sources": {
+
+ },
+ "groups": [],
+ "everyoneElse": {"answer":"ask_first","note":"This needs an answer from the authority itself. Ask before you book."},
+ "why": "The official page shows its list only with a script.",
+ "apply": {"url":"https://www.evisa.gov.et/information/countries","name":"Ethiopian e-Visa"}
+}

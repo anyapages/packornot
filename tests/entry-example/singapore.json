@@ -1,0 +1,52 @@
+{
+ "desk": "singapore",
+ "home": [
+  "SG"
+ ],
+ "sources": {
+  "need": {
+   "name": "Invented page for tests, Singapore visa list",
+   "url": "https://example.org/singapore/need",
+   "readAt": "2026-12-26"
+  }
+ },
+ "groups": [
+  {
+   "answer": "visa_needed",
+   "source": "need",
+   "words": "Invented for tests: travellers with these passports need a visa.",
+   "passports": [
+    "GH",
+    "NG",
+    "IN"
+   ]
+  }
+ ],
+ "everyoneElse": {
+  "answer": "no_visa",
+  "source": "need",
+  "words": "Invented for tests: travellers with these passports need a visa.",
+  "basis": "Not on the official list of passports that need a visa.",
+  "list": "visa list"
+ },
+ "exceptions": [
+  {
+   "effect": "Changing planes without a visa may be possible.",
+   "source": "need",
+   "words": "Invented for tests: some travellers may change planes without a visa.",
+   "passports": [
+    "IN"
+   ]
+  }
+ ],
+ "before": [
+  {
+   "source": "need",
+   "words": "Invented for tests: hand in the arrival card within 3 days before arriving."
+  }
+ ],
+ "apply": {
+  "name": "Invented visa office, for tests",
+  "url": "https://example.org/singapore/apply"
+ }
+}

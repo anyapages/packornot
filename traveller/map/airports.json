@@ -1,0 +1,466 @@
+[
+ {
+  "code": "ACC",
+  "country": "GH",
+  "city": "Accra",
+  "name": "Kotoka International Airport",
+  "lat": 5.6052,
+  "lon": -0.1668
+ },
+ {
+  "code": "AMS",
+  "country": "NL",
+  "city": "Amsterdam",
+  "name": "Amsterdam Airport Schiphol",
+  "lat": 52.3086,
+  "lon": 4.7639
+ },
+ {
+  "code": "ATH",
+  "country": "GR",
+  "city": "Athens",
+  "name": "Athens Eleftherios Venizelos International Airport",
+  "lat": 37.9364,
+  "lon": 23.9445
+ },
+ {
+  "code": "ATL",
+  "country": "US",
+  "city": "Atlanta",
+  "name": "Hartsfield Jackson Atlanta International Airport",
+  "lat": 33.6367,
+  "lon": -84.4281
+ },
+ {
+  "code": "AKL",
+  "country": "NZ",
+  "city": "Auckland",
+  "name": "Auckland International Airport",
+  "lat": -37.012,
+  "lon": 174.7863
+ },
+ {
+  "code": "BKK",
+  "country": "TH",
+  "city": "Bangkok",
+  "name": "Suvarnabhumi Airport",
+  "lat": 13.6811,
+  "lon": 100.747
+ },
+ {
+  "code": "BCN",
+  "country": "ES",
+  "city": "Barcelona",
+  "name": "Josep Tarradellas Barcelona-El Prat Airport",
+  "lat": 41.2971,
+  "lon": 2.0785
+ },
+ {
+  "code": "BLR",
+  "country": "IN",
+  "city": "Bengaluru",
+  "name": "Kempegowda International Airport Bengaluru",
+  "lat": 13.1979,
+  "lon": 77.7063
+ },
+ {
+  "code": "BOS",
+  "country": "US",
+  "city": "Boston",
+  "name": "Boston Logan International Airport",
+  "lat": 42.362,
+  "lon": -71.0079
+ },
+ {
+  "code": "EZE",
+  "country": "AR",
+  "city": "Buenos Aires",
+  "name": "Ezeiza International Airport - Ministro Pistarini",
+  "lat": -34.8222,
+  "lon": -58.5358
+ },
+ {
+  "code": "CAI",
+  "country": "EG",
+  "city": "Cairo",
+  "name": "Cairo International Airport",
+  "lat": 30.1115,
+  "lon": 31.3967
+ },
+ {
+  "code": "CPT",
+  "country": "ZA",
+  "city": "Cape Town",
+  "name": "Cape Town International Airport",
+  "lat": -33.974,
+  "lon": 18.6043
+ },
+ {
+  "code": "ORD",
+  "country": "US",
+  "city": "Chicago",
+  "name": "Chicago O'Hare International Airport",
+  "lat": 41.9786,
+  "lon": -87.9048
+ },
+ {
+  "code": "CPH",
+  "country": "DK",
+  "city": "Copenhagen",
+  "name": "Copenhagen Kastrup Airport",
+  "lat": 55.6179,
+  "lon": 12.656
+ },
+ {
+  "code": "DOH",
+  "country": "QA",
+  "city": "Doha",
+  "name": "Hamad International Airport",
+  "lat": 25.2731,
+  "lon": 51.6081
+ },
+ {
+  "code": "DXB",
+  "country": "AE",
+  "city": "Dubai",
+  "name": "Dubai International Airport",
+  "lat": 25.2498,
+  "lon": 55.371
+ },
+ {
+  "code": "DUB",
+  "country": "IE",
+  "city": "Dublin",
+  "name": "Dublin Airport",
+  "lat": 53.4287,
+  "lon": -6.2621
+ },
+ {
+  "code": "EDI",
+  "country": "GB",
+  "city": "Edinburgh",
+  "name": "Edinburgh Airport",
+  "lat": 55.9501,
+  "lon": -3.3723
+ },
+ {
+  "code": "FRA",
+  "country": "DE",
+  "city": "Frankfurt",
+  "name": "Frankfurt Main Airport",
+  "lat": 50.0267,
+  "lon": 8.5584
+ },
+ {
+  "code": "GVA",
+  "country": "CH",
+  "city": "Geneva",
+  "name": "Geneva International Airport",
+  "lat": 46.2381,
+  "lon": 6.109
+ },
+ {
+  "code": "HEL",
+  "country": "FI",
+  "city": "Helsinki",
+  "name": "Helsinki Vantaa Airport",
+  "lat": 60.3184,
+  "lon": 24.9633
+ },
+ {
+  "code": "IST",
+  "country": "TR",
+  "city": "Istanbul",
+  "name": "İstanbul Airport",
+  "lat": 41.2749,
+  "lon": 28.7321
+ },
+ {
+  "code": "CGK",
+  "country": "ID",
+  "city": "Jakarta",
+  "name": "Soekarno-Hatta International Airport",
+  "lat": -6.1256,
+  "lon": 106.656
+ },
+ {
+  "code": "JNB",
+  "country": "ZA",
+  "city": "Johannesburg",
+  "name": "O.R. Tambo International Airport",
+  "lat": -26.1401,
+  "lon": 28.2468
+ },
+ {
+  "code": "KUL",
+  "country": "MY",
+  "city": "Kuala Lumpur",
+  "name": "Kuala Lumpur International Airport",
+  "lat": 2.7456,
+  "lon": 101.71
+ },
+ {
+  "code": "LOS",
+  "country": "NG",
+  "city": "Lagos",
+  "name": "Murtala Muhammed International Airport",
+  "lat": 6.5774,
+  "lon": 3.3212
+ },
+ {
+  "code": "LIS",
+  "country": "PT",
+  "city": "Lisbon",
+  "name": "Lisbon Humberto Delgado Airport",
+  "lat": 38.7813,
+  "lon": -9.1359
+ },
+ {
+  "code": "LHR",
+  "country": "GB",
+  "city": "London",
+  "name": "London Heathrow Airport",
+  "lat": 51.4707,
+  "lon": -0.4599
+ },
+ {
+  "code": "LAX",
+  "country": "US",
+  "city": "Los Angeles",
+  "name": "Los Angeles International Airport",
+  "lat": 33.9425,
+  "lon": -118.408
+ },
+ {
+  "code": "MAD",
+  "country": "ES",
+  "city": "Madrid",
+  "name": "Adolfo Suárez Madrid–Barajas Airport",
+  "lat": 40.4934,
+  "lon": -3.5722
+ },
+ {
+  "code": "MAN",
+  "country": "GB",
+  "city": "Manchester",
+  "name": "Manchester Airport",
+  "lat": 53.3494,
+  "lon": -2.2795
+ },
+ {
+  "code": "MNL",
+  "country": "PH",
+  "city": "Manila",
+  "name": "Ninoy Aquino International Airport",
+  "lat": 14.5086,
+  "lon": 121.02
+ },
+ {
+  "code": "MEL",
+  "country": "AU",
+  "city": "Melbourne",
+  "name": "Melbourne Airport",
+  "lat": -37.6707,
+  "lon": 144.8379
+ },
+ {
+  "code": "MEX",
+  "country": "MX",
+  "city": "Mexico City",
+  "name": "Mexico City Benito Juárez International Airport",
+  "lat": 19.4358,
+  "lon": -99.0703
+ },
+ {
+  "code": "MIA",
+  "country": "US",
+  "city": "Miami",
+  "name": "Miami International Airport",
+  "lat": 25.796,
+  "lon": -80.2898
+ },
+ {
+  "code": "MXP",
+  "country": "IT",
+  "city": "Milan",
+  "name": "Milan Malpensa International Airport",
+  "lat": 45.6306,
+  "lon": 8.7281
+ },
+ {
+  "code": "BOM",
+  "country": "IN",
+  "city": "Mumbai",
+  "name": "Chhatrapati Shivaji Maharaj International Airport",
+  "lat": 19.0887,
+  "lon": 72.8679
+ },
+ {
+  "code": "MUC",
+  "country": "DE",
+  "city": "Munich",
+  "name": "Munich Airport",
+  "lat": 48.3538,
+  "lon": 11.7861
+ },
+ {
+  "code": "NBO",
+  "country": "KE",
+  "city": "Nairobi",
+  "name": "Jomo Kenyatta International Airport",
+  "lat": -1.3189,
+  "lon": 36.9282
+ },
+ {
+  "code": "DEL",
+  "country": "IN",
+  "city": "New Delhi",
+  "name": "Indira Gandhi International Airport",
+  "lat": 28.5556,
+  "lon": 77.0952
+ },
+ {
+  "code": "JFK",
+  "country": "US",
+  "city": "New York",
+  "name": "John F. Kennedy International Airport",
+  "lat": 40.6394,
+  "lon": -73.7793
+ },
+ {
+  "code": "OSL",
+  "country": "NO",
+  "city": "Oslo",
+  "name": "Oslo Airport",
+  "lat": 60.1939,
+  "lon": 11.1004
+ },
+ {
+  "code": "CDG",
+  "country": "FR",
+  "city": "Paris",
+  "name": "Charles de Gaulle International Airport",
+  "lat": 49.009,
+  "lon": 2.5541
+ },
+ {
+  "code": "PER",
+  "country": "AU",
+  "city": "Perth",
+  "name": "Perth International Airport",
+  "lat": -31.9403,
+  "lon": 115.967
+ },
+ {
+  "code": "PRG",
+  "country": "CZ",
+  "city": "Prague",
+  "name": "Václav Havel Airport Prague",
+  "lat": 50.1009,
+  "lon": 14.2599
+ },
+ {
+  "code": "FCO",
+  "country": "IT",
+  "city": "Rome",
+  "name": "Rome–Fiumicino Leonardo da Vinci International Airport",
+  "lat": 41.8045,
+  "lon": 12.252
+ },
+ {
+  "code": "SFO",
+  "country": "US",
+  "city": "San Francisco",
+  "name": "San Francisco International Airport",
+  "lat": 37.6198,
+  "lon": -122.3748
+ },
+ {
+  "code": "SEA",
+  "country": "US",
+  "city": "Seattle",
+  "name": "Seattle–Tacoma International Airport",
+  "lat": 47.4479,
+  "lon": -122.3103
+ },
+ {
+  "code": "SIN",
+  "country": "SG",
+  "city": "Singapore",
+  "name": "Singapore Changi Airport",
+  "lat": 1.3502,
+  "lon": 103.994
+ },
+ {
+  "code": "ARN",
+  "country": "SE",
+  "city": "Stockholm",
+  "name": "Stockholm-Arlanda Airport",
+  "lat": 59.6485,
+  "lon": 17.9288
+ },
+ {
+  "code": "SYD",
+  "country": "AU",
+  "city": "Sydney",
+  "name": "Sydney Kingsford Smith International Airport",
+  "lat": -33.9461,
+  "lon": 151.177
+ },
+ {
+  "code": "GRU",
+  "country": "BR",
+  "city": "São Paulo",
+  "name": "São Paulo/Guarulhos–Governor André Franco Montoro International Airport",
+  "lat": -23.4313,
+  "lon": -46.47
+ },
+ {
+  "code": "HND",
+  "country": "JP",
+  "city": "Tokyo",
+  "name": "Tokyo Haneda International Airport",
+  "lat": 35.5497,
+  "lon": 139.787
+ },
+ {
+  "code": "YYZ",
+  "country": "CA",
+  "city": "Toronto",
+  "name": "Toronto Pearson International Airport",
+  "lat": 43.6759,
+  "lon": -79.6294
+ },
+ {
+  "code": "YVR",
+  "country": "CA",
+  "city": "Vancouver",
+  "name": "Vancouver International Airport",
+  "lat": 49.1939,
+  "lon": -123.184
+ },
+ {
+  "code": "VIE",
+  "country": "AT",
+  "city": "Vienna",
+  "name": "Vienna International Airport",
+  "lat": 48.1103,
+  "lon": 16.5697
+ },
+ {
+  "code": "WAW",
+  "country": "PL",
+  "city": "Warsaw",
+  "name": "Warsaw Chopin Airport",
+  "lat": 52.1657,
+  "lon": 20.9671
+ },
+ {
+  "code": "ZRH",
+  "country": "CH",
+  "city": "Zurich",
+  "name": "Zürich Airport",
+  "lat": 47.4581,
+  "lon": 8.5481
+ }
+]

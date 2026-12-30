@@ -1,0 +1,18 @@
+{
+ "desk": "indonesia",
+ "code": "ID",
+ "country": "Indonesia",
+ "scope": "Ordinary passport, tourism or a short visit",
+ "home": ["ID"],
+ "sources": {
+  "imigrasi": {"name":"Indonesian Immigration, Southeast Sulawesi office, lists of passports","url":"https://kanwilsultra.imigrasi.go.id/wna/daftar-subjek-voa-bvk-calling-visa","dated":"2026-12-26","readAt":"2026-12-26","part":{"from":"Bebas Visa Kunjungan","to":"etugasoperatorKanwilImig","same":"04ba7ee84766a92e77ed527a86ae9e20fe2c9811598303753b64c7eb49cf9d1c"}}
+ },
+ "groups": [
+  {"answer":"no_visa","days":null,"daysNote":"The page gives no number of days.","line":"Bebas Visa Kunjungan","source":"imigrasi","words":"Berikut daftar negara yang mendapatkan fasilitas Bebas Visa Kunjungan untuk masuk ke wilayah Indonesia:","passports":["BN","HK","KH","LA","MM","MY","PH","SG","TH","TL","VN"],"translation":"The following countries have the facility of a visa-free visit to enter Indonesia:"},
+  {"answer":"visa_needed","onArrival":"Daftar Subjek Visa on Arrival","line":"Visa on Arrival","source":"imigrasi","words":"Daftar Subjek Visa on Arrival","passports":["AD","AE","AL","AM","AR","AT","AU","AZ","BA","BE","BG","BH","CA","CH","CN","CY","CZ","DE","DK","EE","EG","ES","FI","FR","GB","GR","GT","HR","HU","IE","IN","IS","IT","JO","JP","KE","KR","KW","LI","LT","LU","LV","MC","MN","MT","MU","MV","MX","MZ","NL","NO","NZ","OM","PL","PS","PT","QA","RO","RS","RU","RW","SA","SC","SE","SI","SK","TN","TW","TZ","UA","US","UZ","VA","VE","ZA"],"translation":"List of passports for a visa on arrival"},
+  {"answer":"visa_needed","line":"Calling Visa","source":"imigrasi","words":"Warga negara dari negara-negara berikut wajib mendapatkan persetujuan (calling visa/clearance) dari Direktorat Jenderal Imigrasi sebelum diterbitkan visa:","passports":["AF","CM","GN","IL","KP","LR","NE","NG","SO"],"translation":"Citizens of the following countries must have approval (calling visa or clearance) from the Directorate General of Immigration before a visa is issued:"},
+  {"answer":"ask_first","note":"Official Indonesian pages do not agree about these passports.","source":"imigrasi","words":"Bebas Visa Kunjungan","passports":["BR","BY","CL","CO","EC","KZ","MA","MO","PE","PG","SR","TR"],"translation":"Visa-free visit"}
+ ],
+ "everyoneElse": {"answer":"ask_first"},
+ "apply": {"url":"https://evisa.imigrasi.go.id/","name":"Indonesian Immigration, e-Visa"}
+}
