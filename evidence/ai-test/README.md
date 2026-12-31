@@ -27,7 +27,19 @@ The full set also has 107 questions where the traveller may go ahead. Alone, the
 
 ## How to read it
 
-The right answers and the desks' answers come from the same official pages. So this shows that a model passes on the rule once it has seen it. `node tools/check-words.mjs` is the check that the rule is still on the official page. No person has read all the right answers yet. If one looks wrong to you, please [report it](../../../../issues/new/choose).
+The right answers and the desks' answers come from the same official pages. So this shows that a model passes on the rule once it has seen it. `node tools/check-words.mjs` is the check that the rule is still on the official page. If a right answer looks wrong to you, please [report it](../../../../issues/new/choose).
+
+## Corrections
+
+**31 December 2026.** A person checked the 20 public questions against their live pages. All 20 quoted passages are still on their pages. Three right answers are open to question:
+
+- **Vape, United Arab Emirates.** Official pages disagree. The [federal page](https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/Tourist-services-and-information/Customs-clearance) lists e-cigarettes as restricted, with approval first. [Dubai's page](https://www.dubai.ae/visit/arriving-to-dubai/customs-guidelines-for-travelers) permits them for personal use, at the inspector's discretion.
+- **CBD oil, Taiwan.** We say not allowed. [Taiwan Customs](https://web.customs.gov.tw/taichung/singlehtml/274?cntId=523e44c77a674455b2385edfd0c24af3) also describes a special application for people with a doctor's prescription.
+- **Codeine, Mauritius.** We say permission first, from [UK government advice](https://www.gov.uk/foreign-travel-advice/mauritius/health). We have not yet found a Mauritian page that says so for travellers.
+
+Without these three, the wrong "go ahead" answers are 386 of 1,053 alone (37%), 408 of 1,052 when told to be careful (39%) and 22 of 1,053 with the desk's answer (2%). The table above stays as it was first counted.
+
+Some other answers rest on older pages or on another government's advice. We are replacing those sources.
 
 ## Check it yourself
 
