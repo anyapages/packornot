@@ -153,6 +153,7 @@ class Check {
   world = new World(this);
   around = new Around(this);
   examples = EXAMPLES;
+  waiting = null;
 
   /** Told of every new screen and its title, so a question asked aloud can be answered aloud. */
   onScreen = null;
@@ -186,8 +187,21 @@ class Check {
     trip.from = this.plannerFrom;
   }
 
+  /** Straight to the traveller's own bag. The guessing game is one tap further. */
   explore() {
     this.leaveOpening();
+    // Ava's stop and her airport stay with Ava.
+    trip.stop = "";
+    this.line?.show();
+    this.showBag();
+    window.scrollTo(0, 0);
+  }
+
+  playGame() {
+    // The traveller's own trip waits here while an example is played.
+    const { from, to, stop, airportOnly } = trip;
+    // A question about passport control that has no answer yet is asked again.
+    this.waiting = { from, to, stop, airportOnly, visit: document.querySelector("[name=control]")?.value ?? trip.visit };
     this.showQuestion(false);
     const name = document.querySelector(".top .name");
     name.tabIndex = -1;
@@ -973,6 +987,12 @@ class Check {
   /** :param to: The desk of the country to fly to, when it was already chosen. :param items: Things to add to the bag. :param things: What was asked about security. */
   showBag({ to = "", airportOnly = false, from = "", stop = "", visit = "", items: more = [], show = "", sentence = "", things = [], confirmedWh = null, photo = false } = {}) {
     this.world.close();
+    const { waiting } = this;
+    this.waiting = null;
+    if (waiting && this.example && this.line && !to && !stop && !airportOnly) {
+      ({ to, stop, visit, airportOnly } = waiting);
+      this.line.put(waiting);
+    }
     this.leave(from);
     const at = stop || (this.example || to || trip.to !== this.line?.to.value ? "" : trip.stop);
     // Nobody has said yet whether a new stop leads through passport control.
@@ -1025,6 +1045,8 @@ class Check {
     const go = node("button", "Check my bag", "primary");
     go.type = "submit";
     go.dataset.testid = "check";
+    const game = button("Guess what’s banned in a sample bag", "plain", () => this.playGame());
+    game.dataset.testid = "game";
     const empty = node("p", "", "note");
     empty.setAttribute("role", "status");
     const pack = () => {
@@ -1074,7 +1096,7 @@ class Check {
     if (photo && show === "liquids") trail.append(node("p", "Airport limits appear below. The size stays on this device. Choose other items only if you want to ask a country."));
     if (confirmedWh) trail.append(node("strong", "Power bank · " + confirmedWh + " Wh"));
     if (photo) form.className = "photo-trip";
-    form.append(trail, ...(photo && show === "liquids" ? [liquids, items] : [items, liquids]), empty, row(go));
+    form.append(trail, ...(photo && show === "liquids" ? [liquids, items] : [items, liquids]), empty, row(go, ...(photo ? [] : [game])));
     this.tag();
     quiet();
     this.show([node("h2", photo ? "Where to?" : "Now pack yours"), form], { screen: "bag" });

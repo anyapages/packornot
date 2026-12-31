@@ -9,7 +9,7 @@ try {
   await page.evaluate((await readFile("tests/axe/axe.min.js","utf8"))+";0");
   const results = [];
   for (const step of ["opening","question","photo","change","recovery"]) {
-    if (step === "question") await page.click(".explore");
+    if (step === "question") { await page.click(".explore"); await page.click('[data-testid="game"]'); }
     if (step === "photo") await choose(page,["Power bank","111 Wh"]);
     if (step === "change") await page.click(".photo-value .tool");
     if (step === "recovery") await page.click(".photo-edit .buttons button:last-child");

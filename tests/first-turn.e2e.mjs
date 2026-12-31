@@ -30,7 +30,7 @@ try {
   });
   await page.reload();
   await page.waitForFunction(() => document.querySelector("#assistant-status")?.textContent === "Using your AI provider key.");
-  await page.click(".explore");
+  await page.click(".explore"); await page.click('[data-testid="game"]');
   await page.fill("#ns-input", question);
   const pending = page.waitForRequest("https://api.otari.ai/api/v1/chat/completions");
   await page.press("#ns-input", "Enter");

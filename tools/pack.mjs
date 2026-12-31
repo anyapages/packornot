@@ -37,6 +37,8 @@ function hostSettings(quiet = true) {
       { source: "/runtime/(.*)", headers: open },
       { source: "/bridge/(.*)", headers: open },
     ],
+    // Close to the travellers and to most of the official pages.
+    regions: ["dub1"],
     functions: { "api/*.mjs": { maxDuration: 20 } },
   };
 }

@@ -38,7 +38,7 @@ async function open(setup = async () => {}, opening = false) {
   await page.goto(`${sites.traveller}/`);
   await page.waitFor(`document.querySelector("#assistant-status")?.textContent === "Scripted"`, "assistant");
   page.click = async (selector) => { await page.waitFor(`!!document.querySelector('${selector}')`, selector); await page.evaluate(`document.querySelector('${selector}').click()`); };
-  if (!opening) await page.click(".explore");
+  if (!opening) { await page.click(".explore"); await page.click('[data-testid="game"]'); }
   page.own = async () => { await page.evaluate(`document.querySelector("#where").click()`); await page.click(at("own-trip")); };
   page.text = () => page.evaluate(`document.querySelector("#check").innerText`);
   page.set = (name, value) => page.evaluate(`(() => { const box = document.querySelector("[name=${name}]"); box.value = "${value}"; box.dispatchEvent(new Event("change", { bubbles: true })); })()`);
@@ -171,8 +171,61 @@ try {
     await page.waitFor(screen("answer"), "hotel answer");
     assert.deepEqual([...new Set(heardByDesk.slice(calls))], ["Entering the country: codeine?"]);
     assert.match(await page.text(), /Singapore changed its answer[\s\S]*must apply for approval[\s\S]*at least 2 weeks before your arrival[\s\S]*Australia’s desk .unchanged./);
-    await page.click(".explore");
+    await page.click(".explore"); await page.click('[data-testid="game"]');
     await page.waitFor(screen("question"), "full planner");
+  });
+
+  await run("a sample bag gives the traveller's own trip back", async () => {
+    const page = await open(undefined, true);
+    const own = () => page.evaluate(`JSON.stringify(["from", "to", "stop", "control"].map((name) => document.querySelector("[name=" + name + "]").value))`);
+    const play = async () => { await page.click('[data-testid="game"]'); await page.waitFor(screen("question"), "the sample bag"); };
+    const answer = async () => { await page.click(at("pick-paracetamol")); await page.click(at("yes")); await page.click('[data-say="no CCC mark"]'); await page.waitFor(screen("answer"), "the sample's answer"); };
+    await page.click(".explore");
+    await page.set("to", "japan");
+    await page.set("from", "PEK");
+    await page.set("stop", "singapore");
+    assert.equal(await own(), JSON.stringify(["PEK", "japan", "singapore", ""]));
+    await play(); await answer(); await page.click(at("own-bag"));
+    assert.equal(await own(), JSON.stringify(["PEK", "japan", "singapore", ""]), "an open question stays open, and Beijing stays Beijing");
+    await page.set("control", "enter");
+    await play(); await answer(); await page.click(at("own-bag"));
+    assert.equal(await own(), JSON.stringify(["PEK", "japan", "singapore", "enter"]));
+    await play(); await answer();
+    await page.set("to", "thailand");
+    await page.click(at("another-bag"));
+    await page.waitFor(screen("question"), "another sample bag");
+    await page.evaluate(`[...document.querySelectorAll("#trip .buttons button")].find((one) => one.textContent === "Pack my bag").click()`);
+    assert.equal(await own(), JSON.stringify(["PEK", "thailand", "", ""]), "a country chosen during the game is the trip");
+  });
+
+  await run("choosing the country a sample bag already shows counts", async () => {
+    const page = await open(undefined, true);
+    const to = `document.querySelector("#trip [name=to]")`;
+    await page.click(".explore");
+    await page.set("to", "japan");
+    await page.click('[data-testid="game"]');
+    await page.waitFor(screen("question"), "the sample bag");
+    const [shown, place] = JSON.parse(await page.evaluate(`JSON.stringify([${to}.value, ${to}.selectedOptions[0].text])`));
+    assert.notEqual(shown, "japan");
+    await page.evaluate(`(() => { const box = ${to}.parentElement.querySelector("[role=combobox]"); box.focus(); box.value = ${JSON.stringify(place)}; box.dispatchEvent(new Event("input", { bubbles: true })); document.getElementById(box.getAttribute("aria-controls")).querySelector("[role=option]").click(); })()`);
+    await page.evaluate(`[...document.querySelectorAll("#trip .buttons button")].find((one) => one.textContent === "Pack my bag").click()`);
+    assert.equal(await page.evaluate(`${to}.value`), shown);
+  });
+
+  await run("a new country chosen during a sample bag is not airport only", async () => {
+    const page = await open(undefined, true);
+    const pack = () => page.evaluate(`[...document.querySelectorAll("#trip .buttons button")].find((one) => one.textContent === "Pack my bag").click()`);
+    await page.click(".explore");
+    await page.evaluate(`(() => { const box = document.querySelector("#where"); box.focus(); box.value = "in transit in Singapore staying in the airport"; box.dispatchEvent(new Event("input", { bubbles: true })); })()`);
+    await page.waitFor(`document.querySelector("#matches").innerText.includes("Changing planes only")`, "the airport choice");
+    await page.evaluate(`document.querySelector("#matches [role=option]").click()`);
+    await page.waitFor(`document.querySelector("#check").innerText.includes("Changing planes only in Singapore")`, "the airport trip");
+    await page.click('[data-testid="game"]');
+    await page.waitFor(screen("question"), "the sample bag");
+    await page.set("to", "thailand");
+    await pack();
+    assert.equal(await page.evaluate(`document.querySelector("#trip [name=to]").value`), "thailand");
+    assert.doesNotMatch(await page.text(), /Changing planes only/);
   });
 
   await run("the question, then your own bag, then a cancelled flight", async () => {

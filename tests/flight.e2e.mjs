@@ -53,7 +53,7 @@ async function check(text, request, expected, extra = "") {
   });
   await page.reload();
   await page.waitForFunction(() => document.querySelector("#assistant-status")?.textContent === "Using your AI provider key.");
-  await page.click(".explore");
+  await page.click(".explore"); await page.click('[data-testid="game"]');
   await page.fill("#ns-input", text);
   await page.press("#ns-input", "Enter");
   await page.click(".ns-consent [data-d=allow]");

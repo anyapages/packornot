@@ -62,7 +62,7 @@ try {
   await run("the assistant starts again on the visitor's key", async () => {
     await page.evaluate(`(() => { const settings = document.querySelector(".ns-settings"); if (settings) settings.open = true; const key = document.querySelector("#ns-key"); key.focus(); key.value = "${KEY}"; for (const type of ["input", "change"]) key.dispatchEvent(new Event(type, { bubbles: true })); document.querySelector("#ns-apply").click(); })()`);
     await page.waitFor(`document.querySelector("#assistant-status")?.textContent === "Using your AI provider key." && !!document.querySelector(".explore")`, "the key in use", 45000);
-    await page.click(".explore");
+    await page.click(".explore"); await page.click('[data-testid="game"]');
     assert.equal(await page.evaluate('document.querySelector(".model-choice button")'), null);
   });
 
@@ -161,7 +161,7 @@ try {
   await run("a guided question continues to consent after a 402", async () => {
     await page.goto(sites.traveller + "/");
     await page.waitFor('document.querySelector("#assistant-status")?.textContent === "Using your AI provider key." && !!document.querySelector(".explore")', "saved provider");
-    await page.click(".explore");
+    await page.click(".explore"); await page.click('[data-testid="game"]');
     await page.click(at("pick-power-bank"));
     const calls = await retryWithoutCredit("#check");
     await page.waitFor(screen("consent"), "script consent");
@@ -171,7 +171,7 @@ try {
   await run("a typed question returns to the script with the saved profile intact", async () => {
     await page.goto(sites.traveller + "/");
     await page.waitFor('document.querySelector("#assistant-status")?.textContent === "Using your AI provider key." && !!document.querySelector(".explore")', "saved profile");
-    await page.click(".explore");
+    await page.click(".explore"); await page.click('[data-testid="game"]');
     await page.evaluate('document.querySelector("#ns-input").focus()');
     await page.type("Can I take Adderall to Japan?");
     await page.press("Enter");

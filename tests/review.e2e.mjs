@@ -122,7 +122,7 @@ try {
     assert.match(await page.text(".two-days"), /approval of the operator[\s\S]*are forbidden/);
     await check("dates-sources", "answer");
     await press("Singapore");
-    await page.click(".explore");
+    await page.click(".explore"); await page.click('[data-testid="game"]');
     await check("planner", "question");
     await page.evaluate('document.querySelector("#where").focus()');
     await page.type("zzyzx unobtainium");

@@ -148,27 +148,26 @@ test("one cabin power bank uses the stored capacity, date, sentence and source",
   for (const date of ["2026-12-31", "2027-01-01"]) assert.equal(bankOn(date, edited).words, undefined);
 });
 
-test("opening tour spans seven continents with three Asian stops and no repeats", async () => {
+test("opening tour shows only countries that have a desk, with no repeats", async () => {
   const { placeOrder } = await traveller("places.js");
   const groups = [
     ["Egypt", "Ghana", "Kenya", "Morocco", "Senegal"],
     ["Singapore", "Thailand", "Japan"],
     ["Finland", "Iceland", "Ireland", "Italy", "Poland"],
     ["the US", "Mexico"], ["Australia", "New Zealand"],
-    ["Peru", "Chile", "Brazil", "Argentina"], ["Antarctica"],
+    ["Qatar", "Türkiye", "Saudi Arabia"],
   ];
   assert.notDeepEqual(placeOrder(() => 0), placeOrder(() => 0.99));
   for (let seed = 1; seed <= 100; seed++) {
     let state = seed;
     const names = placeOrder(() => (state = state * 48271 % 2147483647) / 2147483647);
-    assert.equal(names.length, 9);
+    assert.equal(names.length, 8);
     assert.equal(new Set(names).size, names.length);
     assert.equal(names[0], "Singapore", "the question below is about Singapore");
-    assert.equal(names.at(-1), "Antarctica");
     for (const country of groups[1]) assert.ok(names.includes(country));
     const regions = names.map(name => groups.findIndex(group => group.includes(name)));
     assert.ok(!regions.includes(-1));
-    assert.equal(new Set(regions).size, 7);
+    assert.equal(new Set(regions).size, 6);
     for (let i = 1; i < regions.length; i++) assert.notEqual(regions[i], regions[i - 1]);
   }
 });

@@ -36,6 +36,11 @@ export class RouteLine {
     this.forget = button("Forget my trip", "plain", () => check.forgetTrip());
     this.forget.dataset.testid = "forget";
     this.form.querySelector(".buttons").append(this.visa, this.bag, this.forget);
+    // A choice made here during a sample bag belongs to the traveller's own trip.
+    for (const event of ["picked", "change"]) {
+      to.addEventListener(event, () => { if (check.waiting) Object.assign(check.waiting, { to: to.value, stop: "", visit: "", airportOnly: false }); });
+      from.addEventListener(event, () => { if (check.waiting) check.waiting.from = from.value; });
+    }
     this.form.addEventListener("change", () => this.changed());
     this.form.addEventListener("submit", (event) => { event.preventDefault(); if (this.passport.value) check.visa(); });
     this.show();
@@ -64,10 +69,22 @@ export class RouteLine {
     }
   }
 
-  changed() {
-    this.more.hidden = false;
+  /** Nobody flies from a city to itself. */
+  part() {
     for (const option of this.from.options) option.disabled = option.value === DESKS[this.to.value].airport;
     if (this.from.selectedOptions[0]?.disabled) this.from.value = ["DUB", "LHR", "JFK"].find((code) => code !== DESKS[this.to.value].airport);
+  }
+
+  /** The traveller's own two ends of the trip, back on the line. */
+  put({ from, to }) {
+    Object.assign(this.from, { value: from });
+    Object.assign(this.to, { value: to });
+    this.part();
+  }
+
+  changed() {
+    this.more.hidden = false;
+    this.part();
     // While a bag is being packed the line is that bag's trip. Anywhere else nothing moves before a press.
     if (document.body.dataset.screen === "bag") this.check.reroute();
     this.word();

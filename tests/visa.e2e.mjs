@@ -127,7 +127,7 @@ try {
     await page.evaluate(`location.reload()`);
     await new Promise((resolve) => setTimeout(resolve, 500));
     await page.waitFor(`document.querySelector("#assistant-status")?.textContent === "Scripted"`, "the page");
-    await page.click(".explore");
+    await page.click(".explore"); await page.click('[data-testid="game"]');
     await ready(page);
     await page.evaluate(`document.querySelector("#where").click()`);
     await page.click(at("own-trip"));

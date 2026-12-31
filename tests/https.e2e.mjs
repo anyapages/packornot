@@ -48,7 +48,7 @@ try {
   const click = async (selector) => { await page.waitFor(`!!document.querySelector('${selector}')`, selector); await page.evaluate(`document.querySelector('${selector}').click()`); };
   await page.goto("https://traveller.test/");
   await page.waitFor(`document.body.dataset.screen`, "first screen");
-  await click(".explore");
+  await click(".explore"); await click('[data-testid="game"]');
   await page.evaluate(`document.querySelector("#where").click()`);
   await click('[data-testid="own-trip"]');
   for (const [name, value] of [["to", "japan"], ["stop", "singapore"], ["control", "transit"]]) await page.evaluate(`(() => { const box = document.querySelector("[name=${name}]"); box.value = "${value}"; box.dispatchEvent(new Event("change", { bubbles: true })); })()`);

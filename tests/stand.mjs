@@ -26,7 +26,7 @@ export async function stand(options = {}) {
     await setup(page);
     await page.goto(sites.traveller + address);
     if (address === "/") await page.waitFor(`document.querySelector("#assistant-status")?.textContent === "Scripted" && !!document.querySelector(".explore")`, "the page");
-    if (address === "/" && !opening) await page.evaluate('document.querySelector(".explore").click()');
+    if (address === "/" && !opening) await page.evaluate(`document.querySelector(".explore").click(); document.querySelector('[data-testid="game"]').click()`);
     page.press = async (key, times = 1) => {
       for (let i = 0; i < times; i += 1) for (const type of ["keyDown", "keyUp"]) await page.send("Input.dispatchKeyEvent", { type, key, code: key === " " ? "Space" : key, windowsVirtualKeyCode: CODES[key], ...(type === "keyDown" && { Enter: { text: "\r" }, " ": { text: " " } }[key]) });
     };

@@ -53,6 +53,8 @@ export function countryPicker(label, select, { placeholder = "Type a country", c
     select.value = option.value;
     chosen();
     close();
+    // Choosing what is already shown is a choice too.
+    select.dispatchEvent(new Event("picked"));
     if (changed) select.dispatchEvent(new Event("change", { bubbles: true }));
   };
   const open = typed => {

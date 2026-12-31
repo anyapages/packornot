@@ -233,15 +233,18 @@ export class Around {
     const ban = ({ answers }) => answers.some(({ stands }) => stands === "no");
     const banned = all.filter(([, heard]) => ban(heard)).length;
     const unread = all.filter(([, heard]) => !ban(heard) && missed(heard, this.items)).map(([desk]) => desk);
-    const live = all.filter(([, { answers }]) => answers.some((answer) => answer.live)).length;
-    const saved = all.filter(([, { answers }]) => !answers.some((answer) => answer.live) && answers.some(({ stands, checkedAt }) => stands !== "again" && checkedAt)).length;
+    // Each desk is counted once, so the four counts add up to every desk asked.
+    const counted = all.filter(([desk]) => !unread.includes(desk));
+    const live = counted.filter(([, { answers }]) => answers.some((answer) => answer.live)).length;
+    const saved = counted.filter(([, { answers }]) => !answers.some((answer) => answer.live) && answers.some(({ checkedAt }) => checkedAt)).length;
+    const silent = counted.length - live - saved;
     const thing = this.items.length === 1 ? SHORT.get(this.items[0]) : "";
-    const headline = banned ? `${thing || "Something in this bag"} is not allowed in at least ${banned} of ${all.length} countries` : `No ban found by the ${all.length - unread.length} desks that could check`;
-    return { all, unread, banned, live, saved, thing, headline };
+    const headline = banned ? `${thing || "Something in this bag"} is not allowed in at least ${banned} of ${all.length} countries` : `No ban found by the ${live + saved} desks that could check`;
+    return { all, unread, banned, live, saved, silent, thing, headline };
   }
 
   finish() {
-    const { all, unread, live, saved, thing, headline } = this.sum();
+    const { all, unread, live, saved, silent, thing, headline } = this.sum();
     const { check } = this;
     const names = new Intl.ListFormat("en-GB").format(unread.map(placeOf));
     const quiet = unread.length ? [node("p", `${unread.length} ${unread.length === 1 ? "desk" : "desks"} could not be read: ${names}. ${unread.length === 1 ? "It is" : "They are"} not counted. That does not mean anything is allowed there.`, "silent")] : [];
@@ -264,7 +267,7 @@ export class Around {
     const row = node("div", undefined, "buttons");
     row.append(share, button("Send it again", "quiet", () => this.ask(this.example ? [] : this.items)), button("Pack my bag", "quiet", () => check.showBag()));
     check.tag();
-    check.show([node("h2", headline), ...quiet, node("p", `One yes, ${all.length} sites asked, ${Math.round(this.tookMs / 1000)} seconds. The colour of a country is its strictest answer about ${thing ? "this thing" : "this bag"}, coming from ${check.airports.get(trip.from).city}. A colour is never a plain yes, so open a country to read its rule.`), node("p", `${live === all.length ? "Every desk" : `${live} ${live === 1 ? "desk" : "desks"}`} read an official page for this.${saved ? ` ${saved} answered from a saved check, with its date.` : ""}`, "note"), this.key(), list, row, table], { screen: "around" });
+    check.show([node("h2", headline), ...quiet, node("p", `One yes, ${all.length} sites asked, ${Math.round(this.tookMs / 1000)} seconds. The colour of a country is its strictest answer about ${thing ? "this thing" : "this bag"}, coming from ${check.airports.get(trip.from).city}. A colour is never a plain yes, so open a country to read its rule.`), node("p", `${live === all.length ? "Every desk" : `${live} ${live === 1 ? "desk" : "desks"}`} read an official page for this.${saved ? ` ${saved} answered from a saved check, with its date.` : ""}${silent ? ` ${silent} found no rule about ${thing ? "it" : "this bag"}.` : ""}`, "note"), this.key(), list, row, table], { screen: "around" });
     scrollTo({ top: 0 });
   }
 
