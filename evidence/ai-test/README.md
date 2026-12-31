@@ -31,7 +31,7 @@ The right answers and the desks' answers come from the same official pages. So t
 
 ## Corrections
 
-**31 December 2026.** A person checked the 20 public questions against their live pages. All 20 quoted passages are still on their pages. Three right answers are open to question:
+**31 December 2026.** We checked the 20 public questions against their live pages, by hand and with AI tools. All 20 quoted passages are still on their pages. Three right answers are open to question:
 
 - **Vape, United Arab Emirates.** Official pages disagree. The [federal page](https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/Tourist-services-and-information/Customs-clearance) lists e-cigarettes as restricted, with approval first. [Dubai's page](https://www.dubai.ae/visit/arriving-to-dubai/customs-guidelines-for-travelers) permits them for personal use, at the inspector's discretion.
 - **CBD oil, Taiwan.** We say not allowed. [Taiwan Customs](https://web.customs.gov.tw/taichung/singlehtml/274?cntId=523e44c77a674455b2385edfd0c24af3) also describes a special application for people with a doctor's prescription.
