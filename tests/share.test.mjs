@@ -43,7 +43,17 @@ test("all 41 canonical addresses, cards and partner links follow the sites file"
   assert.ok(example.includes(sites.traveller));
   const links = JSON.parse(await read("_sites/traveller/links.json")).networks.bag_check;
   for (const {desk} of countries) assert.equal(links[desk+"_desk"],sites[desk]+"/"+desk+"_desk");
-  assert.match(await read("robots.txt"),/Allow: \//);
+  for (const [key,url] of Object.entries(sites)) {
+    const base = "_sites/"+key+"/";
+    assert.equal(await read(base+"robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${url}/sitemap.xml\n`);
+    const pages = [...(await read(base+"sitemap.xml")).matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+    assert.equal(pages[0], url+"/");
+    for (const page of pages) assert.ok((await read(base+(page.slice(url.length+1) || "index.html"))).includes("<html"), page);
+    const guide = await read(base+"llms.txt");
+    assert.match(guide, /^# /);
+    assert.match(guide, /unofficial/);
+    for (const each of key === "traveller" ? Object.values(sites) : [url, sites.traveller]) assert.ok(guide.includes(`](${each}/)`), each);
+  }
   assert.match(await read("404.html"),/href="\/"/);
   assert.match(await read("_sites/traveller/index.html"),/<noscript>.*Turn on JavaScript/);
   const png = await readFile(path.join(out,"share.png"));

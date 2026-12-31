@@ -33,7 +33,6 @@ for (const one of [true, false]) test(`only the robots header changes in ${one ?
   assert.deepEqual(names, await files(listed));
   let configs = 0;
   for (const name of names) {
-    assert.doesNotMatch(name, /(^|\/)sitemap/i);
     const a = await readFile(path.join(quiet, name));
     const b = await readFile(path.join(listed, name));
     assert.ok(!a.includes(repository) && !b.includes(repository), name);

@@ -26,6 +26,46 @@ const baseGuide = `<footer class="wrap guide">
   </details>
 </footer>`;
 
+// Short guides for AI assistants, in the llms.txt layout.
+const homeText = (sites, countries, name) => `# ${name}
+
+> An unofficial travel guide to what you can carry into 40 countries, or through their airports. It gives the official sentence, its link and the date it was checked.
+
+Use it for questions such as:
+
+- Can I bring chewing gum into Singapore?
+- Can I take a power bank on the plane?
+- Can I carry my medicine if I only change planes?
+- What does each country on my route say about the things in my bag?
+
+Each country has its own website and its own agent. If an official page cannot be read, the desk says so, or shows its last saved check with the date. No government runs or approves these desks. This is general information, not legal or medical advice.
+
+## Start here
+
+- [Check a bag](${sites.traveller}/): type it, say it or show a photo, which is read on your device
+- [All ${countries.length} desks](${sites.traveller}/desks.html)
+- [Build a desk for another country](${sites.traveller}/run-a-desk.html)
+
+## For agents
+
+- [Catalogue of every desk](${sites.traveller}/.well-known/ai-catalog.json)
+- [Agent manifest](${sites.traveller}/agent-manifest.json)
+
+## Country desks
+
+${countries.map(({ desk, country }) => `- [${country}](${sites[desk]}/)`).join("\n")}
+`;
+const deskText = (country, origin, sites, name) => `# ${country} bag desk
+
+> The unofficial ${country} desk of ${name}. It answers what you can carry for ${country} and nowhere else, with the official sentence, its link and the date it was checked.
+
+- [Rules and saved checks](${origin}/): each rule is on the page as plain text, with its source and date
+- [Agent manifest](${origin}/agent-manifest.json): ask this desk from your own agent
+- [Check a whole route](${sites.traveller}/): one bag, 40 countries
+
+No government runs or approves this desk. This is general information, not legal or medical advice. Check the official page before you travel.
+`;
+
 export async function publishPages(out, sites, countries, name, codeLink = false) {
   const home = path.join(out, "traveller");
   const badge = (await readdir(home)).includes("badge.png");
@@ -74,7 +114,10 @@ export async function publishPages(out, sites, countries, name, codeLink = false
       // The bag is an app on a phone. A desk is a website that other agents ask.
       ...(country ? [] : ["any", "maskable"].map((purpose) => ({src:"/icon-512.png",sizes:"512x512",type:"image/png",purpose})))
     ]}));
-    await writeFile(path.join(folder,"robots.txt"), "User-agent: *\nAllow: /\n");
+    await writeFile(path.join(folder,"robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+    const pages = country ? ["/"] : ["/", "/desks.html", "/run-a-desk.html"];
+    await writeFile(path.join(folder,"sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((page) => `  <url><loc>${origin}${page}</loc></url>`).join("\n")}\n</urlset>\n`);
+    await writeFile(path.join(folder,"llms.txt"), country ? deskText(country, origin, sites, name) : homeText(sites, countries, name));
     await writeFile(path.join(folder,"404.html"), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Page missing | ${name}</title><link rel="stylesheet" href="/styles.css"><main class="wrap desk"><img src="/icon.svg" width="56" alt=""><h1>We can’t find that page</h1><p><a href="/">Start again on this site</a></p><p><a href="${sites.traveller}/">Check your bag with ${name}</a></p></main>${baseGuide.replace("</footer>", links(sites.traveller + "/", !country && codeLink) + "</footer>")}</html>`);
   }
 }
