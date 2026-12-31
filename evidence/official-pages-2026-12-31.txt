@@ -1,0 +1,399 @@
+there   Australia: Office of Drug Control, Australia, 18 of 18 rules found, states 2026-04-28, 1057 ms
+there   Australia: Therapeutic Goods Administration, vapes, 1 of 1 rules found, states 2026-11-16, 251 ms
+there   Australia: Therapeutic Goods Administration, nicotine pouches, 0 of 0 rules found, states 2026-07-17, 110 ms
+there   Australia: Australian Border Force, tobacco and vapes, 1 of 1 rules found, states no date, 2123 ms
+there   Australia: Australian Department of Agriculture, what you can bring or mail, 10 of 10 rules found, states no date, 2073 ms
+there   Australia: Australian Department of Agriculture, travelling to Australia, 2 of 2 rules found, states no date, 862 ms
+there   Australia: Australian Department of Home Affairs, eVisitor (subclass 651), 8 of 8 rules found, states 2026-11-28, 539 ms
+there   Australia: Australian Department of Home Affairs, Electronic Travel Authority (subclass 601), 2 of 2 rules found, states 2026-11-28, 280 ms
+there   Australia: Australian Department of Home Affairs, Special Category visa (subclass 444), 2 of 2 rules found, states 2026-11-05, 929 ms
+there   Australia: Australian Department of Home Affairs, entering Australia, 1 of 1 rules found, states no date, 737 ms
+there   Australia: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 664 ms
+there   Australia: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 230 ms
+there   China: Civil Aviation Administration of China, power banks, 5 of 5 rules found, states 2025-06-26, 2742 ms
+there   China: Civil Aviation Administration of China in English, 0 of 0 rules found, states no date, 951 ms
+there   China: Chengjiang city government, copy of the aviation authority's 2014 power bank rules, 5 of 5 rules found, states no date, 1963 ms
+there   China: Beijing city government, on the aviation authority's draft, 0 of 0 rules found, states 2026-12-14, 977 ms
+UNREAD  China: Shanghai Customs, on the Shanghai government site did not answer
+there   China: Catalogue of Narcotic Drugs for Medical Use, 2025 version, file unchanged, states no date, 7116 ms
+there   China: Catalogue of Psychotropic Drugs for Medical Use, 2025 version, file unchanged, states no date, 14652 ms
+there   China: Hubei province health commission, how much one prescription may hold, 1 of 1 rules found, states no date, 8088 ms
+there   China: China Customs declaration site, lists of banned and restricted articles, 16 of 16 rules found, states no date, 3397 ms
+there   China: Shanghai government, customs guide for inbound passengers, 12 of 12 rules found, states no date, 2152 ms
+UNREAD  China: China Customs announcement 102 of 2022, on the Jining city site did not answer
+UNREAD  China: China Customs announcement 176 of 2024, on the Jining city site did not answer
+there   China: UK Foreign Office, advice for China, 1 of 1 rules found, states no date, 283 ms
+there   China: National Immigration Administration, visa-free policy for 49 countries, 1 of 1 rules found, states 2026-12-01, 3212 ms
+there   China: National Immigration Administration, questions on the visa waiver, 2 of 2 rules found, states no date, 353 ms
+there   China: National Immigration Administration, mutual visa exemption agreements, 4 of 4 rules found, states 2025-04-14, 599 ms
+there   China: National Immigration Administration, visa-free transit, 1 of 1 rules found, states no date, 336 ms
+there   China: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 515 ms
+there   China: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 1 ms
+there   Egypt: UK Foreign Office, health advice for Egypt, 4 of 4 rules found, states no date, 93 ms
+there   Egypt: UK Foreign Office, safety advice for Egypt, 2 of 2 rules found, states no date, 58 ms
+there   Egypt: Experience Egypt, the official tourism site, 1 of 1 rules found, states no date, 229 ms
+there   Egypt: UK Foreign Office, entry advice for Egypt, 8 of 8 rules found, states no date, 67 ms
+there   Egypt: Government of Canada, advice for Egypt, 1 of 1 rules found, states no date, 1615 ms
+there   Egypt: Egypt e-Visa Portal, questions, 2 of 2 rules found, states no date, 1128 ms
+there   Egypt: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 102 ms
+there   Egypt: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Ethiopia: UK Foreign Office, entry rules for Ethiopia, 2 of 2 rules found, states no date, 59 ms
+there   Ethiopia: Ethiopia's own form for travellers with controlled medicines, published by the UN drug control board, file unchanged, states 2025-03-03, 569 ms
+there   Ethiopia: National Bank of Ethiopia, foreign exchange questions, 7 of 7 rules found, states no date, 2363 ms
+there   Ethiopia: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 112 ms
+there   Ethiopia: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Finland: Finnish Medicines Agency (Fimea), 10 of 10 rules found, states no date, 747 ms
+there   Finland: Finnish Customs, travellers' medicines, 8 of 8 rules found, states no date, 1432 ms
+there   Finland: Finnish Customs, e-cigarettes, 1 of 1 rules found, states no date, 1831 ms
+there   Finland: Finnish Customs, snus and nicotine pouches, 2 of 2 rules found, states no date, 726 ms
+there   Finland: European Union, Your Europe, 1 of 1 rules found, states no date, 295 ms
+there   Finland: Directive 2004/38/EC, Articles 5 and 6, 3 of 3 rules found, states 2004-04-29, 445 ms
+there   Finland: EEA Joint Committee Decision 158/2007, 1 of 1 rules found, states 2007-12-07, 165 ms
+there   Finland: Agreement between the EU and Switzerland on the free movement of persons, Annex I, Article 1, 2 of 2 rules found, states 2002-04-30, 125 ms
+there   Finland: Regulation (EU) 2018/1806, consolidated text, 13 of 13 rules found, states 2025-12-30, 255 ms
+there   Finland: Visa Code, Regulation (EC) 810/2009, consolidated text, 7 of 7 rules found, states 2024-06-28, 173 ms
+there   Finland: European Commission, Migration and Home Affairs, ETIAS, 1 of 1 rules found, states no date, 182 ms
+there   Finland: VFS Global, a company that runs visa centres for many governments, file unchanged, states 2026-02-20, 479 ms
+there   Finland: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 142 ms
+there   Finland: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Georgia: Revenue Service of Georgia, prohibited and permitted medicines, file unchanged, states no date, 4195 ms
+there   Georgia: Foreign Ministry of Georgia, narcotic and psychotropic medicines, file unchanged, states no date, 613 ms
+there   Georgia: UK Foreign Office, advice for Georgia, 3 of 3 rules found, states no date, 90 ms
+there   Georgia: UK Foreign Office, advice for Georgia, safety, 1 of 1 rules found, states no date, 69 ms
+there   Georgia: Georgia Revenue Service, goods free of duty, file unchanged, states no date, 3096 ms
+there   Georgia: Ordinance 255 of the Government of Georgia, file unchanged, states 2017-01-26, 956 ms
+there   Georgia: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 149 ms
+there   Georgia: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Ghana: Ghana Revenue Authority, customs questions, 3 of 3 rules found, states no date, 2926 ms
+there   Ghana: Ghana's own form for travellers with controlled medicines, published by the UN drug control board, file unchanged, states 2016-11-29, 546 ms
+UNREAD  Ghana: Food and Drugs Authority, Ghana, press release refused to be read by a program
+there   Ghana: UK Foreign Office, safety advice for Ghana, 1 of 1 rules found, states no date, 101 ms
+there   Ghana: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 243 ms
+there   Ghana: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Hong Kong: Drug Office, Department of Health, Hong Kong, 16 of 16 rules found, states no date, 2630 ms
+there   Hong Kong: Hong Kong Customs, controlled imports, 0 of 0 rules found, states no date, 2525 ms
+there   Hong Kong: Hong Kong Customs, reminder of 6 January 2023, 3 of 3 rules found, states no date, 1447 ms
+there   Hong Kong: Department of Health, announcement of 20 April 2026, 0 of 0 rules found, states no date, 884 ms
+there   Hong Kong: Tobacco and Alcohol Control Office, Hong Kong, 2 of 2 rules found, states no date, 3499 ms
+there   Hong Kong: Narcotics Division, Security Bureau, Hong Kong, 1 of 1 rules found, states no date, 3097 ms
+there   Hong Kong: Hong Kong Economic and Trade Office, Brussels, 1 of 1 rules found, states no date, 2307 ms
+there   Hong Kong: Hong Kong Immigration Department, visit visa and entry permit requirements, 11 of 11 rules found, states 2026-09-22, 3171 ms
+there   Hong Kong: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 170 ms
+there   Hong Kong: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Iceland: Icelandic Medicines Agency, 12 of 12 rules found, states no date, 1195 ms
+there   Iceland: Island.is, what you can bring to Iceland, 14 of 14 rules found, states no date, 711 ms
+there   Iceland: Icelandic Food and Veterinary Authority, 3 of 3 rules found, states no date, 464 ms
+there   Iceland: Directive 2004/38/EC, Articles 5 and 6, 2 of 2 rules found, states 2004-04-29, 553 ms
+there   Iceland: EEA Joint Committee Decision 158/2007, 2 of 2 rules found, states 2007-12-07, 179 ms
+there   Iceland: Regulation (EU) 2018/1806, consolidated text, 13 of 13 rules found, states 2025-12-30, 189 ms
+there   Iceland: Visa Code, Regulation (EC) 810/2009, consolidated text, 7 of 7 rules found, states 2024-06-28, 386 ms
+there   Iceland: European Commission, Migration and Home Affairs, ETIAS, 1 of 1 rules found, states no date, 418 ms
+there   Iceland: VFS Global, a company that runs visa centres for many governments, file unchanged, states 2026-02-20, 384 ms
+there   Iceland: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 273 ms
+there   Iceland: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 1 ms
+there   India: Department of Revenue, India, 7 of 7 rules found, states no date, 1087 ms
+there   India: Consulate General of India, New York, 2 of 2 rules found, states no date, 2309 ms
+there   India: UK Foreign Office, advice for India, 3 of 3 rules found, states no date, 133 ms
+there   India: India Ministry of Civil Aviation, on the Press Information Bureau site, 1 of 1 rules found, states no date, 1475 ms
+there   India: Central Board of Indirect Taxes and Customs, guide for international travellers, on the Mumbai Customs site, updated as of February 2026, file unchanged, states no date, 3922 ms
+there   India: Government of India, e-Visa, 5 of 5 rules found, states no date, 1940 ms
+there   India: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 213 ms
+there   India: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Indonesia: BPOM, questions about bringing medicines (in Indonesian), 18 of 18 rules found, states no date, 1109 ms
+UNREAD  Indonesia: Ministry of Health list of narcotics, regulation 15 of 2025 refused to be read by a program
+UNREAD  Indonesia: Ministry of Health list of psychotropics, regulation 14 of 2025 refused to be read by a program
+there   Indonesia: Indonesian Customs, arrival declaration (in Indonesian), 1 of 1 rules found, states no date, 1341 ms
+there   Indonesia: UK Foreign Office, advice for Indonesia, 1 of 1 rules found, states no date, 120 ms
+there   Indonesia: Indonesian Immigration, Southeast Sulawesi office, lists of passports, 4 of 4 rules found, states 2026-12-26, 1175 ms
+there   Indonesia: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 306 ms
+there   Indonesia: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 1 ms
+there   Ireland: Irish Revenue, manual on importing medicines, December 2026, file unchanged, states no date, 466 ms
+there   Ireland: Irish Statute Book, S.I. 156 of 2023, 1 of 1 rules found, states no date, 256 ms
+there   Ireland: Irish Statute Book, S.I. 173 of 2017, the list of controlled drugs, 0 of 0 rules found, states no date, 45 ms
+there   Ireland: Irish Revenue, alcohol and tobacco allowances, 1 of 1 rules found, states 2026-12-21, 168 ms
+there   Ireland: Food Safety Authority of Ireland, 1 of 1 rules found, states no date, 331 ms
+there   Ireland: European Union, Your Europe, 1 of 1 rules found, states no date, 286 ms
+there   Ireland: Immigration Act 2004 (Visas) Order 2014, S.I. 473 of 2014, 2 of 2 rules found, states 2014-10-17, 111 ms
+there   Ireland: S.I. 335 of 2024, which replaced the list of passports that need no visa, 1 of 1 rules found, states 2024-07-04, 26 ms
+there   Ireland: S.I. 691 of 2026, Short Stay Visa Waiver Programme, file unchanged, states 2026-12-16, 59 ms
+there   Ireland: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 108 ms
+there   Ireland: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Italy: German Federal Opium Agency, the shared Schengen rule, 1 of 1 rules found, states no date, 610 ms
+there   Italy: Italian Customs, Traveller's Customs Charter, August 2026, file unchanged, states no date, 1388 ms
+there   Italy: European Union, Your Europe, 1 of 1 rules found, states no date, 148 ms
+there   Italy: Italy, Ministry of Health decree of 16 November 2007 in the official gazette, file unchanged, states 2007-11-29, 3152 ms
+there   Italy: Directive 2004/38/EC, Articles 5 and 6, 3 of 3 rules found, states 2004-04-29, 1014 ms
+there   Italy: EEA Joint Committee Decision 158/2007, 1 of 1 rules found, states 2007-12-07, 329 ms
+there   Italy: Agreement between the EU and Switzerland on the free movement of persons, Annex I, Article 1, 2 of 2 rules found, states 2002-04-30, 182 ms
+there   Italy: Regulation (EU) 2018/1806, consolidated text, 13 of 13 rules found, states 2025-12-30, 275 ms
+there   Italy: Visa Code, Regulation (EC) 810/2009, consolidated text, 7 of 7 rules found, states 2024-06-28, 318 ms
+there   Italy: European Commission, Migration and Home Affairs, ETIAS, 1 of 1 rules found, states no date, 241 ms
+there   Italy: VFS Global, a company that runs visa centres for many governments, file unchanged, states 2026-02-20, 353 ms
+there   Italy: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 307 ms
+there   Italy: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 1 ms
+there   Japan: Narcotics Control Department, Japan, 19 of 19 rules found, states no date, 1881 ms
+there   Japan: Narcotics Control Department, in Japanese, 2 of 2 rules found, states no date, 1048 ms
+there   Japan: Japan's list of controlled substances, file unchanged, states 2024-12-12, 1778 ms
+there   Japan: Japan Customs, 2 of 2 rules found, states no date, 1096 ms
+there   Japan: Narcotics Control Department, table of psychotropics and their total amounts, file unchanged, states no date, 999 ms
+there   Japan: UK Foreign Office, advice for Japan, 1 of 1 rules found, states no date, 176 ms
+there   Japan: Japan Ministry of Health, questions and answers on importing medicines, file unchanged, states 2025-06-30, 748 ms
+there   Japan: Japan Tourism Agency, how tax-free shopping works, 2 of 2 rules found, states no date, 2267 ms
+there   Japan: Ministry of Foreign Affairs of Japan, exemption of visa (short-term stay), 18 of 18 rules found, states 2025-09-01, 1994 ms
+there   Japan: Ministry of Foreign Affairs of Japan, visa, 1 of 1 rules found, states no date, 65 ms
+there   Japan: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 260 ms
+there   Japan: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Kenya: National Environment Management Authority, Kenya, 4 of 4 rules found, states no date, 307 ms
+there   Kenya: Kenya's own form for travellers with controlled medicines, published by the UN drug control board, file unchanged, states 2024-03-18, 1032 ms
+there   Kenya: Kenya Revenue Authority, questions from passengers, 1 of 1 rules found, states no date, 2697 ms
+there   Kenya: UK Foreign Office, entry rules for Kenya, 2 of 2 rules found, states no date, 216 ms
+there   Kenya: Government of Canada, travel advice for Kenya, 1 of 1 rules found, states no date, 2023 ms
+there   Kenya: Republic of Kenya, eTA, how to apply, 5 of 5 rules found, states no date, 613 ms
+there   Kenya: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 231 ms
+there   Kenya: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 1 ms
+there   Malaysia: High Commission of Malaysia, London, 12 of 12 rules found, states 2025-01-06, 3064 ms
+there   Malaysia: UK Foreign Office, advice for Malaysia, 1 of 1 rules found, states no date, 501 ms
+there   Malaysia: Malaysia's own form for travellers with controlled medicines, published by the UN drug control board, January 2024, file unchanged, states no date, 900 ms
+UNREAD  Malaysia: Royal Malaysian Customs, travellers' guide did not answer
+there   Malaysia: Malaysia Customs, import prohibition schedule, 1 of 1 rules found, states no date, 26895 ms
+there   Malaysia: Immigration Department of Malaysia, visa requirement by country, 6 of 6 rules found, states no date, 2636 ms
+there   Malaysia: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 185 ms
+there   Malaysia: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 2 ms
+there   Mauritius: Mauritius tobacco regulations 2022, file unchanged, states 2022-06-10, 11547 ms
+there   Mauritius: Mauritius Revenue Authority, customs questions, 3 of 3 rules found, states no date, 2794 ms
+there   Mauritius: UK Foreign Office, health advice for Mauritius, 8 of 8 rules found, states no date, 113 ms
+there   Mauritius: UK Foreign Office, safety advice for Mauritius, 2 of 2 rules found, states no date, 60 ms
+there   Mauritius: Mauritius Passport and Immigration Office, visa requirement by country, file unchanged, states 2025-09-02, 6949 ms
+there   Mauritius: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 237 ms
+there   Mauritius: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 2 ms
+there   Mexico: PRODECON, Mexico, what a passenger may bring, 23 of 23 rules found, states 2026-11-10, 1756 ms
+there   Mexico: SENASICA, Mexico, banned products, 12 of 12 rules found, states 2026-11-25, 1118 ms
+there   Mexico: Mexico's own form for travellers with controlled medicines, published by the UN drug control board, file unchanged, states 2016-10-18, 527 ms
+there   Mexico: UK Foreign Office, advice for Mexico, 1 of 1 rules found, states no date, 211 ms
+there   Mexico: Instituto Nacional de Migración, countries that need a visa, 2 of 2 rules found, states no date, 1856 ms
+there   Mexico: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 138 ms
+there   Mexico: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Morocco: Morocco's own form for travellers with controlled medicines, published by the UN drug control board, file unchanged, states 2026-08-10, 177 ms
+there   Morocco: UK Foreign Office, safety advice for Morocco, 1 of 1 rules found, states no date, 79 ms
+there   Morocco: French Foreign Ministry, advice for Morocco, entry and stay (in French), 1 of 1 rules found, states no date, 264 ms
+there   Morocco: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 118 ms
+there   Morocco: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   New Zealand: New Zealand Customs Service, 13 of 13 rules found, states 2025-07-09, 2392 ms
+there   New Zealand: Medsafe, importing medicines, 4 of 4 rules found, states 2021-11-12, 1519 ms
+there   New Zealand: Medsafe, restrictions on controlled drugs, 0 of 0 rules found, states no date, 278 ms
+there   New Zealand: UK Foreign Office, advice for New Zealand, 0 of 0 rules found, states no date, 101 ms
+there   New Zealand: UK Foreign Office, entering New Zealand, 1 of 1 rules found, states no date, 144 ms
+there   New Zealand: New Zealand Customs, published reply about vaping products, file unchanged, states 2024-12-18, 1192 ms
+there   New Zealand: Immigration New Zealand, visa waiver countries and territories, 26 of 26 rules found, states no date, 1172 ms
+there   New Zealand: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 216 ms
+there   New Zealand: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Nigeria: Nigeria Customs Service, currency declaration form, 4 of 4 rules found, states no date, 1042 ms
+there   Nigeria: UK Foreign Office, entry advice for Nigeria, 5 of 5 rules found, states no date, 68 ms
+there   Nigeria: Government of Canada, advice for Nigeria, 1 of 1 rules found, states 2026-12-08, 1775 ms
+there   Nigeria: Nigerian Trade Information Portal, prohibited items, 2 of 2 rules found, states no date, 479 ms
+there   Nigeria: UK Foreign Office, safety advice for Nigeria, 1 of 1 rules found, states no date, 60 ms
+there   Nigeria: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 99 ms
+there   Nigeria: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Philippines: Philippine Drug Enforcement Agency, guidelines for travellers, published by the INCB, file unchanged, states 2015-03-13, 732 ms
+there   Philippines: Dangerous Drugs Board, list of controlled substances, file unchanged, states 2026-07-20, 2037 ms
+there   Philippines: UK Foreign Office, entry advice for the Philippines, 6 of 6 rules found, states no date, 103 ms
+there   Philippines: Bureau of Animal Industry, meat for personal use, 4 of 4 rules found, states no date, 2556 ms
+there   Philippines: Philippine Department of Foreign Affairs, visa policy, 11 of 11 rules found, states no date, 1407 ms
+there   Philippines: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 228 ms
+there   Philippines: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Poland: Poland's Ministry of Finance, bringing medicines in, 11 of 11 rules found, states no date, 178 ms
+there   Poland: German Federal Opium Agency, the shared Schengen rule, 0 of 0 rules found, states no date, 1017 ms
+there   Poland: European Union, Your Europe, 1 of 1 rules found, states no date, 425 ms
+there   Poland: Poland, Excise Duty Act, text of 12 March 2026, file unchanged, states 2026-03-12, 1426 ms
+there   Poland: Directive 2004/38/EC, Articles 5 and 6, 3 of 3 rules found, states 2004-04-29, 492 ms
+there   Poland: EEA Joint Committee Decision 158/2007, 1 of 1 rules found, states 2007-12-07, 155 ms
+there   Poland: Agreement between the EU and Switzerland on the free movement of persons, Annex I, Article 1, 2 of 2 rules found, states 2002-04-30, 230 ms
+there   Poland: Regulation (EU) 2018/1806, consolidated text, 13 of 13 rules found, states 2025-12-30, 218 ms
+there   Poland: Visa Code, Regulation (EC) 810/2009, consolidated text, 7 of 7 rules found, states 2024-06-28, 199 ms
+there   Poland: European Commission, Migration and Home Affairs, ETIAS, 1 of 1 rules found, states no date, 339 ms
+there   Poland: VFS Global, a company that runs visa centres for many governments, file unchanged, states 2026-02-20, 358 ms
+there   Poland: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 140 ms
+there   Poland: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Qatar: Qatar's Ministry of Public Health, guide for travellers, file unchanged, states no date, 1635 ms
+there   Qatar: Qatar's Ministry of Public Health, Controlled Medicines System, 2 of 2 rules found, states no date, 565 ms
+there   Qatar: UK Foreign Office, advice for Qatar, 1 of 1 rules found, states no date, 305 ms
+there   Qatar: UK Foreign Office, advice for Qatar, safety, 9 of 9 rules found, states no date, 65 ms
+there   Qatar: Hayya, visa to Qatar, 1 of 1 rules found, states no date, 1429 ms
+there   Qatar: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 381 ms
+there   Qatar: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 1 ms
+there   Rwanda: Visit Rwanda, the official tourism site, 1 of 1 rules found, states no date, 3790 ms
+there   Rwanda: Embassy of Rwanda in Germany, 1 of 1 rules found, states no date, 2258 ms
+there   Rwanda: Rwanda Revenue Authority, prohibited and restricted goods, 3 of 3 rules found, states no date, 2714 ms
+there   Rwanda: Rwanda Civil Aviation Authority, 1 of 1 rules found, states no date, 1765 ms
+there   Rwanda: UK Foreign Office, safety advice for Rwanda, 2 of 2 rules found, states no date, 182 ms
+there   Rwanda: UK Foreign Office, entry rules for Rwanda, 1 of 1 rules found, states no date, 69 ms
+there   Rwanda: Government of Canada, advice for Rwanda, 1 of 1 rules found, states no date, 1883 ms
+there   Rwanda: Rwanda Directorate General of Immigration and Emigration, 3 of 3 rules found, states no date, 1002 ms
+there   Rwanda: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 191 ms
+there   Rwanda: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Saudi Arabia: Saudi Food and Drug Authority, permits for travellers, 2 of 2 rules found, states no date, 891 ms
+there   Saudi Arabia: Saudi Food and Drug Authority, permits for pilgrims, 2 of 2 rules found, states no date, 490 ms
+there   Saudi Arabia: Saudi list of controlled substances, 4 September 2026, file unchanged, states 2026-09-04, 620 ms
+there   Saudi Arabia: UK Foreign Office, advice for Saudi Arabia, 1 of 1 rules found, states no date, 223 ms
+there   Saudi Arabia: UK Foreign Office, advice for Saudi Arabia, health, 7 of 7 rules found, states no date, 62 ms
+there   Saudi Arabia: UK Foreign Office, advice for Saudi Arabia, safety, 1 of 1 rules found, states no date, 133 ms
+there   Saudi Arabia: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 186 ms
+there   Saudi Arabia: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Senegal: Senegal Customs, exchange control, 4 of 4 rules found, states no date, 198 ms
+there   Senegal: Australian Government, Smartraveller, advice for Senegal, 13 of 13 rules found, states no date, 2757 ms
+there   Senegal: French Foreign Ministry, advice for Senegal, 4 of 4 rules found, states 2026-11-25, 179 ms
+there   Senegal: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 112 ms
+there   Senegal: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Singapore: Singapore Customs, 1 of 1 rules found, states 2026-02-24, 958 ms
+there   Singapore: Health Sciences Authority, Singapore, 16 of 16 rules found, states 2026-10-23, 860 ms
+there   Singapore: HSA list of controlled substances, file unchanged, states 2026-10-23, 1762 ms
+there   Singapore: UK Foreign Office, advice for Singapore, 2 of 2 rules found, states no date, 114 ms
+there   Singapore: Immigration & Checkpoints Authority, visa guidelines, 5 of 5 rules found, states 2026-11-25, 768 ms
+there   Singapore: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 132 ms
+there   Singapore: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   South Africa: South African Revenue Service, guide for travellers, 3 of 3 rules found, states no date, 159 ms
+there   South Africa: South Africa's own form for travellers with controlled medicines, published by the UN drug control board, file unchanged, states 2025-01-13, 544 ms
+there   South Africa: South African Health Products Regulatory Authority, 1 of 1 rules found, states 2022-07-20, 1545 ms
+there   South Africa: UK Foreign Office, safety advice for South Africa, 1 of 1 rules found, states no date, 175 ms
+there   South Africa: South African High Commission in Canberra, passport holders exempt from visas, 5 of 5 rules found, states 2024-03-11, 1021 ms
+there   South Africa: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 103 ms
+there   South Africa: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   South Korea: Ministry of Food and Drug Safety, Korea, 6 of 6 rules found, states no date, 3809 ms
+there   South Korea: Korea Customs Service, medicines with controlled ingredients (in Korean), 17 of 17 rules found, states no date, 7311 ms
+there   South Korea: Korea Customs Service, what travellers may bring, 1 of 1 rules found, states no date, 1645 ms
+there   South Korea: UK Foreign Office, advice for South Korea, 2 of 2 rules found, states no date, 94 ms
+there   South Korea: Korean government news, Ministry of Food and Drug Safety and Korea Customs, 4 of 4 rules found, states 2026-11-12, 5227 ms
+there   South Korea: Korea Customs, Incheon Airport, what travellers may bring, 5 of 5 rules found, states no date, 2619 ms
+there   South Korea: K-ETA, eligible countries and period of stay, 8 of 8 rules found, states no date, 4532 ms
+there   South Korea: K-ETA, notice on the extension of the temporary exemption, 3 of 3 rules found, states 2026-11-23, 616 ms
+there   South Korea: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 863 ms
+there   South Korea: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Switzerland: Swiss customs (FOCBS), medicines, 1 of 1 rules found, states no date, 679 ms
+there   Switzerland: Swissmedic, entering Switzerland with medicines, 7 of 7 rules found, states no date, 399 ms
+there   Switzerland: Swiss customs (FOCBS), food, alcohol and tobacco, 2 of 2 rules found, states no date, 370 ms
+there   Switzerland: Swiss customs (FOCBS), brochure for travellers, January 2025, file unchanged, states no date, 325 ms
+there   Switzerland: Swiss customs (FOCBS), bans, 1 of 1 rules found, states no date, 179 ms
+there   Switzerland: Swiss customs (FOCBS), the CHF 150 limit, 4 of 4 rules found, states no date, 59 ms
+there   Switzerland: Agreement between the EU and Switzerland on the free movement of persons, Annex I, Article 1, 3 of 3 rules found, states 2002-04-30, 567 ms
+there   Switzerland: Regulation (EU) 2018/1806, consolidated text, 13 of 13 rules found, states 2025-12-30, 203 ms
+there   Switzerland: Visa Code, Regulation (EC) 810/2009, consolidated text, 7 of 7 rules found, states 2024-06-28, 212 ms
+there   Switzerland: European Commission, Migration and Home Affairs, ETIAS, 1 of 1 rules found, states no date, 110 ms
+there   Switzerland: VFS Global, a company that runs visa centres for many governments, file unchanged, states 2026-02-20, 176 ms
+there   Switzerland: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 126 ms
+there   Switzerland: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Taiwan: Taiwan Customs, Kaohsiung, what passengers may carry, 12 of 12 rules found, states no date, 2942 ms
+there   Taiwan: Taiwan Food and Drug Administration, 1 of 1 rules found, states no date, 3366 ms
+there   Taiwan: Taiwan FDA schedules of controlled drugs, file unchanged, states 2017-12-13, 7666 ms
+there   Taiwan: Taiwan Customs, e-cigarettes, 2 of 2 rules found, states no date, 2095 ms
+there   Taiwan: Taiwan Customs, Taipei, food products, 1 of 1 rules found, states 2024-07-22, 1243 ms
+there   Taiwan: UK Foreign Office, advice for Taiwan, 1 of 1 rules found, states no date, 121 ms
+there   Taiwan: Taiwan Bureau of Consular Affairs, visa-exempt entry, 21 of 21 rules found, states 2026-07-17, 1486 ms
+there   Taiwan: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 141 ms
+there   Taiwan: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 1 ms
+there   Tanzania: Government of Tanzania, notice to travellers, 2 of 2 rules found, states 2019-05-16, 2539 ms
+there   Tanzania: Tanzania's own form for travellers with controlled medicines, published by the UN drug control board, file unchanged, states 2024-09-10, 798 ms
+there   Tanzania: Tanzania Civil Aviation Authority, 2 of 2 rules found, states 2026-10-19, 1253 ms
+there   Tanzania: UK Foreign Office, safety advice for Tanzania, 4 of 4 rules found, states no date, 91 ms
+there   Tanzania: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 157 ms
+there   Tanzania: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 1 ms
+there   Thailand: Thai Food and Drug Administration, 14 of 14 rules found, states 2024-09-13, 2131 ms
+there   Thailand: Thai FDA guidance, version 3, file unchanged, states 2020-06-08, 714 ms
+there   Thailand: Royal Thai Embassy, London, 3 of 3 rules found, states 2024-03-27, 1525 ms
+there   Thailand: UK Foreign Office, advice for Thailand, 3 of 3 rules found, states no date, 294 ms
+there   Thailand: Thai Department of Disease Control, 1 of 1 rules found, states no date, 4224 ms
+there   Thailand: Thailand, Department of Consular Affairs, 30-day visa exemption list, file unchanged, states 2026-09-15, 651 ms
+there   Thailand: Thailand, Ministry of Foreign Affairs, summary of the visa exemption and visa on arrival schemes 2026, file unchanged, states 2026-08-31, 775 ms
+there   Thailand: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 244 ms
+there   Thailand: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Tunisia: Tunisian Customs, medicines, in French, 2 of 2 rules found, states no date, 1883 ms
+there   Tunisia: Tunisian Customs, prohibited goods, in French, 1 of 1 rules found, states no date, 484 ms
+there   Tunisia: Tunisia's own form for travellers with controlled medicines, published by the UN drug control board, file unchanged, states 2017-12-12, 707 ms
+there   Tunisia: UK Foreign Office, entry rules for Tunisia, 1 of 1 rules found, states no date, 175 ms
+there   Tunisia: UK Foreign Office, health advice for Tunisia, 1 of 1 rules found, states no date, 54 ms
+there   Tunisia: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 181 ms
+there   Tunisia: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Türkiye: Türkiye's Ministry of Foreign Affairs, customs information, 3 of 3 rules found, states no date, 993 ms
+there   Türkiye: UK Foreign Office, advice for Türkiye, health, 5 of 5 rules found, states no date, 92 ms
+there   Türkiye: UK Foreign Office, advice for Türkiye, safety, 1 of 1 rules found, states no date, 93 ms
+UNREAD  Türkiye: Türkiye Ministry of Trade, circular 2020/7 on e-cigarettes closed the connection
+UNREAD  Türkiye: Türkiye Ministry of Trade, circular 2024/18 that changes it closed the connection
+there   Türkiye: Ministry of Foreign Affairs of Türkiye, visa information for foreigners, 199 of 199 rules found, states no date, 334 ms
+there   Türkiye: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 109 ms
+there   Türkiye: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   United Arab Emirates: UAE Embassy in Washington, 6 of 6 rules found, states no date, 222 ms
+there   United Arab Emirates: Government of Canada, advice for the UAE, 4 of 4 rules found, states 2026-10-14, 1795 ms
+there   United Arab Emirates: UK Foreign Office, advice for the UAE, 2 of 2 rules found, states no date, 132 ms
+there   United Arab Emirates: UAE government portal, customs clearance, 2 of 2 rules found, states 2026-10-27, 4757 ms
+there   United Arab Emirates: UAE Ministry of Foreign Affairs, list of controlled medicines for travellers, file unchanged, states no date, 3525 ms
+there   United Arab Emirates: UAE Ministry of Foreign Affairs, visa exemptions for non-citizens, 2 of 2 rules found, states no date, 1523 ms
+there   United Arab Emirates: The Official Platform of the UAE Government, do you need a visa, 3 of 3 rules found, states no date, 1513 ms
+there   United Arab Emirates: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 481 ms
+there   United Arab Emirates: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   United Kingdom: GOV.UK, take medicine in or out of the UK, 11 of 11 rules found, states no date, 328 ms
+there   United Kingdom: GOV.UK, list of controlled drugs, 0 of 0 rules found, states no date, 155 ms
+there   United Kingdom: GOV.UK, arriving in Great Britain, 1 of 1 rules found, states no date, 53 ms
+there   United Kingdom: HM Revenue and Customs, the new vaping duty, 1 of 1 rules found, states no date, 59 ms
+there   United Kingdom: GOV.UK, meat and dairy into Great Britain, 1 of 1 rules found, states no date, 63 ms
+there   United Kingdom: Immigration Rules, Appendix Visitor: Visa national list, 3 of 3 rules found, states 2026-12-10, 88 ms
+there   United Kingdom: Immigration Rules, Appendix ETA National List, 5 of 5 rules found, states 2026-12-10, 135 ms
+there   United Kingdom: GOV.UK, When you do not need an ETA, 2 of 2 rules found, states no date, 49 ms
+there   United Kingdom: GOV.UK, Visit the UK as a Standard Visitor, 5 of 5 rules found, states no date, 22 ms
+there   United Kingdom: GOV.UK, apply for a Standard Visitor visa, 1 of 1 rules found, states no date, 19 ms
+there   United Kingdom: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 93 ms
+there   United Kingdom: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   United States: US Customs and Border Protection, 10 of 10 rules found, states no date, 374 ms
+there   United States: US Drug Enforcement Administration, rule of 14 September 2004, 1 of 1 rules found, states no date, 482 ms
+there   United States: US Customs and Border Protection, bringing food into the US, 2 of 2 rules found, states no date, 204 ms
+there   United States: US Department of Agriculture, milk, dairy and egg products for travellers, 4 of 4 rules found, states no date, 171 ms
+there   United States: US Department of Agriculture, fruits and vegetables for travellers, 1 of 1 rules found, states no date, 134 ms
+there   United States: US Food and Drug Administration, what to know when bringing products in, file unchanged, states no date, 208 ms
+there   United States: Department of Homeland Security, Visa Waiver Program, 6 of 6 rules found, states 2026-10-28, 446 ms
+there   United States: USAGov, visitor visa, 3 of 3 rules found, states no date, 1137 ms
+there   United States: Proclamation of 16 December 2025, Restricting and Limiting the Entry of Foreign Nationals, 2 of 2 rules found, states 2025-12-19, 171 ms
+there   United States: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 93 ms
+there   United States: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Vietnam: UK Foreign Office, health advice for Vietnam, 6 of 6 rules found, states no date, 59 ms
+there   Vietnam: UK Foreign Office, advice for Vietnam: safety, 3 of 3 rules found, states no date, 95 ms
+there   Vietnam: UK Foreign Office, advice for Vietnam: entry, 5 of 5 rules found, states no date, 83 ms
+there   Vietnam: Hue Department of Health, medicines above the limit (in Vietnamese), 9 of 9 rules found, states no date, 1851 ms
+there   Vietnam: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 103 ms
+there   Vietnam: IATA, Dangerous Goods Regulations, 68th edition: what changes, file unchanged, states no date, 0 ms
+there   Airports, liquids at security: GOV.UK, personal items, 3 of 3 rules found, states no date, 85 ms
+there   Airports, liquids at security: GOV.UK, work tools, 1 of 1 rules found, states no date, 146 ms
+there   Airports, liquids at security: GOV.UK, essential medicines and medical equipment, 3 of 3 rules found, states no date, 238 ms
+there   Airports, liquids at security: GOV.UK, sports equipment, 1 of 1 rules found, states no date, 136 ms
+there   Airports, liquids at security: GOV.UK, electronic devices and electrical items, 1 of 1 rules found, states no date, 100 ms
+there   Airports, liquids at security: FAA PackSafe, adhesives, 1 of 1 rules found, states 2024-01-24, 699 ms
+there   Airports, liquids at security: FAA PackSafe, outdoor equipment, 1 of 1 rules found, states 2026-04-13, 120 ms
+there   Airports, liquids at security: CATSA, diabetic supplies, 2 of 2 rules found, states 2025-12-29, 638 ms
+there   Airports, liquids at security: GOV.UK, hand luggage restrictions at UK airports, 1 of 1 rules found, states no date, 60 ms
+there   Airports, liquids at security: GOV.UK, liquids in hand luggage, 5 of 5 rules found, states no date, 61 ms
+there   Airports, liquids at security: GOV.UK, baby food and baby milk, 2 of 2 rules found, states no date, 56 ms
+there   Airports, liquids at security: GOV.UK, hand luggage, 1 of 1 rules found, states no date, 72 ms
+there   Airports, liquids at security: US airport security, liquids, 2 of 2 rules found, states no date, 416 ms
+there   Airports, liquids at security: US airport security, peanut butter, 1 of 1 rules found, states no date, 146 ms
+there   Airports, liquids at security: US airport security, snow globes, 1 of 1 rules found, states no date, 192 ms
+there   Airports, liquids at security: US airport security, breast milk, 2 of 2 rules found, states no date, 129 ms
+there   Airports, liquids at security: US airport security, spray deodorant, 1 of 1 rules found, states no date, 295 ms
+there   Airports, liquids at security: US airport security, power banks, 1 of 1 rules found, states no date, 198 ms
+there   Airports, liquids at security: US airport security, vapes, 1 of 1 rules found, states no date, 117 ms
+there   Airports, liquids at security: US airport security, scissors, 1 of 1 rules found, states no date, 124 ms
+there   Airports, liquids at security: US airport security, sewing needles, 1 of 1 rules found, states no date, 233 ms
+there   Airports, liquids at security: US airport security, safety razor, 1 of 1 rules found, states no date, 122 ms
+there   Airports, liquids at security: US airport security, solid food, 1 of 1 rules found, states no date, 224 ms
+there   Airports, liquids at security: IATA, Changes Regarding Power Banks, Guidance Document for Operators (2026), page 4, file unchanged, states no date, 744 ms
+there   Airports, liquids at security: IATA, the association of airlines: what changes in its rules, file unchanged, states no date, 4 ms
+there   Airports, liquids at security: Canada's airport security, liquids and soft food, 6 of 6 rules found, states no date, 350 ms
+there   Airports, liquids at security: Dublin Airport, security, 1 of 1 rules found, states no date, 356 ms
+there   Airports, liquids at security: Heathrow, hand baggage and liquids, 1 of 1 rules found, states no date, 311 ms
+UNREAD  Airports, liquids at security: Rome Fiumicino Airport, security checks refused to be read by a program
+there   Airports, liquids at security: Frankfurt Airport, security check, 1 of 1 rules found, states no date, 456 ms
+there   Airports, liquids at security: Munich Airport, questions and answers, 1 of 1 rules found, states no date, 989 ms
+there   Airports, liquids at security: Dubai Airports, baggage, 1 of 1 rules found, states no date, 1205 ms
+891 of 891 quoted passages found on 257 official pages, 2026-12-31. PDF files are matched by their fingerprint.
+For a person to open:
+  South Korea: Embassy of the Republic of Korea in Switzerland, list of exempt countries, read on 2026-12-26. Our reader cannot check this site's certificate. https://overseas.mofa.go.kr/ch-en/brd/m_23429/view.do?seq=22
+  South Korea: Embassy of the Republic of Korea in Ireland, K-ETA, read on 2026-12-26. Our reader cannot check this site's certificate. https://overseas.mofa.go.kr/ie-en/brd/m_23773/view.do?seq=761699
+  Tanzania: Tanzania Immigration, visa guidelines, read on 2026-12-26. Our reader cannot check this site's certificate. https://visa.immigration.go.tz/guidelines
+  United States: 8 CFR 212.1, who needs a visa, read on 2026-12-26. This site does not want to be read by programs. https://www.ecfr.gov/current/title-8/section-212.1
+10 problem(s). Read the page again before showing the rule.

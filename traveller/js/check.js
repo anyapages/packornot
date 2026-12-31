@@ -690,7 +690,7 @@ class Check {
     return [node("p", `${codesIn({ passport: trip.passport })}. ${this.engine.mockLLM ? "Only this desk gets it." : "Your AI provider reads it too."}`, "note")];
   }
 
-  script() { return this.engine?.mockLLM ? [node("p", "Scripted", "note script")] : []; }
+  script() { return this.engine?.mockLLM ? [node("p", "No AI model needed for this one", "note script")] : []; }
 
   /** The model has said its last word, so another question can be asked. */
   runEnded() {

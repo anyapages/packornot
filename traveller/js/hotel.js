@@ -31,7 +31,7 @@ export function hotel() {
   full.href = "/";
   main.append(ava, home, node("h1", "Painkillers in Singapore"),
     node("p", "Ava is flying to Sydney. Her painkillers contain a controlled substance."),
-    node("p", "Scripted", "note"),
+    node("p", "No AI model needed for this one", "note"),
     result, full);
   document.body.removeAttribute("data-opening");
   document.body.className = "";

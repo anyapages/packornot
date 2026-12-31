@@ -1,0 +1,31 @@
+{
+  "site": "https://packornot.vercel.app/",
+  "bag": "codeine, zolpidem, vape",
+  "clock": "The page's own, from the yes to the last answer.",
+  "runs": [
+    {
+      "started": "2026-12-31T15:08:13.212Z",
+      "seconds": 29,
+      "readNow": 36,
+      "savedCheck": 1,
+      "noRule": 0,
+      "couldNotRead": "3 desks could not be read: Türkiye, Australia and US. They are not counted. That does not mean anything is allowed there."
+    },
+    {
+      "started": "2026-12-31T15:19:39.018Z",
+      "seconds": 38,
+      "readNow": 34,
+      "savedCheck": 1,
+      "noRule": 0,
+      "couldNotRead": "5 desks could not be read: Türkiye, Australia, Malaysia, US and South Korea. They are not counted. That does not mean anything is allowed there."
+    },
+    {
+      "started": "2026-12-31T15:31:19.939Z",
+      "seconds": 38,
+      "readNow": 34,
+      "savedCheck": 1,
+      "noRule": 0,
+      "couldNotRead": "5 desks could not be read: Türkiye, Australia, US, South Korea and China. They are not counted. That does not mean anything is allowed there."
+    }
+  ]
+}

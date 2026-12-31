@@ -13,8 +13,8 @@ Forty country desks, each its own website with its own agent, quoting official p
 | | |
 |---|---|
 | **37% to 2%** | wrong “go ahead” answers from three open AI models on 120 questions about things that are banned or need permission, before and after seeing the desk's answer. [See the test](evidence/ai-test/README.md) |
-| **896 of 900** | quoted passages found on the 258 official pages that opened, 31 December 2026 |
-| **29 seconds** | for 38 of 40 desks to answer about one bag |
+| **891 of 891** | quoted passages found on the 257 official pages that opened, 31 December 2026. Ten other pages refused or did not answer. [Full log](evidence/official-pages-2026-12-31.txt) |
+| **29 to 38 seconds** | to ask all 40 desks about one bag, in three runs on 31 December 2026. 35 to 37 answered each time. The other official sites were slow or turn programs away, as Australia's does. On another connection it took up to 87 seconds. [Every run](evidence/tour-times.json) |
 | **41 of 41** | live sites that pass the challenge organisers' own checker, 30 December 2026 |
 | **1,200+ tests** | and 18 suites that use the sites in a real browser |
 
@@ -138,7 +138,8 @@ Each number at the top has its own check:
 | Number | How to check it |
 |---|---|
 | 37% to 2% | `node tools/count-ai-test.mjs` counts a public sample of 20 questions. [The method and full counts](evidence/ai-test/README.md) are beside it. |
-| Quoted passages | `node tools/check-words.mjs` opens the official pages again and prints the total. It takes about ten minutes. |
+| Quoted passages | `node tools/check-words.mjs` opens the official pages again and prints the total. It takes about ten minutes. [The run of 31 December](evidence/official-pages-2026-12-31.txt), with every page it could not open. |
+| 29 to 38 seconds | `node tools/time-tour.mjs` asks the live site and adds each run to [the log](evidence/tour-times.json). |
 | 41 of 41 | `node conformance/check_site.mjs <address> --scripted-only` in the [organisers' repo](https://github.com/cognizant-ai-labs/agentic-web) |
 | 1,200+ tests | `node --test tests/*.test.mjs` |
 
