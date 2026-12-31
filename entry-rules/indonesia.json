@@ -5,7 +5,7 @@
  "scope": "Ordinary passport, tourism or a short visit",
  "home": ["ID"],
  "sources": {
-  "imigrasi": {"name":"Indonesian Immigration, Southeast Sulawesi office, lists of passports","url":"https://kanwilsultra.imigrasi.go.id/wna/daftar-subjek-voa-bvk-calling-visa","dated":"2026-12-26","readAt":"2026-12-26","part":{"from":"Bebas Visa Kunjungan","to":"etugasoperatorKanwilImig","same":"04ba7ee84766a92e77ed527a86ae9e20fe2c9811598303753b64c7eb49cf9d1c"}}
+  "imigrasi": {"name":"Indonesian Immigration, Southeast Sulawesi office, lists of passports","url":"https://kanwilsultra.imigrasi.go.id/wna/daftar-subjek-voa-bvk-calling-visa","dated":"2026-12-26","readAt":"2026-12-31","part":{"from":"Bebas Visa Kunjungan","to":"Terakhir Update","same":"a26fc44e3e95be00a92780618f124271a8af44149569f0071b73fca1bc160ea1"}}
  },
  "groups": [
   {"answer":"no_visa","days":null,"daysNote":"The page gives no number of days.","line":"Bebas Visa Kunjungan","source":"imigrasi","words":"Berikut daftar negara yang mendapatkan fasilitas Bebas Visa Kunjungan untuk masuk ke wilayah Indonesia:","passports":["BN","HK","KH","LA","MM","MY","PH","SG","TH","TL","VN"],"translation":"The following countries have the facility of a visa-free visit to enter Indonesia:"},

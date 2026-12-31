@@ -1,12 +1,12 @@
-<img src=".github/banner.png" alt="Pack or Not. Ask 40 countries what you can pack. Ava walks with her suitcase." width="100%">
+<img src=".github/banner.png" alt="Pack or Not. Official packing rules for 40 countries. Ava walks with her suitcase." width="100%">
 
 # Pack or Not
 
-What can go in your bag, and what can't? Your agent asks each country's desk and brings back the official sentence, its link and its date.
+Every border has its own rules. Pack or Not finds the official sentence about what's in your bag, with its link and date, before you fly.
 
 **[Watch the film](https://www.youtube.com/watch?v=E29Lu_twk1Y)** · **[Try it](https://packornot.vercel.app)** · **[See it on Devpost](https://devpost.com/software/pack-or-not)**
 
-Forty country desks, each its own website with its own agent, quoting its country's official pages. Type it, say it or show it. Photos are read on your device.
+Forty country desks, each its own website with its own agent, quoting official pages. Type it, say it or show it. Photos are read on your device.
 
 | | |
 |---|---|

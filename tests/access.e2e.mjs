@@ -362,7 +362,7 @@ try {
         assert.ok(await page.evaluate(`(() => {
           const rect = selector => document.querySelector(selector).getBoundingClientRect();
           return rect("#where").bottom <= rect("h1").top && rect("h1").bottom <= rect("#scene").top &&
-            rect("#scene").bottom + scrollY <= innerHeight && rect("#scene").bottom <= rect(".lead strong").top;
+            rect("#scene").bottom + scrollY <= innerHeight && rect("#scene").bottom <= rect(".lead").top;
         })()`), "search, headline, visible bag and caption at " + width);
       }
       await page.click("#show-me");

@@ -141,7 +141,7 @@ try {
       assert.equal(models, before, "no model request");
       assert.equal(await own.evaluate("Object.values({ ...localStorage, ...sessionStorage }).some((one) => /only transiting/.test(one))"), false);
       await own.send("Page.reload");
-      await own.waitFor(`document.querySelector("h1")?.textContent === "What can you carry into Singapore?" && document.querySelector("#card-check").hidden`, "the normal desk after a reload");
+      await own.waitFor(`document.querySelector("h1")?.textContent === "What you can carry into Singapore" && document.querySelector("#card-check").hidden`, "the normal desk after a reload");
     });
   }
 
@@ -198,7 +198,7 @@ try {
     for (const bad of ["#card=%", `#card=${"a".repeat(9000)}`, new URL(link("codeine, paracetamol", words)).hash, new URL(link("zzyzx", words)).hash]) {
       await page.evaluate(`location.hash = ${JSON.stringify(bad)}`);
       await page.waitFor(`document.querySelector("#card-check").innerText === "We couldn’t read that card. Ask the desk below."`, bad.slice(0, 20));
-      assert.equal(await page.text("h1"), "What can you carry into Singapore?");
+      assert.equal(await page.text("h1"), "What you can carry into Singapore");
       assert.equal(await page.evaluate(`document.querySelector(".lead").hidden`), false);
       assert.equal(await page.evaluate("location.hash"), "");
     }
@@ -210,7 +210,7 @@ try {
     page.requests.length = 0;
     await page.goto(desk);
     await page.waitFor(`document.querySelector("#assistant-status")?.textContent !== "Connecting the desk." && document.querySelectorAll("#rules details").length > 20`, "the desk");
-    assert.equal(await page.text("h1"), "What can you carry into Singapore?");
+    assert.equal(await page.text("h1"), "What you can carry into Singapore");
     assert.equal(await page.evaluate(`document.querySelector("#card-check").hidden && document.querySelector("#card-check").children.length === 0 && !document.querySelector(".lead").hidden && !document.querySelector("main").hasAttribute("data-card")`), true);
     assert.ok(!page.requests.some(({ url }) => url.includes("card-check.js")), "the check is not even loaded");
   });

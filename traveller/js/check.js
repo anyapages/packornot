@@ -339,7 +339,7 @@ class Check {
     const rules = sent && await this.world.load().then(({ atlas }) => atlas[sent.to], () => null);
     if (!sent) {
       this.showQuestion(false);
-      lead.prepend("That link is broken, so here is an example. ");
+      lead.prepend("That link is broken. ");
       return;
     }
     const banned = bannedIn(rules || {}, sent.things).length;

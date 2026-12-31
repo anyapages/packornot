@@ -88,7 +88,6 @@ label:has(> input:focus-visible) { outline: 3px solid var(--text); outline-offse
 .visa .copy[data-done] .tick { display: inline; }
 .visa .apply span { color: var(--soft); font-size: 1rem; }
 .visa .step label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 6px 0 8px; }
-.intro .lead strong { display: block; font-size: 1rem; }
 .intro .plain { padding: 0; font-weight: 500; }
 .start { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 14px; }
 #guide { background: var(--paper); border-radius: 12px; padding: 12px 16px 4px; }

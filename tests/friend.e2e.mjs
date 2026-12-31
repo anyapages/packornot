@@ -74,8 +74,7 @@ try {
     assert.match(await page.text(), /^You found it\.\s+The vape\. Not allowed/);
     await page.click(at("another-bag"));
     await page.waitFor(screen("question"), "another");
-    assert.equal(await title(page), "Can I pack this?");
-    assert.equal(await page.text(".lead strong"), "One thing in this bag is banned. Which one?");
+    assert.equal(await title(page), "One thing in this bag is banned. Which one?");
     assert.match(await page.text(".lead"), /This bag is an example\. It lands in Beijing/);
   });
 
@@ -104,7 +103,7 @@ try {
 
   await run("a broken link says so, and a link with nothing banned in it is never a game", async () => {
     const broken = await friend("#bag=atlantis.vape.%3Cimg%20src=x%20onerror=alert(1)%3E", screen("question"));
-    assert.match(await broken.text(".lead"), /^That link is broken, so here is an example\.\s*One thing in this bag is banned/);
+    assert.match(await broken.text(".lead"), /^That link is broken\.\s*This bag is an example\./);
     const none = await friend("#bag=singapore.paracetamol.power-bank", screen("bag"));
     assert.match(await none.text(), /A friend sent you this bag\. At our last check we held no plain ban on any of it for Singapore\. That does not mean it is allowed/);
     assert.equal(await none.evaluate(`[...document.querySelectorAll("#check [name=item]:checked")].map(({ value }) => value).sort().join()`), "paracetamol,power-bank");

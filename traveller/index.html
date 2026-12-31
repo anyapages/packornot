@@ -43,9 +43,9 @@
     <div class="stage">
       <div class="intro">
         <template id="another">%GUM%</template>
-        <h1>Can I pack this?</h1>
-        <p class="lead"><strong>One thing in this bag is banned. Which one?</strong> This bag is an example. <span id="example-trip">It lands in Beijing and flies on to Shanghai.</span> Tap your guess to ask <span id="example-desk">China’s desk</span>.</p>
-        <div class="start"><button id="pack-mine" class="primary" type="button">Pack my bag</button> <button id="show-me" class="plain" type="button">Show me how</button> <button id="tour" class="plain" type="button">Compare countries</button> <button id="stop-example" class="plain" type="button">Ava’s trip</button></div>
+        <h1>One thing in this bag is banned. Which one?</h1>
+        <p class="lead">This bag is an example. <span id="example-trip">It lands in Beijing and flies on to Shanghai.</span> Tap your guess to ask <span id="example-desk">China’s desk</span>.</p>
+        <div class="start"><button id="pack-mine" class="primary" type="button">Pack my bag</button> <button id="show-me" class="plain" type="button">Show me how</button> <button id="tour" class="plain" type="button">Compare countries</button> <button id="stop-example" class="plain" type="button">See Ava’s trip</button></div>
       </div>
       <div id="scene" class="scene">
         <canvas aria-hidden="true"></canvas>
@@ -72,6 +72,7 @@
 
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About this page</h2>
+        <p>You get the exact sentence from the official page, its link and the time we checked it.</p>
         <details class="fold">
           <summary>Why it asks each country</summary>
           <p>Rules change, and an AI model remembers old ones. The traveller asks each desk for its rules. Each country has its own website here, with its own agent. After you say yes, that site opens the official page, finds the exact sentence and sends it back with the time.</p>
