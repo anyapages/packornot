@@ -2,6 +2,8 @@
 
 # Pack or Not
 
+<a href="https://worldwideagenticweb.org/"><img src="traveller/open-agentic-web-participant.png" alt="World Wide Agentic Web. Participant, Open Agentic Web Challenge, 12 November to 11 January." width="120" align="right"></a>
+
 Every border has its own rules. Pack or Not finds the official sentence about what's in your bag, with its link and date, before you fly.
 
 **[Watch the film](https://www.youtube.com/watch?v=s6TZB4ERLkQ)** · **[Try it](https://packornot.vercel.app)** · **[Build desk 41](#desk-kit-build-desk-41)** · **[See it on Devpost](https://devpost.com/software/pack-or-not)**
