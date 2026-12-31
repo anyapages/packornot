@@ -18,7 +18,7 @@ Forty country desks, each its own website with its own agent, quoting its countr
 
 ## Why it matters
 
-Travel and tourism added [$11.6 trillion](https://reports.weforum.org/docs/WEF_Travel_and_Tourism_Development_Index_2026.pdf) to the world economy in 2025 and supported 366 million jobs, about one in nine. Every border has its own rules, and getting one wrong is expensive. IATA [asked 49 airlines](https://www.iata.org/en/pressroom/2026-releases/10-30-iata-calls-for-fairer-approach-to-inadmissible-passengers/): one passenger refused at the border costs an airline about $4,000 on average in North Asia and about $14,000 in Europe. For a traveller, it can cost the medicine or the flight.
+Travel and tourism added [$11.6 trillion](https://reports.weforum.org/docs/WEF_Travel_and_Tourism_Development_Index_2026.pdf) to the world economy in 2025 and supported 366 million jobs, about one in nine. Every border has its own rules, and getting one wrong is expensive. IATA [asked 49 airlines](https://www.iata.org/en/pressroom/2026-releases/10-30-iata-calls-for-fairer-approach-to-inadmissible-passengers/): one passenger refused at the border costs an airline about $4,000 on average in North Asia and about $14,000 in Europe. For a traveller, it can cost the medicine or the flight. Forget to declare food in New Zealand and the instant fine can be NZ$400, even if you didn't know the rule ([Ministry for Primary Industries](https://www.mpi.govt.nz/bring-send-to-nz/bringing-and-posting-items-to-nz/what-happens-if-you-fail-to-declare)).
 
 ## One question, one answer
 
