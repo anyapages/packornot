@@ -1,10 +1,11 @@
 // A country file from somebody we do not know: what it may hold, and where it may lead.
 //   node --test tests/visitor-file.test.mjs
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { ROOT } from "../tools/build.mjs";
+import { buildDesk, ROOT } from "../tools/build.mjs";
 import { starter } from "../tools/desk.mjs";
 import { isPublic, LARGEST, linkProblems, newSites, plainPattern, safeFetch, visitorProblems } from "../tools/visitor-file.mjs";
 
@@ -37,6 +38,24 @@ test("a file that is only started says what is left to write", () => {
   assert.equal(made.desk, "cote_divoire");
   const left = visitorProblems(JSON.stringify(made), made);
   assert.ok(left.length > 10 && left.every((one) => one.includes("is not filled in yet")), left.join("\n"));
+});
+
+test("a file for an EU country comes with its airport and the EU's food rule", async () => {
+  const read = async (file) => JSON.parse(await readFile(new URL(`../${file}`, import.meta.url), "utf8"));
+  const [airports, shared] = [await read("traveller/map/airports.json"), await read("countries/ireland.json")];
+  const made = starter({ name: "Portugal", id: "PT" }, { airports, shared });
+  assert.deepEqual([made.city, made.airport.code, made.airport.icao, made.airport.lat], ["Lisbon", "LIS", "LPPT", 38.7813]);
+  assert.equal(made.rules.meat.words, shared.rules.meat.words);
+  assert.equal(visitorProblems(JSON.stringify(made), made).length, 4, "who makes the rules, and three lines about whom to ask");
+  Object.assign(made, { authority: "Customs", contact: { name: "Customs", who: "customs", url: "https://customs.example.org/" } });
+  assert.deepEqual(visitorProblems(JSON.stringify(made), made), []);
+  const folder = await mkdtemp(path.join(os.tmpdir(), "desk-"));
+  await buildDesk({ country: made, checks: {}, folder });
+  assert.match(await readFile(path.join(folder, "js/rules.js"), "utf8"), /"customs": "https:\/\/customs\.example\.org\/"/, "a new country opens, and sends other questions to its contact");
+  await rm(folder, { recursive: true, force: true });
+  const brazil = starter({ name: "Brazil", id: "BR" }, { airports, shared });
+  assert.equal(brazil.airport.icao, "SBGR");
+  assert.match(brazil.rules.meat.words, /^WRITE/, "the EU's rule is not Brazil's");
 });
 
 test("a link is a plain https address of a public website", () => {

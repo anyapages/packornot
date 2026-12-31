@@ -103,6 +103,9 @@ function checkEntry({ entry, code }, fail) {
   if (entry.window && !(entry.parts[entry.window].months > 0 || entry.parts[entry.window].days > 0)) fail("the time to apply needs its months or its days");
 }
 
+/** A day that exists, such as 2026-12-31. */
+const isDay = (text) => typeof text === "string" && /^\d{4}-\d\d-\d\d$/.test(text) && !Number.isNaN(Date.parse(text)) && new Date(text).toISOString().startsWith(text);
+
 /** Refuse a rules file that would show an answer without its source. */
 export function checkCountry(country) {
   const fail = (text) => { throw new Error(`${country.desk || "country"}: ${text}`); };
@@ -117,6 +120,8 @@ export function checkCountry(country) {
   for (const [key, source] of Object.entries(country.sources)) {
     if (!/^https:\/\//.test(source.url)) fail(`source ${key} needs an https address`);
     if (source.read && !/^https:\/\//.test(source.read)) fail(`source ${key}: "read" needs an https address`);
+    if (source.manual && !(isDay(source.readAt) && Date.parse(source.readAt) <= Date.now())) fail(`source ${key}: "manual" needs "readAt", the day a person read the page, such as 2026-12-31`);
+    if (source.manual && !(typeof source.manual === "string" && source.manual.trim())) fail(`source ${key}: "manual" says in a few words why programs may not open the page`);
     if (source.stated && !source.same && !key.startsWith("entry_")) fail(`source ${key}: "stated" is for a document that is checked by its fingerprint, so it needs "same" too. For a web page use "dated".`);
     if (source.part && !(source.part.from && source.part.to && /^[0-9a-f]{64}$/.test(source.part.same || ""))) fail(`source ${key}: "part" needs from, to and same`);
   }
@@ -144,6 +149,7 @@ export function checkCountry(country) {
   // A thing leads to a rule, or to a question ("?name") that leads to one.
   const known = (at) => (at.startsWith("?") ? Object.hasOwn(country.questions || {}, at.slice(1)) : Object.hasOwn(country.rules, at));
   for (const item of country.items) {
+    if (![item.id, item.name].every((text) => text && typeof text === "string") || !Array.isArray(item.aliases) || !item.aliases.every((text) => typeof text === "string")) fail(`${item.id || "an item"} needs id, name and "aliases", the other words people use for it. The list may be empty`);
     if (!item.enter || !known(item.enter)) fail(`${item.id} has no rule for entering`);
     if (item.transit && !known(item.transit)) fail(`${item.id} names a transit rule that does not exist`);
     for (const name of item.changes || []) if (!country.changes?.[name]) fail(`${item.id} names a change that does not exist: ${name}`);

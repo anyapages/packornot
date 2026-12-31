@@ -326,6 +326,30 @@ test("the desk tool passes the example, and says plainly what is wrong with a br
   const unsourced = structuredClone(country);
   delete unsourced.rules.nicotine.words;
   assert.match((await checkDesk(unsourced)).problems[0], /needs the authority's words/);
+  // A site that is down is asked twice, and is no fault in the file.
+  let asked = 0;
+  const down = await checkDesk(country, { fetch: async (url) => { if (String(url).endsWith("/robots.txt")) return new Response("", { status: 404 }); asked += 1; throw new TypeError("fetch failed"); } });
+  assert.deepEqual([down.problems, down.silent.length, asked], [[], Object.keys(country.sources).length, 2 * Object.keys(country.sources).length]);
+  const gone = await checkDesk(country, { fetch: async () => new Response("", { status: 404 }) });
+  assert.match(gone.problems[0], /there is no page at this address any more/);
+  // A page only a person may open is noted, with the day it was read.
+  const manual = structuredClone(country);
+  for (const source of Object.values(manual.sources)) Object.assign(source, { manual: "The site refuses programs", readAt: "2026-12-30" });
+  const undated = structuredClone(manual);
+  delete Object.values(undated.sources)[0].readAt;
+  assert.match((await checkDesk(undated)).problems[0], /needs "readAt"/);
+  for (const day of ["2026-02-31", ["2026-12-30"], "2999-01-01"]) {
+    Object.values(undated.sources)[0].readAt = day;
+    assert.match((await checkDesk(undated)).problems[0], /needs "readAt"/);
+  }
+  Object.assign(Object.values(undated.sources)[0], { readAt: "2026-12-30", manual: " " });
+  assert.match((await checkDesk(undated)).problems[0], /says in a few words why/);
+  const bare = structuredClone(country);
+  delete bare.items[0].aliases;
+  assert.match((await checkDesk(bare)).problems[0], /"aliases"/);
+  const read = await checkDesk(manual, { fetch: async () => { throw Error("never opened"); } });
+  assert.deepEqual([read.problems, read.silent], [[], []]);
+  assert.match(read.notes[0], /A person read it on 2026-12-30/);
 });
 
 test("liquids: more than 100 ml is only said where that airport's own page says it", async () => {

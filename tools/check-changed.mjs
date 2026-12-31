@@ -31,9 +31,10 @@ for (const line of git("diff", "--name-status", "--no-renames", "-z", from, to).
   const unsafe = visitorProblems(text, country);
   if (!unsafe.length && country.desk !== path.basename(file, ".json")) unsafe.push(`"desk" has to be the name of the file`);
   if (unsafe.length) { unsafe.forEach((one) => fix(`${file}: ${one}`)); continue; }
-  const { problems, notes } = await checkDesk(country, { fetch: safeFetch() });
+  const { problems, notes, silent } = await checkDesk(country, { fetch: safeFetch() });
   notes.forEach((one) => say("read", one));
   problems.forEach((one) => fix(`${file}: ${one}`));
+  silent.forEach((one) => fix(`${file}: ${one.text}`));
   for (const { host, official } of await newSites(country, path.join(ROOT, "countries"))) say("look", `${host} is new here${official ? ". Its name ends like an authority's" : ", and its name does not show whose it is"}. A person confirms that the authority runs it.`);
 }
 console.log(wrong ? `FAIL ${wrong} thing(s) to fix` : "PASS every changed country file is plain data, and its sentences are on their pages");

@@ -29,15 +29,15 @@ const baseGuide = `<footer class="wrap guide">
 export async function publishPages(out, sites, countries, name, codeLink = false) {
   const home = path.join(out, "traveller");
   const badge = (await readdir(home)).includes("badge.png");
-  const alt = "Can I take painkillers through Singapore? Ava walks her suitcase past a 1994 web page, page 1 of 219, towards a see-through suitcase with painkillers and a power bank.";
+  const alt = "One bag. 40 countries’ rules. Ava walks past a see-through suitcase. Two labels read: Medicine? Power bank?";
   for (const { desk, country } of [{ desk: "traveller" }, ...countries]) {
     const folder = path.join(out, desk);
     const origin = sites[desk];
     const guide = baseGuide.replace("</footer>", links(country ? sites.traveller + "/" : "", !country && codeLink) + "</footer>");
     const title = country ? `${country} bag desk` : name;
     const description = country ? `Ask the unofficial ${country} desk what you can pack. Read the official wording and check date.` :
-      "Painkillers, power banks, chewing gum. Ask each country’s unofficial bag desk before you fly, and read the official wording.";
-    const headline = country ? title : `${name}: can I take painkillers through Singapore?`;
+      "Power banks, chewing gum, medicines. An unofficial guide that shows you each country’s official wording before you fly.";
+    const headline = country ? title : `${name}: one bag, 40 countries’ rules`;
     const index = path.join(folder, "index.html");
     for (const file of country ? ["index.html"] : ["index.html", "box.html", "saved.html", "run-a-desk.html"]) {
       const page = path.join(folder, file);

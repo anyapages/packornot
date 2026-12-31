@@ -115,7 +115,7 @@ export class OfficialPages {
       const code = error.cause?.code || "";
       const refused = error instanceof Refused || HUNG_UP.has(code);
       const why = error instanceof Refused ? error.message : refused ? "closed the connection" : error.name === "TimeoutError" ? "was too slow" : "did not answer";
-      return { source: key, state: "unread", why, ...(refused ? { refused } : {}), ...(code ? { code } : {}), tookMs: this.now() - began, last: this.#good.get(key) || null };
+      return { source: key, state: "unread", why, ...(refused ? { refused } : {}), ...(error.gone ? { gone: true } : {}), ...(code ? { code } : {}), tookMs: this.now() - began, last: this.#good.get(key) || null };
     }
   }
 
@@ -133,7 +133,7 @@ export class OfficialPages {
     const page = await this.get(url, { headers: { "User-Agent": `${AGENT}/1.0`, Accept: "text/html,application/xhtml+xml,application/pdf", ...more }, signal });
     if ([401, 403, 429, 451].includes(page.status)) throw new Refused("refused to be read by a program");
     // A 202 is a waiting page, not the page.
-    if (page.status !== 200) throw new Error(`status ${page.status}`);
+    if (page.status !== 200) throw Object.assign(new Error(`status ${page.status}`), { gone: page.status === 404 || page.status === 410 });
     const parts = [];
     let size = 0;
     for await (const part of page.body) {

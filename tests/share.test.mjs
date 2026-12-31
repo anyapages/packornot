@@ -34,7 +34,7 @@ test("all 41 canonical addresses, cards and partner links follow the sites file"
     const app = JSON.parse(await read(base+"site.webmanifest"));
     assert.equal(app.name,title);
     assert.equal(app.display, base.endsWith("traveller/") ? "standalone" : undefined);
-    for (const tag of [`rel="canonical" href="${url}/"`,`property="og:url" content="${url}/"`,`property="og:image" content="${url}/share.png"`,`property="og:title" content="${base.endsWith("traveller/") ? title + ": can I take painkillers through Singapore?" : title}"`,`property="og:description" content="${description}"`, 'property="og:image:alt"', 'property="og:image:width" content="1200"', 'property="og:image:height" content="630"', 'name="twitter:card" content="summary_large_image"']) assert.ok(html.includes(tag),tag);
+    for (const tag of [`rel="canonical" href="${url}/"`,`property="og:url" content="${url}/"`,`property="og:image" content="${url}/share.png"`,`property="og:title" content="${base.endsWith("traveller/") ? title + ": one bag, 40 countries’ rules" : title}"`,`property="og:description" content="${description}"`, 'property="og:image:alt"', 'property="og:image:width" content="1200"', 'property="og:image:height" content="630"', 'name="twitter:card" content="summary_large_image"']) assert.ok(html.includes(tag),tag);
   }
   assert.equal(titles.size,41);
   assert.equal(descriptions.size,41);

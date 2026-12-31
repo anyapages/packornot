@@ -5,6 +5,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { samples } from "../tools/networks.mjs";
 import { readSites, build, checkCountry, readCountries, ROOT } from "../tools/build.mjs";
 import { kilometres } from "../traveller/js/earth.js";
 import { handleDemoRouter, scriptedReply } from "../traveller/js/demo-router.js";
@@ -579,4 +580,30 @@ test("the scripted traveller asks both sites, then only Singapore for the hotel"
   const [hotel] = exchange(route.desks.slice(0, 1));
   assert.equal(hotel[0], "Entering the country: codeine?");
   assert.match(hotel[1], /must apply for approval/);
+});
+
+test("when no official page opens, a saved answer never says yes and never says it is live", () => {
+  const seen = {};
+  for (const { desk, items, sources } of countries) {
+    const closed = Object.fromEntries(Object.entries(checks[desk]).map(([key, check]) => [key, { ...check, live: false, why: sources[key]?.manual ? "" : "did not answer" }]));
+    for (const visit of ["enter", "transit"]) for (const { id } of items) {
+      const [one] = desks[desk].answer({ items: [id], visit, told: new Map() }, closed, NOW).answers;
+      const open = ask(desk, [id], visit).answers[0];
+      seen[one.verdict] = (seen[one.verdict] || 0) + 1;
+      // The page may be one that only a person opens. Then nothing failed.
+      if (one.verdict === "fine") assert.ok(!one.saved, `${desk} ${id} ${visit}`);
+      if (one.verdict !== "again") assert.equal(one.verdict, open.verdict, `${desk} ${id} ${visit}`);
+      assert.ok(!(one.saved && ["ask", "asks"].includes(one.verdict)), `${desk} ${id} ${visit}: an unsettled answer is not given from a saved check`);
+      if (one.saved) { assert.equal(one.live, false); assert.ok(one.checkedAt, `${desk} ${id} ${visit} has no date`); }
+    }
+  }
+  if (process.env.SHOW) console.log(seen);
+  assert.ok(seen.no && seen.permission && seen.again, JSON.stringify(seen));
+});
+
+test("the question each desk suggests is one that desk can answer", async () => {
+  for (const country of await readCountries()) for (const [at, question] of samples(country).entries()) {
+    const read = desks[country.desk].readRequest(question);
+    assert.deepEqual([read.visit, read.items.length, read.unknown], [at ? "transit" : "enter", Math.min(2, country.items.length), []], `${country.desk}: ${question}`);
+  }
 });

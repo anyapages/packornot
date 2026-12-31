@@ -16,6 +16,7 @@ const pages = {
   VN: "https://www.vietnamtradeportal.gov.vn/index.php?id=796&page=3&r=site%2Fdisplay",
 };
 const local = { CN: "guide", IS: "island", IN: "baggage", IT: "charter", MX: "bag", ZA: "sars", TR: "mfa", AE: "government", GB: "goods", KR: "allowance" };
-export function customs({ code, sources }) {
-  return pages[code] || sources[local[code] || "customs"].url;
+/** Where to send somebody whose question this desk has no rule for. A new country's file may have no customs page yet, so its own contact is given. */
+export function customs({ code, sources, contact }) {
+  return pages[code] || sources[local[code] || "customs"]?.url || contact.url;
 }
