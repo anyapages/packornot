@@ -4,7 +4,7 @@
 
 Every border has its own rules. Pack or Not finds the official sentence about what's in your bag, with its link and date, before you fly.
 
-**[Watch the film](https://www.youtube.com/watch?v=E29Lu_twk1Y)** · **[Try it](https://packornot.vercel.app)** · **[See it on Devpost](https://devpost.com/software/pack-or-not)**
+**[Watch the film](https://www.youtube.com/watch?v=s6TZB4ERLkQ)** · **[Try it](https://packornot.vercel.app)** · **[See it on Devpost](https://devpost.com/software/pack-or-not)**
 
 Forty country desks, each its own website with its own agent, quoting official pages. Type it, say it or show it. Photos are read on your device.
 
