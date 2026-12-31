@@ -4,7 +4,7 @@
 
 What can go in your bag, and what can't? Your agent asks each country's desk and brings back the official sentence, its link and its date.
 
-**[Watch the two-minute film](https://www.youtube.com/watch?v=E29Lu_twk1Y)** · **[Try it](https://packornot.vercel.app)**
+**[Watch the two-minute film](https://www.youtube.com/watch?v=E29Lu_twk1Y)** · **[Try it](https://packornot.vercel.app)** · **[See it on Devpost](https://devpost.com/software/pack-or-not)**
 
 Forty country desks, each its own website with its own agent, quoting its country's official pages. Type it, say it or show it. Photos are read on your device.
 
