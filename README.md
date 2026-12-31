@@ -10,7 +10,7 @@ Every border has its own rules. Pack or Not finds the official sentence about wh
 
 Forty country desks, each its own website with its own agent, quoting official pages. Type it, say it or show it. Photos are read on your device.
 
-| | |
+| Result | What it shows |
 |---|---|
 | **37% to 2%** | wrong “go ahead” answers from three open AI models on 120 questions about things that are banned or need permission, before and after seeing the desk's answer. [See the test](evidence/ai-test/README.md) |
 | **891 of 891** | quoted passages found on the 257 official pages that opened, 31 December 2026. Ten other pages refused or did not answer. [Full log](evidence/official-pages-2026-12-31.txt) |
