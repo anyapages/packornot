@@ -4,7 +4,7 @@
 
 Every border has its own rules. Pack or Not finds the official sentence about what's in your bag, with its link and date, before you fly.
 
-**[Watch the film](https://www.youtube.com/watch?v=s6TZB4ERLkQ)** · **[Try it](https://packornot.vercel.app)** · **[See it on Devpost](https://devpost.com/software/pack-or-not)**
+**[Watch the film](https://www.youtube.com/watch?v=s6TZB4ERLkQ)** · **[Try it](https://packornot.vercel.app)** · **[Build desk 41](#desk-kit-build-desk-41)** · **[See it on Devpost](https://devpost.com/software/pack-or-not)**
 
 Forty country desks, each its own website with its own agent, quoting official pages. Type it, say it or show it. Photos are read on your device.
 
@@ -14,7 +14,7 @@ Forty country desks, each its own website with its own agent, quoting official p
 | **896 of 900** | quoted passages found on the 258 official pages that opened, 31 December 2026 |
 | **29 seconds** | for 38 of 40 desks to answer about one bag |
 | **41 of 41** | live sites that pass the challenge organisers' own checker, 30 December 2026 |
-| **1,200+ tests** | and 19 suites that use the sites in a real browser |
+| **1,200+ tests** | and 18 suites that use the sites in a real browser |
 
 <img src=".github/forty.png" alt="One bag, 40 countries. The page says something in this bag is not allowed in at least 12 of 40 countries, and names the 3 desks that could not be read." width="100%">
 
@@ -48,6 +48,16 @@ Press **Try it on Singapore's site** under the new answer. Singapore's desk open
 - **You don't know.** The desk tells you what to ask your airline.
 
 The desk compares the sentence with its latest check of the official page and shows the time. That check can be up to ten minutes old. An open card reads the page again after that. If only an older saved check is left, the desk says it can't tell. This needs no AI model and no key. It checks the words and the trip, not the person or the bag.
+
+## Desk Kit: build desk 41
+
+Pack or Not is also a kit. Start with one official page and one sentence.
+
+1. `node tools/desk.mjs new portugal` makes one file for your country. Fill in the lines marked `WRITE`.
+2. `node tools/desk.mjs check countries/portugal.json` looks for your sentence, word for word, on the official page.
+3. `node tools/desk.mjs try countries/portugal.json` opens the finished desk on your computer, with its own agent.
+
+One country file becomes a website people can read and other agents can ask. [The guide](CONTRIBUTING.md) has every step, and [ten countries](countries/WANTED.md) are ready to start. No code? Send the page and the sentence with the form [Add my country](../../issues/new?template=new-country.yml).
 
 ## Run it
 
@@ -83,17 +93,13 @@ Most answers use a check of the page made when you ask, or in the ten minutes be
 
 Ava's trip, your own bag and the 40-desk check work without an AI model. To chat in your own words, choose **Set up Otari** to sign in and set a spending limit, or open **AI model settings** to use your own key.
 
-## 66,000 questions
+## About 73,000 questions
 
-40 countries × 75 things × 2 kinds of trip × 11 languages. That is 66,000 questions, before anyone makes a typo. Nobody knows all of them. Somebody who lives there knows one country very well.
+40 countries × 76 things × 2 kinds of trip × 12 languages, counting English. That is about 73,000 questions, before anyone makes a typo. Nobody knows all of them. Somebody who lives there knows one country very well.
 
-- **Know one country?** Add its desk.
+- **Know one country?** [Build its desk](#desk-kit-build-desk-41).
 - **Got a wrong answer?** [Report a problem](../../issues/new/choose). Paste what you typed and what came back.
 - **Did it save something from the airport bin?** Give it a star, so the next traveller finds it.
-
-## Add your country
-
-One official page and one sentence are enough. Use the form [Add my country](../../issues/new?template=new-country.yml) or [write the file](CONTRIBUTING.md). [Ten countries](countries/WANTED.md) are ready to start.
 
 ## Use it on your own site
 
@@ -136,7 +142,7 @@ Each number at the top has its own check:
 
 ## Good to know
 
-The desks cover 75 things across 40 countries, from chewing gum to drones. Where a desk has no rule for something, it says “No rule confirmed” and names who to ask.
+The desks cover 76 things across 40 countries, from chewing gum to drones. Where a desk has no rule for something, it says “No rule confirmed” and names who to ask.
 
 The rules were read in December 2026 with AI help. This is an unofficial guide, not legal or medical advice.
 
