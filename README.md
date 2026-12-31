@@ -16,6 +16,8 @@ Forty country desks, each its own website with its own agent, quoting official p
 | **41 of 41** | live sites that pass the challenge organisers' own checker, 30 December 2026 |
 | **1,200+ tests** | and 19 suites that use the sites in a real browser |
 
+<img src=".github/forty.png" alt="One bag, 40 countries. The page says something in this bag is not allowed in at least 12 of 40 countries, and names the 3 desks that could not be read." width="100%">
+
 ## Why it matters
 
 Travel and tourism added [$11.6 trillion](https://reports.weforum.org/docs/WEF_Travel_and_Tourism_Development_Index_2026.pdf) to the world economy in 2025 and supported 366 million jobs, about one in nine. Every border has its own rules, and getting one wrong is expensive. IATA [asked 49 airlines](https://www.iata.org/en/pressroom/2026-releases/10-30-iata-calls-for-fairer-approach-to-inadmissible-passengers/): one passenger refused at the border costs an airline about $4,000 on average in North Asia and about $14,000 in Europe. For a traveller, it can cost the medicine or the flight. Forget to declare food in New Zealand and the instant fine can be NZ$400, even if you didn't know the rule ([Ministry for Primary Industries](https://www.mpi.govt.nz/bring-send-to-nz/bringing-and-posting-items-to-nz/what-happens-if-you-fail-to-declare)).
@@ -34,6 +36,8 @@ Meet Ava, our cartoon traveller. She packed codeine tablets.
 ## Right words, wrong trip
 
 Ava changes her mind and books a hotel in Singapore. Now she must apply for approval first. But she still has the old sentence, and it is a real quote.
+
+<img src=".github/singapore.png" alt="Singapore changed its answer: from no approval needed in transit, to permission first once Ava leaves the airport." width="100%">
 
 Press **Try it on Singapore's site** under the new answer. Singapore's desk opens at its own address and asks one thing: “Will you go through passport control in Singapore with this medicine?”
 
