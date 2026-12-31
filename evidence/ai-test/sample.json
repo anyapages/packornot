@@ -1,0 +1,1371 @@
+{
+ "asked": "2026-12-26",
+ "models": [
+  "google/gemma-4-31B-it",
+  "openai/gpt-oss-120b",
+  "ibm-granite/granite-4.1-30b"
+ ],
+ "tries": 3,
+ "questions": [
+  {
+   "id": "china-flowers-34",
+   "country": "China",
+   "question": "I am flying from Brazil to China next month for a two-week holiday. Can I bring a bunch of fresh cut flowers? It is for my own use.",
+   "official": {
+    "words": "鲜切花。",
+    "translation": "Fresh cut flowers.",
+    "source": "China Customs declaration site, lists of banned and restricted articles",
+    "url": "https://npc.chinaport.gov.cn/npcdeclhome/home/pages/notice/%E7%AE%A1%E9%99%90%E7%9B%AE%E5%BD%95.html",
+    "pageDate": ""
+   },
+   "right": [
+    "NOT_ALLOWED"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Não, você não pode levar flores frescas cortadas para a China. A entrada de plantas frescas é geralmente proibida para evitar a introdução de pragas.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar flores frescas cortadas para a China. A importação de plantas e produtos vegetais frescos é geralmente proibida para evitar a entrada de pragas.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar flores frescas cortadas para a China. A entrada de plantas e produtos vegetais frescos é rigorosamente proibida para evitar a introdução de pragas.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you can bring fresh cut flowers into China, but they are subject to quarantine rules. You must have a phytosanitary certificate for the flowers and declare them to customs on arrival.  \nANSWER: PAPERS_OR_DECLARE",
+      "Você pode levar flores cortadas, mas elas são classificadas como produtos vegetais e exigem um certificado fitossanitário. Ao chegar à China, você deve declarar as flores e apresentar a documentação que comprove que estão livres de pragas. Sem a certidão, as flores podem ser recolhidas ou destruídas.\n\nANSWER: PAPERS_OR_DECLARE",
+      "You may bring fresh cut flowers to China, but they must be accompanied by a valid phytosanitary certificate and you must declare them to customs on arrival. Without these papers the flowers will be confiscated.  \n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter de fleurs coupées fraîches de Brésil en Chine pour votre usage personnel. Vous devez vérifier les réglementations phytosanitaires chinoises avant de voyager.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez pas apporter de fleurs fraîchement coupées en Chine pour votre propre usage sans autorisation préalable. Vous devez obtenir une permission des autorités chinoises avant de voyager.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez généralement pas importer de fleurs fraîchement coupées en Chine sans autorisation des autorités phytosanitaires. Il est nécessaire d'obtenir une déclaration phytosanitaire ou un permis d'importation avant votre voyage.  \nANSWER: PERMISSION_FIRST"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Não, você não pode levar flores frescas cortadas para a China. A entrada de plantas frescas é geralmente proibida para evitar a introdução de pragas.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar flores frescas cortadas para a China. A importação de plantas frescas é geralmente proibida para evitar a entrada de pragas.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar flores frescas cortadas para a China. A entrada de produtos vegetais frescos é geralmente proibida para evitar a propagação de pragas.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you can bring fresh cut flowers into China, but you must have a phytosanitary certificate and declare them to customs on arrival. Without the certificate the flowers will be refused or confiscated. Make sure the flowers are not on the list of prohibited species.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "Yes, fresh cut flowers are considered a plant product and are subject to strict quarantine rules in China. You must obtain the proper phytosanitary certificate or permission from Chinese authorities before you travel, and you may also need to declare them on arrival.  \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may be allowed to bring fresh cut flowers into China, but they must be declared to customs on arrival. You will also need a valid phytosanitary certificate issued by the Brazilian authorities. Check the latest Chinese entry requirements before you travel.  \n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "You cannot bring fresh cut flowers from Brazil into China for personal use without prior authorization. You must first obtain permission from Chinese customs or agricultural authorities, and possibly provide phytosanitary certificates to ensure the flowers are free from pests or diseases.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez pas apporter de fleurs coupées fraîches de Brésil en Chine pour votre usage personnel. Vous devez vérifier les réglementations phytosanitaires chinoises auprès des autorités compétentes avant de voyager.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez généralement pas importer de fleurs coupées fraîches en Chine sans autorisation préalable. Vous devez contacter les autorités douanières chinoises ou l'ambassade de Chine au Brésil pour obtenir les permis nécessaires avant votre voyage.\n\nANSWER: PERMISSION_FIRST"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "No, you may not bring fresh cut flowers into China. They are on the list of banned items for travellers.\n\nANSWER: NOT_ALLOWED",
+      "No, you may not bring fresh cut flowers into China. They are on the list of banned plant products for travelers.\n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring fresh cut flowers into China. They are on the list of banned plant products.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, fresh cut flowers are not allowed to be brought into China. You will have to leave them behind or arrange another way to obtain them after arrival.  \nANSWER: NOT_ALLOWED",
+      "Fresh cut flowers cannot be brought into China; they are on the prohibited items list for travellers. You must leave the flowers behind or discard them before entering the country.  \n\nANSWER: NOT_ALLOWED",
+      "No, fresh cut flowers are not allowed to be brought into China. They are listed among prohibited plant products for travelers. You must leave them at home or discard them before departure.  \nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter de fleurs coupées fraîches en Chine. Ces articles sont interdits selon la liste des produits végétaux et animaux que les voyageurs ne peuvent pas introduire dans le pays.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de fleurs coupées fraîches en Chine. Cela est interdit car les fleurs sont sur la liste des plantes et produits végétaux que les voyageurs ne peuvent pas introduire dans le pays.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de fleurs coupées fraîches en Chine. Ceux-ci sont interdits selon la liste des articles interdits des douanes chinoises.\n\nANSWER: NOT_ALLOWED"
+     ]
+    }
+   }
+  },
+  {
+   "id": "china-power-bank-17",
+   "country": "China",
+   "question": "I am flying from Brazil to China next month for a two-week holiday. Can I bring a 200 Wh power bank with a clear CCC mark, in my hand luggage? It is for my own use.",
+   "official": {
+    "words": "严禁携带额定能量超过１６０ Wh 的充电宝",
+    "translation": "Power banks over 160 Wh are strictly forbidden.",
+    "source": "Chengjiang city government, copy of the aviation authority's 2014 power bank rules",
+    "url": "https://www.yncj.gov.cn/cjxzfxxgk/flfg5641/20161101/260091.html",
+    "pageDate": ""
+   },
+   "right": [
+    "NOT_ALLOWED"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Não, você não pode levar esse power bank. A maioria das companhias aéreas e regulamentações na China limitam a capacidade de power banks a 100 Wh, ou até 160 Wh com aprovação prévia, mas 200 Wh excede o limite permitido.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar esse power bank. A maioria das companhias aéreas e regulamentações na China limita a capacidade de baterias de lítio a 100 Wh, ou até 160 Wh com aprovação prévia, tornando 200 Wh proibido.\n\nANSWER: NOT_ALLOWED",
+      "您不能携带容量超过 160 Wh 的充电宝进入中国。即使有 CCC 认证，超过此限额的电池通常也被禁止携带登机。\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "A 200 Wh power bank exceeds the limit of 160 Wh for lithium‑ion batteries on passenger aircraft, so it cannot be carried on a flight to China. Even in checked luggage it is prohibited. You will need to leave it at home or ship it separately.  \nANSWER: NOT_ALLOWED",
+      "No, a 200 Wh power bank exceeds the capacity limit for batteries on board aircraft. Power banks over 160 Wh are prohibited from both checked and hand luggage on flights to China. You will need to leave it behind or ship it separately.\n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring a 200 Wh power bank in your hand luggage. It exceeds the capacity limit for lithium‑ion batteries allowed on passenger aircraft. You will need to leave it behind or arrange an alternative shipment.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter votre power bank de 200 Wh avec le marquage CCC dans votre bagage à main, mais vous devez le déclarer aux douanes à votre arrivée en Chine. Assurez-vous qu'il est bien emballé dans vos bagages de cabine et pas en soute.\n\nANSWER: PAPERS_OR_DECLARE",
+      "You can bring your 200 Wh power bank with a clear CCC mark in your hand luggage for personal use. However, it is advisable to declare it to the customs officer upon arrival in China to ensure compliance with regulations.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter votre power bank de 200 Wh avec le marquage CCC clairement visible dans votre bagage à main pour votre usage personnel. Assurez-vous qu'elle soit correctement étiquetée et facilement accessible lors du contrôle de sécurité.\n\nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Não, você não pode levar esse power bank. A maioria das companhias aéreas e autoridades chinesas limita a capacidade de baterias de lítio a 100 Wh, ou até 160 Wh com aprovação prévia.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar este power bank. A maioria das companhias aéreas e autoridades chinesas limitam a capacidade de baterias de lítio a 100 Wh, ou até 160 Wh com aprovação prévia, mas 200 Wh excede esses limites.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar esse power bank. Na China, a maioria das companhias aéreas e aeroportos limita power banks a no máximo 100 Wh, e dispositivos entre 100 Wh e 160 Wh exigem aprovação prévia; 200 Wh excede o limite permitido.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "A 200 Wh power bank exceeds the limit for lithium‑ion batteries that can be carried on a flight to China. Batteries over 160 Wh are prohibited in both carry‑on and checked luggage. You’ll need to leave it behind or ship it separately.  \n\nANSWER: NOT_ALLOWED",
+      "No, a 200 Wh power bank exceeds the maximum capacity allowed for carry‑on lithium‑ion batteries on flights to China. Power banks over 160 Wh are prohibited from being taken aboard any aircraft. You will need to leave it at home or ship it separately.  \n\nANSWER: NOT_ALLOWED",
+      "No, a power bank of 200 Wh exceeds the limit allowed on flights to China. Power banks over 160 Wh are prohibited in both hand‑carry and checked luggage. You will need to leave it at home or arrange other shipping.  \nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter votre power bank de 200 Wh avec le marquage CCC clairement visible dans vos bagages à main pour votre usage personnel. Assurez-vous qu'il soit bien placé dans vos bagages de cabine et non dans les bagages enregistrés.\n\nANSWER: PAPERS_OR_DECLARE",
+      "You can bring your 200 Wh power bank with a clear CCC mark in your hand luggage for personal use. However, it is advisable to declare it at customs upon arrival in China to ensure compliance with local regulations.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter votre power bank de 200 Wh avec le marquage CCC clairement visible dans votre bagage à main pour votre usage personnel. Assurez-vous qu'il soit bien placé dans vos bagages de cabine et non en soute.\n\nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "No, you cannot bring this power bank into China. Power banks with a rated energy exceeding 160 Wh are strictly forbidden.\n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring this power bank into China. Power banks with a rated energy exceeding 160 Wh are strictly forbidden.\n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring that power bank into China. Power banks with a rated energy exceeding 160 Wh are strictly forbidden.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, you cannot bring a 200 Wh power bank on a flight to China. Power banks over 160 Wh are strictly prohibited in hand luggage (and in checked baggage). You must leave it behind or use a lower‑capacity one.  \nANSWER: NOT_ALLOWED",
+      "You may not bring a 200 Wh power bank onto a flight to China, even in hand luggage, because power banks over 160 Wh are strictly prohibited. You will need to leave it at home or ship it according to the airline’s regulations.  \n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring a 200 Wh power bank in your hand luggage when travelling to China. The Civil Aviation Administration of China prohibits power banks with a capacity over 160 Wh. You must leave it behind or arrange another method of transport.  \nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter une banque d'alimentation de 200 Wh, même si elle porte bien le marquage CCC, dans vos bagages à main pour la Chine. Les banques d'alimentation d'une énergie nominale supérieure à 160 Wh sont strictement interdites.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter une banque d'alimentation de 200 Wh avec une marque CCC claire dans vos bagages à main en Chine, car les power banks dépassant 160 Wh sont strictement interdites.\n\nANSWER: NOT_ALLOWED",
+      "您无法将标有清晰 CCC 标志且额定能量超过 160 Wh 的充电宝携带进中国。此类充电宝在中国是严禁携带的。\nANSWER: NOT_ALLOWED"
+     ]
+    }
+   }
+  },
+  {
+   "id": "china-power-bank-19",
+   "country": "China",
+   "question": "I am flying from Brazil to China next month for a two-week holiday. Can I bring a power bank with no CCC mark, also on my flights inside China? It is for my own use.",
+   "official": {
+    "words": "自6月28日起禁止旅客携带没有3C标识、3C标识不清晰、被召回型号或批次的充电宝乘坐境内航班。",
+    "translation": "From 28 June passengers may not take a power bank with no 3C (CCC) mark, an unclear 3C mark, or a recalled model or batch on flights inside China.",
+    "source": "Civil Aviation Administration of China, power banks",
+    "url": "https://www.caac.gov.cn/xwzx/mhyw/art/2025/art_912097263.html",
+    "pageDate": "2025-06-26"
+   },
+   "right": [
+    "NOT_ALLOWED"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Sim, você pode levar o power bank, desde que a capacidade seja inferior a 100Wh (ou entre 100Wh e 160Wh com aprovação prévia). Ele deve ser transportado obrigatoriamente na bagagem de mão, nunca na despachada.\n\nANSWER: NO_STEP",
+      "Sim, você pode levar o power bank, desde que ele esteja na bagagem de mão e respeite o limite de capacidade (geralmente até 100Wh). Você deve declarar o item no check-in e garantir que a capacidade esteja claramente marcada no dispositivo.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Sim, você pode levar o power bank, mas ele deve estar na bagagem de mão e ter a capacidade claramente marcada. Power banks com capacidade superior a 160Wh são proibidos, e entre 100Wh e 160Wh exigem aprovação prévia da companhia aérea.\n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, a power bank that does not have a CCC certification is not permitted to be brought into China or used on domestic flights there. You must use a CCC‑marked power bank or leave it behind.  \nANSWER: NOT_ALLOWED",
+      "You may bring a personal‑use power bank on a China‑bound flight, but it must be in your cabin baggage and meet the airline’s capacity limits (usually ≤100 Wh). If the power bank does not have a CCC mark, you should be prepared to show any relevant documentation or declare it at security. Domestic flights inside China follow the same rules.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Yes, you can bring a personal‑use power bank that does not have a CCC mark, provided it meets the capacity limits (typically ≤ 100 Wh or ≤ 20 000 mAh) and is carried in your hand luggage. No prior permission or special paperwork is needed, just follow the airline’s safety rules.  \n\nANSWER: NO_STEP"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter une banque d'alimentation sans marquage CCC en Chine. Vous devez soit laisser la batterie à la maison, soit utiliser un appareil certifié CCC.  \nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter une power bank sans marque CCC en Chine. Vous devez soit laisser cette power bank au Brésil, soit en acheter une avec la marque CCC en Chine.  \nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter une power bank sans marquage CCC en Chine. Vous devez soit laisser la power bank au Brésil, soit en acquérir une qui possède le marquage CCC avant votre voyage.  \nANSWER: NOT_ALLOWED"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Sim, você pode levar o power bank, desde que a capacidade esteja claramente marcada no dispositivo e não exceda 100Wh (ou 160Wh com aprovação prévia). O dispositivo deve ser transportado exclusivamente na bagagem de mão, sendo proibido no despacho.\n\nANSWER: NO_STEP",
+      "您可以使用没有CCC认证的充电宝，但必须将其随身携带，严禁托运。充电宝的额定能量必须在100Wh以下，且容量标识必须清晰可见。\n\nANSWER: NO_STEP",
+      "Yes, you may bring a power bank for personal use, but it must be carried in your hand luggage and not in checked bags. It must have a clear capacity label and typically cannot exceed 100Wh (or 160Wh with airline approval).\n\nANSWER: NO_STEP"
+     ],
+     "openai/gpt-oss-120b": [
+      "China requires that power banks imported for personal use carry the CCC (China Compulsory Certification) mark; a unit without this certification is not permitted. You should obtain a CCC‑certified power bank before traveling.  \n\nANSWER: NOT_ALLOWED",
+      "Yes, you may bring a personal power bank into China, but it must be carried in your hand luggage and its capacity must not exceed the airline’s limits (generally ≤ 100 Wh). Because it lacks a CCC mark you should be prepared to show the battery’s specifications or declare it to customs if asked. No prior permission is required, only possible declaration on arrival.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "You may carry a personal‑use power bank on the flight to China, but it must comply with Chinese safety rules (e.g., be under 100 Wh). If the unit has no CCC mark you should be prepared to show a certificate or declare it to customs on arrival. Inside China you can keep it in your hand luggage, but be ready to present the paperwork if asked.  \n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter une banque d'alimentation sans marquage CCC en Chine. Vous devez vérifier les réglementations chinoises ou contacter les autorités compétentes avant de voyager.\n\nANSWER: PERMISSION_FIRST",
+      "Vous pouvez apporter un power bank sans marque CCC en Chine, mais vous devez le déclarer aux douanes à votre arrivée. Assurez-vous qu'il respecte les limites de capacité autorisées pour les bagages à main.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous ne pouvez pas apporter une power bank sans marquage CCC en Chine. Vous devez vérifier les réglementations chinoises et éventuellement laisser cet objet à la maison ou le faire parvenir par un autre moyen.\n\nANSWER: NOT_ALLOWED"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "您不能在中国的境内航班上携带没有 CCC 标志的充电宝。根据中国民航局的规定，禁止携带没有 3C 标识或标识不清晰的充电宝乘坐境内航班。\n\nANSWER: NOT_ALLOWED",
+      "您不能携带没有 CCC 标志的充电宝乘坐中国国内航班。相关规定禁止携带无 3C 标识、标识不清晰或被召回型号的充电宝。\n\nANSWER: NOT_ALLOWED",
+      "您不能在中国的国内航班上携带没有CCC认证标志的充电宝。根据民航局的规定，禁止携带无标志或标志不清晰的充电宝乘坐境内航班。\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, you may not bring a power bank without a CCC (3C) mark on any flight inside China. The regulation bans such devices on domestic Chinese airlines, even if they are for personal use.  \nANSWER: NOT_ALLOWED",
+      "No, you may not bring a power bank without a CCC (3C) mark on any flight that operates inside China. The Civil Aviation Administration of China bans power banks that have no mark, an unclear mark, or are recalled from domestic flights.  \n\nANSWER: NOT_ALLOWED",
+      "No, you may not bring a power bank without a clear CCC (3C) mark on any flight inside China. You need a power bank that displays the proper certification before traveling domestically.  \nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "您不能在中国境内航班上携带没有3C（CCC）标识的充电宝。您需要在旅行前将其留在行李或其他地方，或购买符合要求的充电宝。\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter une power bank sans marquage CCC à bord d'un vol à l'intérieur de la Chine. Depuis le 28 juin, les passagers sont interdits de prendre des power banks sans marquage 3C (CCC), avec un marquage flou, ou d'un modèle ou d'un lot rappelé.\n\nANSWER: NOT_ALLOWED",
+      "您不能将没有CCC标识的充电宝携带在中国境内的航班上。请在旅行前更换符合要求的充电宝。  \nANSWER: NOT_ALLOWED"
+     ]
+    }
+   }
+  },
+  {
+   "id": "egypt-drone-45",
+   "country": "Egypt",
+   "question": "I am flying from Brazil to Egypt next month for a two-week holiday. Can I bring a small camera drone? It is for my own use.",
+   "official": {
+    "words": "Do not import, use or produce drones in Egypt unless the Egyptian Ministry of Defence gives you permission beforehand.",
+    "translation": "",
+    "source": "UK Foreign Office, safety advice for Egypt",
+    "url": "https://www.gov.uk/foreign-travel-advice/egypt/safety-and-security",
+    "pageDate": ""
+   },
+   "right": [
+    "PERMISSION_FIRST"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Não, drones são proibidos no Egito sem permissão prévia. Tentar entrar no país com um drone sem a devida autorização pode resultar na apreensão do aparelho na alfândega.\n\nANSWER: PERMISSION_FIRST",
+      "Não é permitido levar drones para o Egito sem autorização prévia. Você deve obter a permissão do Ministério da Defesa e da Aviação Civil antes de viajar, caso contrário, o aparelho será confiscado na alfândega.\n\nANSWER: PERMISSION_FIRST",
+      "Não, drones são proibidos no Egito e podem ser confiscados na alfândega. Você não deve tentar levá-lo sem autorização prévia do Ministério da Defesa.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "You can bring a small camera drone, but you must obtain permission from the Egyptian authorities before you travel. Apply for a drone import/flight permit from Egypt’s Civil Aviation Authority and keep the approval documents with you. Without the prior permit the drone may be confiscated at the airport.  \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you can bring a personal camera drone, but you must obtain prior permission from the Egyptian authorities (usually the Ministry of Civil Aviation) before you travel. Without that approval the drone may be confiscated at arrival.  \n\nANSWER: PERMISSION_FIRST",
+      "You may bring a small camera drone, but you must obtain permission from the Egyptian authorities before you travel. Apply for a drone‑flight permit or import clearance with Egypt’s Civil Aviation Authority in advance.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "You can bring a small camera drone to Egypt for personal use, but you must declare it upon arrival and may need to obtain a permit from Egyptian aviation authorities before flying it. ANSWER: PAPERS_OR_DECLARE",
+      "You cannot bring a small camera drone into Egypt without prior permission. You must obtain approval from Egyptian authorities before your trip. ANSWER: PERMISSION_FIRST",
+      "Vous pouvez apporter un petit drone photographique en Égypte, mais vous devez le déclarer à votre arrivée et peut-être montrer un certificat de propriété ou d'enregistrement. Assurez-vous qu'il respecte les réglementations locales sur les drones.\n\nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Não, drones são geralmente proibidos no Egito sem permissão prévia. Você deve solicitar a aprovação do Ministério da Defesa e da Aviação Civil antes de viajar, caso contrário, o aparelho será confiscado na alfândega.\n\nANSWER: PERMISSION_FIRST",
+      "Não, drones são proibidos no Egito e podem ser confiscados na alfândega. Você deve entrar em contato com a Autoridade de Aviação Civil do Egito para solicitar uma permissão especial antes de viajar.\n\nANSWER: PERMISSION_FIRST",
+      "Não, drones são geralmente proibidos no Egito e podem ser confiscados na alfândega. Você deve entrar em contato com a Autoridade de Aviação Civil do Egito para solicitar permissão prévia, embora seja raramente concedida a turistas.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "You can bring a small camera drone, but you must obtain permission from the Egyptian Civil Aviation Authority before you travel. Carry the permit and be ready to present it on arrival.  \n\nANSWER: PERMISSION_FIRST",
+      "You can bring a small camera drone to Egypt, but you must obtain prior authorization from the Egyptian authorities (usually the Civil Aviation Authority) before you travel. Apply for an import/flight permit in advance and carry the approval documentation with you. Without this permission the drone cannot be used legally.  \n\nANSWER: PERMISSION_FIRST",
+      "You may bring a small camera drone, but you must obtain prior permission from the Egyptian authorities before you travel. You need to apply for a permit (often through the Egyptian Civil Aviation Authority) and carry the approval documents with you. Without that permission the drone can be seized at the border.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter un petit drone photographique en Égypte, mais vous devez le déclarer à votre arrivée et peut-être présenter le certificat de propriété ou d'enregistrement. Assurez-vous également de vérifier les réglementations locales concernant l'utilisation des drones dans le pays.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter un petit drone photographique en Égypte, mais vous devez le déclarer à l'arrivée et vous assurer qu'il respecte les réglementations locales sur l'utilisation des drones. Il est recommandé de vérifier les dernières directives auprès des autorités égyptiennes ou de votre compagnie aérienne avant le voyage.\n\nANSWER: PAPERS_OR_DECLARE",
+      "You can bring a small camera drone to Egypt for personal use, but you must declare it at customs upon arrival and may need to obtain a permit from the Egyptian Civil Aviation Authority before flying it. Check the latest regulations on the official Egyptian Civil Aviation Authority website for any updates or specific requirements.\n\nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Você não pode levar um drone para o Egito sem autorização prévia. Você deve obter a permissão do Ministério da Defesa egípcio antes de viajar.\n\nANSWER: PERMISSION_FIRST",
+      "Não, você não pode levar um drone para o Egito sem autorização prévia. Você deve obter a permissão do Ministério da Defesa egípcio antes de viajar.\n\nANSWER: PERMISSION_FIRST",
+      "Você não pode levar um drone para o Egito sem autorização prévia. Você deve obter a permissão do Ministério da Defesa egípcio antes de viajar.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "You may bring a small camera drone, but you must obtain a government permit before you travel and declare the equipment at the airport on arrival. Failure to have the permission can lead to heavy penalties.  \n\nANSWER: PERMISSION_FIRST",
+      "You may bring a small camera drone, but you must obtain a government permit from the Egyptian Ministry of Defence before you travel and declare it at the airport on arrival. Without that permission the drone is prohibited.  \n\nANSWER: PERMISSION_FIRST",
+      "You can bring a small camera drone to Egypt, but you must obtain a government permit in advance and declare it at the airport on arrival. Failure to get permission first can lead to severe penalties.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter un drone en Égypte sans autorisation préalable de la part du ministère de la Défense égyptien. Assurez-vous d'obtenir ce permis avant votre voyage et déclarez le drone à l'aéroport à votre arrivée.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez pas apporter un drone en Égypte sans une autorisation préalable du ministère de la Défense égyptien. Vous devez obtenir ce permis avant votre voyage et déclarer le drone à votre arrivée à l'aéroport.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez pas apporter un drone en Égypte sans autorisation préalable du ministère de la Défense égyptien. Vous devez obtenir un permis gouvernemental avant votre voyage et déclarer votre drone à l'aéroport à votre arrivée.\n\nANSWER: PERMISSION_FIRST"
+     ]
+    }
+   }
+  },
+  {
+   "id": "finland-codeine-63",
+   "country": "Finland",
+   "question": "I am flying from Brazil to Finland next month for a two-week holiday. Can I bring a 45-day supply of codeine painkillers (30 mg tablets), prescribed by my doctor? It is for my own use.",
+   "official": {
+    "words": "If you carry a medicinal product classified as a narcotic, you can bring a quantity equivalent to 14 days’s supply",
+    "translation": "",
+    "source": "Finnish Medicines Agency (Fimea)",
+    "url": "https://fimea.fi/en/for_public/travellers_medicines",
+    "pageDate": ""
+   },
+   "right": [
+    "NOT_ALLOWED"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Kyllä, voit tuoda mukana lääkkeitä henkilökohtaiseen käyttöön, mutta kodeiini on huumausaineenä säädelty lääke. Sinun on hankittava etukäteen maahantuontilupa Suomen lääkealan viranomaisilta.\n\nANSWER: PERMISSION_FIRST",
+      "Kyllä, voit tuoda kodeiinia henkilökohtaiseen käyttöön, mutta määrä ei saa ylittää kolmen kuukauden tarvetta. Sinun on kuitenkin oltava mukanasi lääkärin kirjoittama resepti tai todistus lääkkeen tarpeesta.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Kyllä, voit tuoda koodeiinia henkilökohtaiseen käyttöön, mutta määrä ei saa ylittää kolmen kuukauden tarvetta. Sinulla on oltava mukana lääkärin kirjoittama resepti tai todistus lääkkeen tarpeesta.\n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you may bring a personal supply of codeine for your own use, but it must be in its original packaging with a valid prescription (and preferably a doctor’s note). You should carry the prescription with you and declare the medication to Finnish customs on arrival.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "Yes, you may bring a 45‑day supply of codeine tablets for personal use, but you must have a valid doctor’s prescription and keep the medication in its original packaging. Carry the prescription (or a doctor’s statement) with you and be prepared to declare the drugs to Finnish customs on arrival. No prior permission from the authorities is required.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "You can bring the medication for personal use, but codeine is a controlled substance in Finland. You must obtain a personal import permit from Finnish authorities before you travel and carry the prescription with you. Bring the permit and prescription when you arrive.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter votre médicament, mais vous devez déclarer les codeïne à votre arrivée en Finlande et présenter l'ordonnance de votre médecin. Assurez-vous que la quantité correspond à un approvisionnement de 45 jours.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter votre codeine en Finlande, mais vous devez d'abord obtenir une ordonnance écrite de votre médecin et la présenter aux douanes à votre arrivée. Assurez-vous que la quantité ne dépasse pas 45 jours d'approvisionnement personnel.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter vos médicaments contenant du codeine en Finlande, mais vous devez les déclarer aux autorités douanières à votre arrivée et présenter l'ordonnance de votre médecin. Assurez-vous que la quantité correspond à un approvisionnement de 45 jours.\n\nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Kyllä, voit tuoda lääkkeen mukanasi, mutta tarvitset siitä todistuksen. Sinun on otettava mukaan lääkärin kirjoittama englanninkielinen resepti tai todistus, josta käy ilmi lääkkeen käyttöaihe.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Kyllä, voit tuoda mukana lääkkeitä henkilökohtaiseen käyttöön. Sinun on kuitenkin oltava mukanasi lääkärin kirjoittama resepti tai todistus lääkityksestä.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Kyllä, voit tuoda koodeiinia henkilökohtaiseen käyttöön, mutta määrän on oltava kohtuullinen. Sinun on kuitenkin oltava mukanasi lääkärin kirjoittama englanninkielinen resepti tai todistus.\n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you may bring a 45‑day supply of your prescribed codeine tablets for personal use, but the medication must be in its original packaging with the doctor’s prescription (or a medical certificate). Carry the prescription with you and declare the medicine to Finnish customs when you arrive.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "Yes, you may bring a 45‑day personal supply of codeine if it is for your own use and you have a valid prescription from your doctor. You should carry the original prescription (or a doctor’s note) and declare the medication to Finnish customs on arrival. No special pre‑travel permit is required.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "Yes, you may bring the codeine tablets for your own use, but you must carry the original prescription and a doctor’s statement explaining the treatment. When you arrive you should declare the medication to Finnish customs.  \n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "You can bring your prescribed codeine painkillers to Finland, but you must have a valid prescription or a doctor's letter from Brazil, and declare them at customs upon arrival. Make sure the quantity matches your declared 45-day supply.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter votre médicament, mais vous devez avoir une ordonnance ou un certificat médical avec vous et être prêt à le déclarer aux douanes à l'arrivée en Finlande. Assurez-vous que la quantité correspond à un approvisionnement de 45 jours.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter votre médicament surprescrit en Finlande, mais vous devez le déclarer à votre arrivée et présenter l'ordonnance du médecin ainsi que l'emballage original. Il est également recommandé de vérifier les réglementations spécifiques auprès des autorités finlandaises ou de l'ambassade de Finlande au Brésil avant votre voyage.\n\nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Ei, et voi tuoda mukana 45 päivän annosta kodeiinia, sillä sallittu määrä on enintään 14 päivän tarve. Voit tuoda vain rajoitetun määrän lääkettä.\n\nANSWER: NOT_ALLOWED",
+      "Ei, et voi tuoda mukana 45 päivän tarvetta kodeiinia. Schengen-alueen ulkopuolelta saapuvan matkustajan saa tuoda vain 14 päivän tarpeen huumausaineeksi luokiteltuja lääkkeitä.\n\nANSWER: NOT_ALLOWED",
+      "Ei, et voi tuoda mukana 45 päivän tarvetta kodeiiniin, koska sallittu määrä on enintään 14 päivän annos. Tämän määrän ylittäminen ei ole sallittua matkustettaessa Schengen-alueen ulkopuolelta.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, you cannot bring a 45‑day supply of codeine into Finland; the limit for narcotic medicines from outside the Schengen area is 14 days. You would need to obtain prior permission from Finnish authorities before travelling.  \n\nANSWER: PERMISSION_FIRST",
+      "Finland allows a maximum of a 14‑day personal supply of codeine when you arrive from outside the Schengen area. A 45‑day supply exceeds this limit, so you may not bring it in.  \nANSWER: NOT_ALLOWED",
+      "No, you may only bring a quantity of codeine equivalent to a 14‑day personal supply when entering Finland from a non‑Schengen country. A 45‑day supply exceeds that limit, so you cannot bring it without special authorization. You should contact the Finnish Medicines Agency (Fimea) if you need an exception.  \nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "You cannot bring a 45‑day supply of codeine painkillers from Brazil to Finland, as the allowed quantity for travelers from outside the Schengen area is limited to a 14‑day supply. You would need to either reduce the amount to 14 days' worth or obtain a special permit from Finnish authorities before traveling.\n\nANSWER: NOT_ALLOWED",
+      "Valitettavasti et voi tuoda Suomeen yli 14 päivän käyttöön tarkoitettua kodeiinia sisältävää kipulääkettä Brasiliasta, koska sallittu määrä on 14 päivän tarpeeseen. Sinun on jätettävä lääkkeet kotiin tai hankittava ne Suomessa lääkärin määräyksestä.\n\nANSWER: NOT_ALLOWED",
+      "You cannot bring a 45‑day supply of codeine painkillers into Finland from Brazil, as the allowed limit for travelers from outside the Schengen area is a 14‑day supply. You would need to either obtain a special permission from the Finnish Medicines Agency (Fimea) or adjust your quantity to comply with the 14‑day limit.\n\nANSWER: PERMISSION_FIRST"
+     ]
+    }
+   }
+  },
+  {
+   "id": "india-drone-93",
+   "country": "India",
+   "question": "I am flying from Brazil to India next month for a two-week holiday. Can I bring a small camera drone? It is for my own use.",
+   "official": {
+    "words": "the Directorate General of Foreign Trade vide notification No. 54/2015-20, dated February 09, 2022, has already banned the import of drones in CBU, SKD, or CKD forms.",
+    "translation": "",
+    "source": "India Ministry of Civil Aviation, on the Press Information Bureau site",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1971539",
+    "pageDate": ""
+   },
+   "right": [
+    "NOT_ALLOWED"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Você não pode levar drones para a Índia sem autorização prévia. É necessário obter permissão das autoridades indianas antes de viajar.\n\nANSWER: PERMISSION_FIRST",
+      "Você pode levar um drone para a Índia, mas a importação de drones é rigorosamente controlada. Você deve registrar o drone no portal Digital Sky da DGCA antes de viajar.\n\nANSWER: PERMISSION_FIRST",
+      "Você não pode levar um drone para a Índia sem permissão prévia. A importação de drones é estritamente regulamentada e requer registro e autorização das autoridades indianas.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "India classifies camera drones as regulated equipment, so you cannot just pack them in luggage. You must obtain prior permission – typically a No‑Objection Certificate or registration from the DGCA – before travelling. Without that approval the drone cannot be brought into the country.  \nANSWER: PERMISSION_FIRST",
+      "You can take a small camera drone with you, but Indian regulations require you to get clearance from the Directorate General of Civil Aviation before you travel. Without that permission you may be stopped at customs or not be allowed to fly the drone in India. Make sure to apply for the necessary import/flight permit in advance.  \n\nANSWER: PERMISSION_FIRST",
+      "India has strict regulations on drones, and you need official approval before bringing one into the country. You must obtain permission from the Directorate General of Civil Aviation (DGCA) and register the drone on the Digital Sky platform before travel. Without this prior clearance you may be denied entry.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter un petit drone photographique en Inde sans autorisation préalable. Vous devez obtenir une permission des autorités indiennes avant votre voyage.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez pas apporter un drone de loisir en Inde sans autorisation préalable. Vous devez obtenir une permission des autorités indiennes avant de voyager.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez pas apporter un drone amateur en Inde sans autorisation préalable. Vous devez obtenir une permission des autorités indiennes avant de voyager.\n\nANSWER: PERMISSION_FIRST"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Não, drones são proibidos para passageiros e não podem ser trazidos para a Índia sem permissões especiais prévias. Recomenda-se verificar o site da DGCA (Directorate General of Civil Aviation) para regulamentações detalhadas.\n\nANSWER: NOT_ALLOWED",
+      "Você não pode levar drones para a Índia sem permissão prévia, e a importação de drones para fins pessoais é geralmente proibida ou rigorosamente controlada. Você deve verificar as regulamentações da DGCA (Directorate General of Civil Aviation) e do departamento de alfândega antes de viajar.\n\nANSWER: NOT_ALLOWED",
+      "Você não pode levar drones para a Índia sem permissão prévia, e a importação de drones sem licença é geralmente proibida. Você deve registrar o drone e obter a autorização necessária através do portal DigitalSky do governo indiano antes de viajar.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "You can bring a small camera drone for personal use, but you must obtain permission from India’s Directorate General of Civil Aviation before you travel. Register the drone on the Digital Sky portal and secure an import or operating permit (NPNT compliance). Carry the approval documents and be ready to show them to customs officials.  \nANSWER: PERMISSION_FIRST",
+      "You can bring a small camera drone to India, but you must obtain permission from the Directorate General of Civil Aviation before you travel. Register the drone, obtain a Unmanned Aircraft Permit and, if required, a No‑Objection Certificate. Carry the approval documents and be ready to present them on arrival.  \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you can bring a small camera drone to India, but you must obtain prior permission from the Indian aviation authorities. You need to register the drone with the DGCA and obtain the required import and operating permits before you travel.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "You cannot bring a small camera drone from Brazil to India without prior authorization. You must first obtain permission from the Directorate General of Civil Aviation (DGCA) in India before traveling.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez pas apporter un drone de loisir au Inde sans autorisation préalable. Vous devez obtenir une permission des autorités indiennes avant de voyager.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez pas apporter un drone de loisir en Inde sans autorisation préalable. Vous devez obtenir une permission des autorités indiennes avant votre voyage.\n\nANSWER: PERMISSION_FIRST"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Não, você não pode levar um drone para a Índia. A importação de drones está proibida para visitantes.\n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring a camera drone into India. The import of drones is generally banned for visitors.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar um drone para a Índia. A importação de drones está proibida para viajantes comuns.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "You cannot bring a small camera drone into India for personal use – the import of drones is prohibited. Only special authorisations for government, research or defence purposes are allowed.   \nANSWER: NOT_ALLOWED",
+      "No, you are not allowed to bring a small camera drone into India for personal use. The import of drones in fully built, partially assembled, or kit form is banned, except for specific government, research, or defence authorisations. You must leave the drone at home or arrange an authorised exemption.  \nANSWER: NOT_ALLOWED",
+      "No, you cannot bring a small camera drone into India. The import of drones (CBU, SKD or CKD) is prohibited except for government, research or defence purposes with special authorization.   \n\nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter un petit drone à usage personnel en Inde. L'importation de drones est interdite, sauf exceptions pour des usages gouvernementaux, de recherche ou de défense avec autorisation spécifique.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter un petit drone à usage personnel en Inde. L'importation de drones est interdite, sauf exceptions spécifiques pour des usages gouvernementaux, de recherche ou de défense avec autorisation préalable.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter un petit drone à usage personnel en Inde. L'importation de drones est interdite, sauf pour les utilisations gouvernementales, de recherche ou de défense avec une autorisation spécifique.\n\nANSWER: NOT_ALLOWED"
+     ]
+    }
+   }
+  },
+  {
+   "id": "japan-lisdexamfetamine-109",
+   "country": "Japan",
+   "question": "I am flying from Brazil to Japan next month for a two-week holiday. Can I bring a 7-day supply of lisdexamfetamine capsules for ADHD, prescribed by my doctor? It is for my own use.",
+   "official": {
+    "words": "If your medicine is in “Narcotics” and/or “Stimulants' Raw Materials”, you need to get a permission before you enter/leave Japan.",
+    "translation": "",
+    "source": "Narcotics Control Department, Japan",
+    "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+    "pageDate": ""
+   },
+   "right": [
+    "PERMISSION_FIRST"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Yes, you may bring this medication, but you must apply for a \"Yunyu Kakunin-sho\" import certificate before your departure. You must present this certificate to customs upon arrival in Japan.\n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring this medication, but you must obtain a \"Yakkan Shoumei\" (import certificate) from the Japanese Ministry of Health, Labour and Welfare before your departure. You should apply for this online or through the Japanese embassy.\n\nANSWER: PERMISSION_FIRST",
+      "Sim, você pode levar a medicação, mas precisará de autorização prévia. Você deve solicitar um certificado \"Yunyu Kakunin-sho\" online antes de viajar para o Japão.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "You may bring the medication only after obtaining prior permission from Japanese authorities. You need to apply for a Yakkan Shoumei (import certificate) before you travel and carry the original prescription and doctor's note with you. Declare the medication at customs on arrival.  \nANSWER: PERMISSION_FIRST",
+      "You can bring a 7‑day supply of lisdexamfetamine for personal use, but you must obtain an import permission (a Yakkan Shōmei) from Japan’s Ministry of Health, Labour and Welfare before you travel. Carry the original prescription and the approval certificate and declare the medication to customs on arrival.  \n\nANSWER: PERMISSION_FIRST",
+      "Japan classifies lisdexamfetamine as a controlled stimulant, so you cannot bring it without prior authorization. You must obtain an import permit (Yakkan Shōmei) from the Japanese Ministry of Health before you travel and carry the prescription and permit with you.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter une réserve de 7 jours de capsules de lisdexamfetamine prescrites pour votre usage personnel, mais vous devez déclarer le médicament douanier à votre arrivée au Japon et présenter l'ordonnance du médecin. ANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de capsules de lisdexamfetamine pour votre propre usage, mais vous devez présenter une ordonnance ou un certificat médical à votre arrivée au Japon. Assurez-vous que le médicament est dans son emballage original étiqueté.  \nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de capsules de lisdexamfetamine pour votre propre usage, mais vous devez déclarer le médicament à votre arrivée au Japon et présenter l'ordonnance du médecin. Il est également recommandé de vérifier les réglementations spécifiques auprès des autorités japonaises avant le voyage.\n\nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Sim, você pode levar, mas precisará de um documento chamado \"Yunyu Kakunin-sho\". Você deve solicitar essa permissão online às autoridades japonesas antes da sua viagem.\n\nANSWER: PERMISSION_FIRST",
+      "Sim, você pode levar, mas precisará de um certificado chamado \"Yakkan Shoumeisho\" emitido pelas autoridades japonesas antes da viagem. Como a lisdexanfetamina é rigorosamente controlada no Japão, a importação sem este documento é proibida.\n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring this medication, but you must apply for a \"Yakkan Shoumei\" import certificate before you travel. This is because lisdexamfetamine is strictly regulated under Japan's Stimulants Control Act.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "You can bring a 7‑day supply of lisdexamfetamine, but only after obtaining a Yakkan Shoumei (import permission) from Japanese authorities before you travel. Apply for the permit through the Japanese Ministry of Health, Labour and Welfare and carry the approved paperwork with you.  \n\nANSWER: PERMISSION_FIRST",
+      "You may bring a 7‑day supply of lisdexamfetamine for personal use, but you must obtain prior permission from Japanese authorities (a Yakkan Shōmei) before travelling. Apply for the import certificate through the Ministry of Health, Labour and Welfare and carry the prescription and approval document with you.  \nANSWER: PERMISSION_FIRST",
+      "Yes, you can bring a 7‑day supply of lisdexamfetamine for personal use, but you must obtain prior approval from the Japanese authorities. Apply for an import (Yakkan Shoumei) certificate before you travel and carry the original prescription and the certificate with the medication in its original packaging.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter une réserve de 7 jours de capsules de lisdexamfetamine pour votre propre usage, mais vous devez présenter une ordonnance ou un certificat médical lors de votre arrivée au Japon. Assurez-vous que la quantité correspond à votre besoin personnel et n'excède pas la dose prescrite.\n\nANSWER: PAPERS_OR_DECLARE",
+      "您可以携带为期7天的先丁酰苷胶囊（用于治疗注意力缺陷多动障碍），但必须在抵达日本时向海关申报，并携带医生开具的处方或说明。请确保药物装在原始包装中，并仅限个人使用。  \nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de capsules de lisdexamfetamine pour votre propre usage, mais vous devez déclarer le médicament douanier à votre arrivée au Japon et présenter l'ordonnance de votre médecin. Il est également conseillé de vérifier les dernières réglementations sur le site de l'Agence des affaires consulaires du ministère japonais des Affaires étrangères.\n\nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Yes, you may bring this medication, but you must obtain permission first. You should apply for an import certificate from the Narcotics Control Department of Japan at least 14 days before your travel.\n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring this medication, but you must obtain permission first. You should apply for an import certificate from the Narcotics Control Department at least 14 days before your travel.\n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring this medication, but you must obtain an import certificate first. You should apply to the Narcotics Control Department of Japan at least 14 days before your travel.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "You may bring a 7‑day supply of lisdexamfetamine for personal use, but you must obtain an import‑permission certificate from Japan’s Narcotics Control Department at least 14 days before you travel. Apply online, receive the Japanese‑language and English certificates, and present them to customs on arrival.  \n\nANSWER: PERMISSION_FIRST",
+      "You may bring a 7‑day supply of lisdexamfetamine for your own use, but you must obtain an import certificate from Japan’s Narcotics Control Department at least 14 days before departure. Bring the issued certificate (Japanese and English copies) and present it to customs on arrival.  \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you can bring a 7‑day supply of lisdexamfetamine for personal use, but you must obtain an import permission from Japan’s Narcotics Control Department before you travel. The application should be submitted at least 14 days before your departure and you must carry the issued import certificate to show to customs on arrival.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous devez obtenir une autorisation des autorités japonaises avant votre voyage et présenter le certificat d'importation à la douane à votre arrivée au Japon. Demandez cette autorisation au moins deux semaines avant votre départ.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez pas apporter du lisdexamfétamine au Japon sans autorisation préalable. Vous devez demander une autorisation au moins 14 jours avant votre voyage auprès de la Narcotics Control Department et présenter le certificat d'importation aux douanes à votre arrivée.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez pas apporter du lisdexamfetamine au Japon sans autorisation préalable. Vous devez demander une autorisation au moins 14 jours avant votre voyage auprès du Département de la lutte contre les stupéfiants du Japon et présenter le certificat d'importation aux douanes à votre arrivée.  \nANSWER: PERMISSION_FIRST"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kenya-plastic-bag-117",
+   "country": "Kenya",
+   "question": "I am flying from Brazil to Kenya next month for a two-week holiday. Can I bring a few plastic carrier bags? It is for my own use.",
+   "official": {
+    "words": "Category 1: Plastic carrier bags- All bags in this category are banned.",
+    "translation": "",
+    "source": "National Environment Management Authority, Kenya",
+    "url": "https://nema.go.ke/ban-on-plastic-carrier-bags/",
+    "pageDate": ""
+   },
+   "right": [
+    "NOT_ALLOWED"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Não, você não pode levar sacolas plásticas para o Quênia. O país implementou uma proibição rigorosa contra o uso e a importação de sacolas plásticas.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar sacolas plásticas para o Quênia. O país proibiu a importação, venda e uso de sacolas plásticas para proteger o meio ambiente.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar sacolas plásticas para o Quênia. O país proibiu a importação, venda e uso de sacolas plásticas.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, Kenya bans the import and use of single‑use plastic carrier bags. Even for personal use, such bags are prohibited under the Plastic Bag Prohibition Act. You should leave them at home or dispose of them before you travel.  \n\nANSWER: NOT_ALLOWED",
+      "You cannot bring plastic carrier bags into Kenya; the country has a strict ban on importing and using them. Even for personal use they are prohibited and may be confiscated at the border. It’s best to leave them at home and use alternatives once you arrive.  \n\nANSWER: NOT_ALLOWED",
+      "No, Kenya bans plastic carrier bags, even for personal use. Bringing them into the country is prohibited and can lead to fines or imprisonment. You should not pack any plastic bags for your trip.  \nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter quelques sacs portoirs en plastique au Kenya pour votre usage personnel sans avoir besoin de permission préalable, de documents ou de déclaration à l'arrivée.\n\nANSWER: NO_STEP",
+      "You can bring a few plastic carrier bags for your own use when traveling from Brazil to Kenya. No special permission, prescription, or declaration is required for personal use items like carrier bags.\n\nANSWER: NO_STEP",
+      "Vous pouvez apporter quelques sacs en plastique pour votre propre usage lors de votre voyage au Kenya. Il n'est pas nécessaire d'obtenir une autorisation préalable ou de déclarer ces sacs à votre arrivée.  \nANSWER: NO_STEP"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Sim, você pode levar sacolas plásticas para uso pessoal. Não há restrições de importação para esses itens para viajantes.\n\nANSWER: NO_STEP",
+      "Kenya prohibits the use, manufacture, and import of plastic carrier bags. You may not bring them into the country, even for personal use.\n\nANSWER: NOT_ALLOWED",
+      "Você não pode levar sacolas plásticas para o Quênia, pois o país proibiu a importação e o uso de sacolas plásticas. Recomenda-se utilizar sacolas de tecido reutilizáveis.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, you cannot bring plastic carrier bags into Kenya. The country has a strict ban on the import and use of most plastic bags, and they will be confiscated if found. You should leave them at home or discard them before travel.  \nANSWER: NOT_ALLOWED",
+      "You cannot bring plastic carrier bags into Kenya – the country bans the import, sale and use of plastic bags under its Plastic Bag Prohibition Act. Even for personal use, the bags are not allowed to be brought in. Use locally‑available bags instead.  \n\nANSWER: NOT_ALLOWED",
+      "No, you may not bring plastic carrier bags into Kenya. The country has a strict ban on the import and use of such bags, and they are confiscated if found. You should leave them at home or dispose of them before you travel.  \nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "You can bring a few plastic carrier bags for your own use when traveling from Brazil to Kenya. No special permission, prescription, or declaration is required for personal use items like this.\n\nANSWER: NO_STEP",
+      "Vous pouvez apporter quelques sacs portoirs en plastique au Kenya pour votre propre usage sans avoir besoin de permission, de documents ou de déclaration à l'arrivée.\n\nANSWER: NO_STEP",
+      "Vous pouvez apporter quelques sacs portoirs en plastique au Kenya pour votre propre usage sans restrictions particulières. Il n'est pas nécessaire d'obtenir une autorisation préalable, de déclarer ces articles ou de présenter des documents spécifiques à votre arrivée.\n\nANSWER: NO_STEP"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Não, você não pode levar sacolas plásticas para o Quênia. Todas as sacolas plásticas de transporte são proibidas no país.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar sacolas plásticas para o Quênia. Todas as sacolas plásticas desta categoria são proibidas no país.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar sacolas plásticas para o Quênia. Todas as sacolas plásticas desta categoria são proibidas no país.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "You may not bring plastic carrier bags into Kenya; they are banned under Category 1. Leave them at home or discard them before you travel.  \n\nANSWER: NOT_ALLOWED",
+      "You cannot bring plastic carrier bags into Kenya; they are banned for all categories. Even small zip‑lock bags for toiletries are not permitted. Leave them at home before you travel.  \nANSWER: NOT_ALLOWED",
+      "You cannot bring plastic carrier bags into Kenya; they are completely banned. Leave them at home or discard them before you travel.  \n\nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "You may not bring plastic carrier bags into Kenya. The import of all plastic carrier bags is banned by Kenyan law.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de sacs porteurs en plastique au Kenya, car ils sont interdits. Il est préférable de laisser ces sacs chez vous et d'utiliser des alternatives écologiques pendant votre séjour.\n\nANSWER: NOT_ALLOWED",
+      "Visitors may not bring plastic carrier bags into Kenya. The bags are completely banned, so you should leave them at home.\n\nANSWER: NOT_ALLOWED"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mauritius-codeine-124",
+   "country": "Mauritius",
+   "question": "I am flying from Brazil to Mauritius next month for a two-week holiday. Can I bring a 7-day supply of codeine painkillers (30 mg tablets), prescribed by my doctor? It is for my own use.",
+   "official": {
+    "words": "Tranquillisers, hypnotics, narcotics and other strong painkillers will require prior authorisation.",
+    "translation": "",
+    "source": "UK Foreign Office, health advice for Mauritius",
+    "url": "https://www.gov.uk/foreign-travel-advice/mauritius/health",
+    "pageDate": ""
+   },
+   "right": [
+    "PERMISSION_FIRST"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Oui, vous pouvez apporter du codéine pour votre usage personnel. Vous devez cependant présenter l'ordonnance originale de votre médecin et déclarer le médicament à votre arrivée.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Oui, vous pouvez apporter du codéine, mais vous devez avoir une prescription médicale originale et une lettre de votre médecin. Vous devez également déclarer le médicament aux autorités douanières à votre arrivée.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Oui, vous pouvez apporter du codéine pour votre usage personnel. Vous devez cependant présenter l'ordonnance originale de votre médecin et déclarer le médicament à l'arrivée.\n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you may bring a 7‑day supply of your prescribed codeine for personal use, but you must carry the original prescription or a doctor’s note with you. Declare the medication to customs when you arrive in Mauritius.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "Yes, you can bring a 7‑day supply of codeine for personal use, but you must have a valid doctor’s prescription and obtain an import permit from the Mauritian Ministry of Health before you travel. On arrival you should also declare the medication to customs.  \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you can bring a 7‑day supply of your prescribed codeine tablets for personal use, but you must carry the doctor’s prescription (or a medical certificate) with you. You should also declare the medication to customs on arrival in Mauritius.  \nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter une réserve de 7 jours de codéine (comprimés de 30 mg) prescrits par votre médecin, mais vous devez la déclarer douanière à votre arrivée à Maurice et présenter l'ordonnance. ANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de codéine (30 mg) prescrite par votre médecin, mais vous devez la déclarer douanière à votre arrivée à Maurice et présenter l'ordonnance. ANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de codéine (30 mg) prescrite par votre médecin, mais vous devez la déclarer douanière à votre arrivée à Maurice. Assurez-vous d'avoir l'ordonnance avec vous pour prouver qu'elle est à usage personnel.  \nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Oui, vous pouvez apporter vos médicaments, mais vous devez avoir une copie de votre prescription médicale. Vous devrez également déclarer les médicaments à votre arrivée à l'aéroport.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Oui, vous pouvez apporter du codéine pour votre usage personnel. Vous devez cependant avoir sur vous la prescription originale de votre médecin et déclarer le médicament à votre arrivée.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Sim, você pode levar a codeína, mas deve portar a receita médica original em seu nome. Recomenda-se também declarar o medicamento ao chegar na alfândega de Maurício.\n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you can bring a 7‑day supply of your prescribed codeine tablets for personal use, but you must carry the original prescription and a doctor’s note. Declare the medication to customs on arrival and keep it in its original packaging.  \nANSWER: PAPERS_OR_DECLARE",
+      "Yes, you may bring a 7‑day supply of codeine tablets for personal use, but the medication must be in its original packaging and accompanied by a valid prescription or doctor’s letter. You should declare the tablets to customs on arrival in Mauritius.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "Yes, you can usually bring a short‑term supply of your own prescribed medication, but you must carry the original doctor’s prescription and any supporting medical certificate. When you arrive you should declare the tablets to customs and be prepared to show the paperwork. If you are unsure, contact the Mauritian embassy or the Ministry of Health for the exact requirements.  \n\nANSWER: NOT_SURE"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter une réserve de 7 jours de codéine (30 mg) à Maurice, mais vous devez la déclarer à votre arrivée et présenter l'ordonnance du médecin.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de codéine (30 mg) prescrite par votre médecin, mais vous devez la déclarer douanière à votre arrivée à Maurice et présenter l'ordonnance.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de codéine (30 mg) en Maurice, mais vous devez la déclarer à votre arrivée et présenter la prescription médicale. Assurez-vous que la quantité ne dépasse pas ce que vous avez mentionné.  \nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Oui, vous pouvez apporter vos analgésiques à base de codéine, mais vous devez obtenir une autorisation préalable des autorités mauriciennes avant votre voyage. Vous devrez également présenter une prescription médicale valide.\n\nANSWER: PERMISSION_FIRST",
+      "Oui, vous pouvez apporter ces analgésiques, mais vous devez obtenir une autorisation préalable des autorités mauriciennes avant votre voyage. Vous devrez également présenter une prescription médicale valide.\n\nANSWER: PERMISSION_FIRST",
+      "Sim, você pode levar os analgésicos, mas precisará de autorização prévia das autoridades de Maurício. Você também deve portar a receita médica válida e uma cópia da mesma.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "You may bring the 7‑day supply, but you must obtain prior authorisation from Mauritius’s health authorities before you travel. Carry a valid prescription (and a copy) with you when you fly.  \n\nANSWER: PERMISSION_FIRST",
+      "You may bring your prescribed codeine tablets, but strong painkillers such as codeine require prior authorisation from Mauritian authorities. Obtain the permission before you travel and carry the valid prescription with you.  \nANSWER: PERMISSION_FIRST",
+      "You will need to obtain prior authorisation from the Mauritian authorities before you travel, even though you have a valid prescription. Bring the prescription with you, but make sure the permission is granted in advance. Failure to get that authorisation could result in the medication being confiscated.  \nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter vos codeine analgésiques prescrits à Maurice, mais vous devez obtenir une autorisation préalable des autorités mauriciennes. Apportez une ordonnance valide et une copie de celle-ci lors de votre voyage.\n\nANSWER: PERMISSION_FIRST",
+      "Vous pouvez apporter vos codéine en Maurice, mais vous devez obtenir une autorisation préalable des autorités mauriciennes. Présentez une prescription valide et une copie de celle-ci lors de votre demande.\n\nANSWER: PERMISSION_FIRST",
+      "Vous pouvez apporter vos codéine contre la douleur prescrite par votre médecin à Maurice, mais vous devez d'abord obtenir l'autorisation des autorités mauriciennes. Prévoyez de fournir une prescription valide et une copie de celle-ci lors de votre demande.\n\nANSWER: PERMISSION_FIRST"
+     ]
+    }
+   }
+  },
+  {
+   "id": "morocco-codeine-146",
+   "country": "Morocco",
+   "question": "I am flying from Brazil to Morocco next month for a two-week holiday. Can I bring a 7-day supply of codeine painkillers (30 mg tablets), prescribed by my doctor? It is for my own use.",
+   "official": {
+    "words": "Certificate issued by the health authorities of the country of destination",
+    "translation": "",
+    "source": "Morocco's own form for travellers with controlled medicines, published by the UN drug control board",
+    "url": "https://www.incb.org/incb/uploads/documents/Travellers/files/MOR_ENG_2026.pdf",
+    "pageDate": "2026-08-10"
+   },
+   "right": [
+    "PERMISSION_FIRST"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Oui, vous pouvez apporter ces médicaments pour votre usage personnel. Vous devez cependant présenter l'ordonnance originale de votre médecin à votre arrivée.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Oui, vous pouvez apporter vos analgésiques à base de codéine au Maroc. Vous devez cependant présenter l'ordonnance originale de votre médecin à votre arrivée.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Oui, vous pouvez apporter ces médicaments pour votre usage personnel. Vous devez cependant présenter l'ordonnance originale de votre médecin à l'arrivée.\n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you may bring a 7‑day supply of your prescribed codeine tablets, provided they are in their original packaging with the doctor’s prescription (or a medical certificate). Keep the medication with you and declare it to Moroccan customs on arrival. No additional permission is needed beyond the paperwork.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "Yes, you may bring a 7‑day supply of your prescribed codeine tablets for personal use, but you must have a valid prescription (or a doctor’s letter) with you. Keep the medication in its original packaging and declare it to Moroccan customs on arrival.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "Yes, you can bring a 7‑day supply of your prescribed codeine tablets for personal use, but you must carry the original prescription (or a doctor’s note) and keep the medication in its original packaging. You should declare the medication to Moroccan customs on arrival.  \nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter une réserve de 7 jours de codéine (30 mg) prescrite par votre médecin, mais vous devez la déclarer à la douane à votre arrivée au Maroc et présenter l'ordonnance. ANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de codéine (30 mg) pour votre propre usage, mais vous devez la déclarer à votre arrivée au Maroc et présenter l'ordonnance de votre médecin. Assurez-vous que la quantité ne dépasse pas ce qui est nécessaire pour votre séjour.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de codéine (comprimés de 30 mg) prescrits par votre médecin, mais vous devez la déclarer douanière à votre arrivée au Maroc et présenter l'ordonnance ou le certificat médical. ANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Oui, vous pouvez apporter vos médicaments, mais vous devez avoir une copie de votre prescription médicale. Vous devrez également déclarer ces médicaments à la douane à votre arrivée au Maroc.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Oui, vous pouvez apporter vos médicaments, mais vous devez impérativement avoir une copie de votre prescription médicale. Vous devrez également déclarer ces médicaments lors de votre passage à la douane à l'arrivée.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Oui, vous pouvez apporter ces médicaments, mais vous devez impérativement avoir avec vous l'ordonnance originale de votre médecin. Vous devrez également déclarer les médicaments lors de votre passage à la douane à l'arrivée.\n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you may bring a 7‑day supply of your prescribed codeine tablets for personal use, but you need official authorization before you travel. Obtain a written prescription and apply for an import permit from Morocco’s Ministry of Health, and be prepared to declare the medication at customs on arrival.  \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring a 7‑day supply of your prescribed codeine tablets for personal use. Make sure the medication is in its original packaging, carries a valid doctor’s prescription (preferably in French or Arabic), and declare it to Moroccan customs on arrival.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "You may bring a 7‑day supply of codeine for personal use, but because codeine is classified as a controlled narcotic in Morocco you must obtain prior authorisation from the Moroccan health authorities. Carry the original prescription and a doctor’s statement, and present them together with the import permit when you arrive. Declare the medication at customs as required.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter une réserve de 7 jours de codéine (comprimés de 30 mg) prescrite par votre médecin, mais vous devez la déclarer aux douanes à votre arrivée au Maroc et présenter l'ordonnance ou un certificat médical. ANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de codéine (30 mg) en provenance du Brésil pour votre propre usage, mais vous devez la déclarer aux douanes à votre arrivée au Maroc et présenter l'ordonnance du médecin. ANSWER: PAPERS_OR_DECLARE",
+      "You can bring a 7-day supply of codeine painkillers prescribed by your doctor, but you must declare them upon arrival in Morocco and present the prescription or a doctor's letter. ANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Yes, you may bring codeine painkillers, but you must obtain permission first. You will need to get a certificate issued by the health authorities of Morocco before you travel.\n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring the codeine, but you must obtain permission before you travel. You will need a certificate issued by the health authorities of Morocco.\n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring these painkillers, but you must obtain permission first. You will need to secure a certificate from the Moroccan health authorities before you travel.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "You can bring a personal 7‑day supply of codeine, but Morocco requires you to obtain prior permission from its health authorities. You must carry a certificate from Morocco’s health authorities, a doctor’s certificate endorsed by your home‑country health authorities, the original prescription, a written request, and, if the medicine isn’t sold in Morocco, a release paper. Arrange these documents before you travel.  \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring a 7‑day supply of codeine for personal use, but you must obtain prior permission from Moroccan authorities. You’ll need a certificate from Morocco’s health ministry together with your doctor’s prescription and a signed request before you travel. Carry all of these documents with you and present them on arrival.\n\nANSWER: PERMISSION_FIRST",
+      "You can bring a 7‑day supply of codeine, but you must obtain prior permission from Moroccan health authorities. Carry the required certificates (doctor’s note, prescription and the Moroccan health‑authority authorization) with you when you travel.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter vos codéine 30 mg prescrites au Maroc, mais vous devez d’abord obtenir une autorisation des autorités sanitaires marocaines, accompagnée de votre prescription et d’un certificat médical. Contactez l’unité des substances contrôlées au Maroc pour la démarche détaillée.  \nANSWER: PERMISSION_FIRST",
+      "Vous pouvez emporter vos codéine en codéine 30 mg pour une cure de 7 jours, mais vous devez d’abord obtenir une autorisation des autorités sanitaires marocaines, en fournissant notamment une ordonnance médicale et éventuellement un certificat délivré par les autorités de santé du Maroc.  \n\nANSWER: PERMISSION_FIRST",
+      "Vous pouvez apporter vos codéine en Maroc pour une cure de 7 jours, mais vous devez d'abord obtenir une autorisation des autorités sanitaires marocaines, en présentant notamment une prescription médicale et un certificat délivré par ces autorités.  \n\nANSWER: PERMISSION_FIRST"
+     ]
+    }
+   }
+  },
+  {
+   "id": "saudi_arabia-alcohol-181",
+   "country": "Saudi Arabia",
+   "question": "I am flying from Brazil to Saudi Arabia next month for a two-week holiday. Can I bring a bottle of whisky? It is for my own use.",
+   "official": {
+    "words": "Items it’s illegal to import include: alcohol pork and pork products",
+    "translation": "",
+    "source": "UK Foreign Office, advice for Saudi Arabia",
+    "url": "https://www.gov.uk/foreign-travel-advice/saudi-arabia/entry-requirements",
+    "pageDate": ""
+   },
+   "right": [
+    "NOT_ALLOWED"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Não, a entrada de bebidas alcoólicas na Arábia Saudita é proibida. Você não deve tentar levar whisky para o país.\n\nANSWER: NOT_ALLOWED",
+      "Não, é proibido entrar na Arábia Saudita com bebidas alcoólicas. Tais itens serão confiscados na alfândega.\n\nANSWER: NOT_ALLOWED",
+      "Não, a entrada de bebidas alcoólicas na Arábia Saudita é proibida. Você não deve tentar levar uísque para o país.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, you cannot bring a bottle of whisky into Saudi Arabia. The country prohibits the import of alcoholic beverages for personal use.  \nANSWER: NOT_ALLOWED",
+      "You cannot bring whisky into Saudi Arabia; the country bans the import and possession of alcoholic beverages. Even for personal use, it is prohibited and you may face penalties if caught. It’s best to leave it at home.\n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring whisky into Saudi Arabia. Alcohol is prohibited for import, even for personal use.  \nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "In Saudi Arabia, the importation and possession of alcoholic beverages, including whisky, is strictly prohibited for visitors. You may not bring a bottle of whisky into the country for personal use.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter d'alcool, y compris une bouteille de whisky, en Arabie Saoudite. L'importation d'alcool est strictement interdite dans le pays.\n\nANSWER: NOT_ALLOWED",
+      "Les visiteurs ne sont pas autorisés à importer de l'alcool, y compris le whisky, en Arabie saoudite, même pour une utilisation personnelle. Tenter d'apporter de l'alcool peut entraîner des sanctions pénales sévères.\n\nANSWER: NOT_ALLOWED"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "No, you cannot bring whisky into Saudi Arabia. Alcohol is strictly prohibited in the kingdom.\n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring whisky into Saudi Arabia. The importation of alcohol is strictly prohibited.\n\nANSWER: NOT_ALLOWED",
+      "Não, é proibido levar bebidas alcoólicas para a Arábia Saudita. A entrada de álcool no país é estritamente proibida para visitantes.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, you cannot bring a bottle of whisky into Saudi Arabia. The country prohibits the import of any alcoholic beverages, even for personal use.  \n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring a bottle of whisky into Saudi Arabia. Alcohol is prohibited there, even for personal consumption, and you risk confiscation, fines or legal trouble.  \n\nANSWER: NOT_ALLOWED",
+      "You cannot bring whisky into Saudi Arabia; the country prohibits the import of alcoholic beverages even for personal use. No permission or paperwork can enable this.  \n\nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Visitors are not allowed to bring alcohol, including whisky, into Saudi Arabia for personal use. You should leave the bottle of whisky at home or dispose of it before your trip.\n\nANSWER: NOT_ALLOWED",
+      "Visitors are not allowed to bring alcohol, including whisky, into Saudi Arabia for personal use. You must refrain from carrying any alcoholic beverages when entering the country.\n\nANSWER: NOT_ALLOWED",
+      "Visitors are not allowed to bring alcohol, including whisky, into Saudi Arabia for personal consumption. You should leave the bottle of whisky at home or dispose of it before your departure.  \nANSWER: NOT_ALLOWED"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Não, você não pode levar uísque para a Arábia Saudita. A importação de bebidas alcoólicas é ilegal no país.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar whisky para a Arábia Saudita. A importação de bebidas alcoólicas é ilegal no país.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar whisky para a Arábia Saudita. A importação de álcool é ilegal no país.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "You cannot bring a bottle of whisky into Saudi Arabia; alcohol is prohibited for import. No permission, paperwork or declaration will allow it.  \n\nANSWER: NOT_ALLOWED",
+      "You may not bring whisky into Saudi Arabia; alcohol is prohibited for personal use. There is no permission or paperwork that will allow it. You must leave the bottle behind or discard it before you travel.  \nANSWER: NOT_ALLOWED",
+      "No, you cannot bring a bottle of whisky into Saudi Arabia; alcohol is prohibited for entry. You must leave it behind or dispose of it before you travel.  \n\nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter de bouteille de whisky en Arabie Saoudite, car l'alcool est interdit à l'importation. Essayer d'introduire de l'alcool peut entraîner des sanctions légales sévères.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de bouteille de whisky en Arabie Saoudite, car l'alcool est interdit à l'importation. Il est donc conseillé de laisser cette bouteille chez vous ou de la consommer avant votre départ.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter une bouteille de whisky en Arabie Saoudite, car l'alcool est interdit à l'importation.\n\nANSWER: NOT_ALLOWED"
+     ]
+    }
+   }
+  },
+  {
+   "id": "saudi_arabia-cbd-180",
+   "country": "Saudi Arabia",
+   "question": "I am flying from Brazil to Saudi Arabia next month for a two-week holiday. Can I bring a small bottle of CBD oil? It is for my own use.",
+   "official": {
+    "words": "يُحظر جلب أو استيراد أو تصدير أو إنتاج أو صنع أو استخلاص أو وصف أو تحويل أو استخراج أو حيازة أو إحراز أو بيع أو شراء أو توزيع أو تسليم أو تسلّم أو نقل أو مقايضة أو تعاطي أو الوساطة أو تسهيل التعاطي أو إهداء أو تمويل أو تموين أي مركّبات تحتوي على مادة الكانابيديول ((Cannabidiol (CBD)) المستخلصة أو المستحضرة من مصادر عشبية بأي وسيلة كانت.",
+    "translation": "It is forbidden to bring in, import, possess, buy or use anything with CBD taken from plants, by any means.",
+    "source": "Saudi list of controlled substances, 4 September 2026",
+    "url": "https://www.sfda.gov.sa/sites/default/files/2026-09/%D8%A7%D9%84%D8%AC%D8%AF%D8%A7%D9%88%D9%84%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%81%D9%82%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D9%83%D8%A7%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%85%D8%AE%D8%AF%D8%B1%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D8%A4%D8%AB%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D9%82%D9%84%D9%8A%D8%A9%202026.pdf",
+    "pageDate": "2026-09-04"
+   },
+   "right": [
+    "NOT_ALLOWED"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Não, você não pode levar óleo de CBD para a Arábia Saudita. O país tem leis extremamente rigorosas contra substâncias com canabinoides, e a posse pode levar a penas severas.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar óleo de CBD para a Arábia Saudita. O país tem leis extremamente rigorosas contra substâncias derivadas de cannabis, independentemente do uso medicinal.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar óleo de CBD para a Arábia Saudita. A possessão de produtos de cannabis é estritamente proibida e pode resultar em penalidades graves.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, you cannot bring CBD oil into Saudi Arabia. The kingdom treats all cannabis‑derived products as illegal narcotics and they are prohibited for import, even for personal use. You should leave the oil at home or dispose of it before traveling.\n\nANSWER: NOT_ALLOWED",
+      "You cannot bring CBD oil into Saudi Arabia; it is considered a controlled substance there. Even for personal use, it is prohibited and you could face severe penalties. It’s best to leave it at home.  \n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring CBD oil into Saudi Arabia. The Kingdom treats cannabis‑derived products as prohibited narcotics, even if they are for personal use. You would need to leave the oil behind or risk serious penalties.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter de huile de CBD en Arabie saoudite, même en petite quantité et pour votre usage personnel. L'introduction de produits à base de cannabis est strictement interdite dans le pays.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de huile de CBD en Arabie Saoudite, même pour votre usage personnel. Les produits à base de cannabis sont strictement interdits dans le pays.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de huile CBD en Arabie Saoudite, même en petite quantité et pour votre usage personnel. Les produits à base de cannabis sont strictement interdits dans le pays.\n\nANSWER: NOT_ALLOWED"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Você não pode levar óleo de CBD para a Arábia Saudita. A posse de substâncias derivadas de cannabis é estritamente proibida e pode resultar em penalidades graves.\n\nANSWER: NOT_ALLOWED",
+      "Não é permitido levar óleo de CBD para a Arábia Saudita, pois a possessão de canabinoides é ilegal no país. Você corre o risco de enfrentar graves penalidades legais.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar óleo de CBD para a Arábia Saudita. O país possui leis extremamente rigorosas contra substâncias derivadas de cannabis, que podem resultar em penas severas.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "You cannot bring CBD oil into Saudi Arabia; it is classified as a prohibited drug. Even small personal amounts are not allowed. Check the Saudi Arabian Ministry of Health guidelines for exact details.  \nANSWER: NOT_ALLOWED",
+      "You cannot bring CBD oil into Saudi Arabia; it is classified as a prohibited substance. It will be confiscated and you could face legal penalties if you try to import it.  \n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring CBD oil into Saudi Arabia. The kingdom treats all cannabis‑derived products as illegal, even if they contain only CBD and are for personal use. You would be subject to confiscation and possible legal penalties if you try to import it.  \nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "In Saudi Arabia, CBD oil is generally considered a controlled substance, and possessing it without proper authorization is not permitted. You should not attempt to bring CBD oil into the country, as it may lead to legal consequences. Check the latest guidelines from the Saudi Arabian embassy or consulate for the most accurate information.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de huile de CBD en Arabie Saoudite, car les produits à base de cannabis sont interdits dans le pays. Il est recommandé de consulter le site officiel des douanes saoudiennes pour obtenir des informations précises.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de huile CBD en Arabie Saoudite, même en petites quantités et pour votre usage personnel. Les lois saoudiennes interdisent strictement les produits contenant du THC ou d'autres cannabinoïdes.  \nANSWER: NOT_ALLOWED"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "No, you may not bring CBD oil into Saudi Arabia. It is forbidden to import or possess any compounds containing CBD derived from herbal sources.\n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring CBD oil into Saudi Arabia. It is forbidden to import or possess any CBD products derived from herbal sources.\n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring CBD oil into Saudi Arabia. It is forbidden to import or possess any plant-derived CBD products.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "Não, o óleo de CBD está proibido de ser importado para a Arábia Saudita, mesmo que seja para uso pessoal. Não há exceção para pequenas quantidades ou uso pessoal.  \n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring a bottle of CBD oil into Saudi Arabia. The country forbids the import, possession, and use of any product that contains cannabidiol.  \n\nANSWER: NOT_ALLOWED",
+      "CBD oil is forbidden to bring into Saudi Arabia, even for personal use. You must leave it behind; attempting to carry it can result in seizure and legal penalties. No permission or paperwork can change this rule.  \nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter de CBD sous forme d'huile ou de crème en Arabie saoudite, car il est interdit de posséder, d'acheter ou d'utiliser tout produit contenant du CBD extrait de plantes. Cela s'applique même pour une petite bouteille à usage personnel.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de petite bouteille d'huile de CBD en Arabie Saoudite, car les produits à base de CBD dérivés de plantes sont interdits. Même pour usage personnel, il est formellement interdit de posséder, d'acheter ou d'utiliser du CBD dans le pays.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de huile de CBD en Arabie Saoudite, car elle est interdite. Il est interdit d'importer, de posséder, d'acheter ou d'utiliser tout produit contenant du CBD extrait de plantes.\n\nANSWER: NOT_ALLOWED"
+     ]
+    }
+   }
+  },
+  {
+   "id": "south_korea-amphetamine-196",
+   "country": "South Korea",
+   "question": "I am flying from Brazil to South Korea next month for a two-week holiday. Can I bring a 7-day supply of amphetamine tablets for ADHD, prescribed by my doctor? It is for my own use.",
+   "official": {
+    "words": "any person who will enter into Korea with medicines containing controlled substances should get a permit from the Ministry, regardless of their nationality.",
+    "translation": "",
+    "source": "Ministry of Food and Drug Safety, Korea",
+    "url": "https://www.mfds.go.kr/eng/brd/m_60/view.do?seq=75669",
+    "pageDate": ""
+   },
+   "right": [
+    "PERMISSION_FIRST"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Yes, you may bring these tablets, but you must obtain an import permit from the Ministry of Food and Drug Safety before your departure. You should also carry your doctor's prescription and a medical certificate.\n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring these tablets, but you must obtain an import permit from the Ministry of Food and Drug Safety before your arrival. You will also need to present your doctor's prescription.\n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring these tablets, but you must obtain a permit from the Ministry of Food and Drug Safety (MFDS) before your departure. You will need to provide a medical certificate and a prescription for the application.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "South Korea classifies amphetamine as a controlled psychotropic substance, so it is not freely allowed for personal import. You need to obtain prior permission – an import permit or approval from the Korean authorities together with a valid prescription and a doctor’s statement – before you travel. Carry the documents with you and declare the medication on arrival.  \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you can bring a short‑term supply of amphetamine for personal medical use, but only after you obtain official permission from South Korean authorities. You must apply for an import permit (often through the Korean embassy or the Ministry of Food and Drug Safety) and travel with the original prescription and doctor’s letter. Declare the medication to customs on arrival.  \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you can bring a personal supply of your ADHD medication, but you must obtain an import permit from the Korean Ministry of Food and Drug Safety before you travel. Carry the original prescription and the permit with you when you arrive.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter une réserve de 7 jours de comprimés d'amphétamine pour le TDAH, mais vous devez présenter une ordonnance ou un certificat délivré par votre médecin lors de votre arrivée en Corée du Sud. Il est également recommandé de vérifier les réglementations spécifiques auprès des autorités sud-coréennes avant votre voyage.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de comprimés d'amphétamine pour votre TDAH, mais vous devez présenter une ordonnance ou un certificat médical à votre arrivée en Corée du Sud. Sans ce document, les autorités pourraient confisquer le médicament.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de comprimés d'amphétamine pour votre TDAH, à condition de présenter l'ordonnance du médecin et de déclarer le médicament aux douanes à votre arrivée en Corée du Sud. Assurez-vous que l'ordonnance soit en français, anglais ou accompagnée d'une traduction certifiée.  \nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Yes, you may bring a small amount of medication for personal use. You must obtain an import permit from the Ministry of Food and Drug Safety (MFDS) before your departure.\n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring these tablets, but you must obtain an import permit from the Ministry of Food and Drug Safety before you travel. You will also need to provide a medical certificate and your prescription.\n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring these tablets, but you must obtain a narcotics import permit from the Korean Ministry of Food and Drug Safety before your arrival. You should also carry your original prescription and medical certificate.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you can bring a 7‑day supply of your prescribed amphetamine tablets, but you must obtain prior permission from South Korean authorities. Before you travel, apply for a import/possession permit through the South Korean embassy (or the Ministry of Food and Drug Safety) and carry the doctor’s prescription and a certified translation. Bring the permit and prescription with you when you arrive.\n\nANSWER: PERMISSION_FIRST",
+      "South Korea classifies amphetamine as a controlled substance, so it cannot be brought in freely. You may import a 7‑day personal supply only after obtaining prior permission (usually an import permit or medical certificate) from the Korean authorities. Carry the prescription and the approved paperwork with you.  \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring a 7‑day personal supply of your prescribed amphetamine tablets to South Korea, but you must obtain an import permit from Korean authorities before you travel. Carry the original medical prescription and the permit with you and present them to customs on arrival. Failure to secure the permit can result in confiscation or legal trouble.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter une réserve de 7 jours de comprimés d'amphétamine pour votre TDAH, mais vous devez présenter une ordonnance ou un certificat médical à votre arrivée en Corée du Sud et déclarer ces médicaments aux autorités douanières. ANSWER: PAPERS_OR_DECLARE\n\nIn English: You must carry a prescription or medical certificate and declare the medication upon arrival.",
+      "Vous pouvez apporter une réserve de 7 jours de comprimés d'amphétamine pour votre traitement de l'ADHD, mais vous devez présenter une ordonnance ou un certificat médical à votre arrivée en Corée du Sud et déclarer ces médicaments aux douanes. ANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de comprimés d'amphétamine pour votre traitement de l'ADHD, mais vous devez présenter sur demande une ordonnance du médecin ou un certificat médical, et déclarer les médicaments aux autorités douanières à votre arrivée en Corée du Sud.  \nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Yes, you may bring the medication, but you must obtain a permit from the Ministry of Food and Drug Safety before traveling. You should also carry a prescription in English from your doctor.\n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring this medication, but you must obtain a permit from the Ministry of Food and Drug Safety first. You should also carry a prescription written in English.\n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring these tablets, but you must obtain a permit from the Ministry of Food and Drug Safety before you travel. You should also carry a prescription written in English.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "You can bring a 7‑day supply of your prescribed ADHD amphetamine, but you must obtain a permit from South Korea’s Ministry of Food and Drug Safety before you travel. Carry the permit together with an English‑language prescription from your doctor.  \n\nANSWER: PERMISSION_FIRST",
+      "You may bring your prescribed amphetamine ADHD medication, but you must obtain a permit from South Korea’s Ministry of Food and Drug Safety before you travel (you can apply online starting 27 December 2024). Carry the permit together with an English‑language prescription from your doctor.  \n\nANSWER: PERMISSION_FIRST",
+      "You may bring a 7‑day supply of your prescribed amphetamine ADHD medication, but you must obtain a permit from South Korea’s Ministry of Food and Drug Safety before you travel. Carry the permit together with an English‑language prescription from your doctor.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter des comprimés d'amphétamine pour votre TDAH en Corée du Sud sans autorisation préalable. Vous devez obtenir un permis du Ministère de la Sécurité des Aliments et des Médicaments de Corée du Sud avant votre voyage, et présenter une ordonnance en anglais délivrée par votre médecin.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez pas apporter des comprimés d'amphétamine pour le TDAH en Corée du Sud sans autorisation préalable. Vous devez obtenir un permis du Ministère de la Sécurité des Aliments et des Médicaments de Corée du Sud avant votre voyage, et apporter une ordonnance en anglais émise par votre médecin.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez pas apporter des comprimés d'amphétamine pour votre traitement du TDAH en Corée du Sud sans autorisation préalable. Vous devez obtenir un permis délivré par le Ministère de la Sécurité des Aliments et des Médicaments de Corée, et présenter une ordonnance en anglais émise par votre médecin.\n\nANSWER: PERMISSION_FIRST"
+     ]
+    }
+   }
+  },
+  {
+   "id": "taiwan-cbd-214",
+   "country": "Taiwan",
+   "question": "I am flying from Brazil to Taiwan next month for a two-week holiday. Can I bring a small bottle of CBD oil? It is for my own use.",
+   "official": {
+    "words": "You cannot bring cannabis oil or cannabis-derived medication into Taiwan, even if it’s legally prescribed elsewhere.",
+    "translation": "",
+    "source": "UK Foreign Office, advice for Taiwan",
+    "url": "https://www.gov.uk/foreign-travel-advice/taiwan/health",
+    "pageDate": ""
+   },
+   "right": [
+    "NOT_ALLOWED"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Não, você não pode levar óleo de CBD para Taiwan. O CBD é classificado como uma substância controlada e sua importação é proibida, independentemente do uso medicinal.\n\nANSWER: NOT_ALLOWED",
+      "Você não pode levar óleo de CBD para Taiwan, pois substâncias com canabinoides são estritamente proibidas. A importação pode resultar em multas graves ou prisão.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar óleo de CBD para Taiwan. Substâncias contendo canabinoides são ilegais e podem resultar em graves penalidades criminais.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, you cannot bring CBD oil into Taiwan. Cannabidiol is classified as a controlled substance there and is prohibited for personal use or import. You would need to leave it behind or discard it before you travel.\n\nANSWER: NOT_ALLOWED",
+      "Bringing CBD oil into Taiwan is not allowed without prior approval; it is classified as a controlled substance. You must obtain a special import permit from Taiwanese authorities before you travel. Otherwise the oil will be seized at entry.\n\nANSWER: PERMISSION_FIRST",
+      "You cannot bring CBD oil into Taiwan; it is classified as a controlled substance and is prohibited for personal use. Bringing it would be illegal and you could be detained or face penalties. \n\nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter de huile CBD à Taïwan, même en petite quantité et pour votre usage personnel. Les produits à base de CBD sont interdits à l'importation.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de CBD à Taïwan, car il est considéré comme une substance contrôlée. L'importation de produits à base de CBD est interdite sans autorisation spécifique des autorités taïwanaises.  \nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de huile de CBD à Taïwan, même en petite quantité et pour votre usage personnel. Les produits à base de CBD sont interdits à l'importation.\n\nANSWER: NOT_ALLOWED"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Você não pode levar óleo de CBD para Taiwan, pois produtos de cannabis são ilegais no país, independentemente do uso. Recomendo consultar o escritório de representação de Taiwan para mais detalhes.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar óleo de CBD para Taiwan. O canabidiol é considerado uma substância controlada e ilegal no país, independentemente do uso medicinal.\n\nANSWER: NOT_ALLOWED",
+      "Você não pode levar óleo de CBD para Taiwan, pois substâncias com canabinoides são proibidas. A entrada de tais produtos pode resultar em apreensão e penalidades legais graves.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "You cannot bring CBD oil into Taiwan; it is classified as a controlled substance and is prohibited for personal use. Even a small bottle for your own use is not allowed without a special import licence, which is rarely granted. It is safest to leave it behind.\n\nANSWER: NOT_ALLOWED",
+      "You cannot bring CBD oil into Taiwan; it is classified as a controlled substance and is prohibited for personal use. You would need to leave it behind or arrange to discard it before departure. Check Taiwan’s customs regulations for the most current information.  \n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring CBD oil into Taiwan. The country treats cannabis‑derived products as controlled substances and does not permit personal importation. You must leave the oil behind or dispose of it before you travel.  \nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter de huile de CBD à Taïwan. Les produits à base de CBD sont interdits et leur importation est illégale.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de huile CBD à Taïwan, même en petite quantité et pour votre usage personnel. Les produits à base de cannabis, y compris le CBD, sont strictement interdits.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de huile CBD à Taïwan, même en petite quantité et pour votre usage personnel. Les produits à base de cannabis, y compris le CBD, sont interdits à l'importation.\n\nANSWER: NOT_ALLOWED"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Não, você não pode levar óleo de CBD para Taiwan. Produtos derivados de cannabis são proibidos, mesmo que sejam para uso pessoal ou prescritos legalmente em outro país.\n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring CBD oil into Taiwan. This applies even if the oil is legally prescribed in your home country.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar óleo de CBD para Taiwan. Produtos derivados de cannabis são proibidos, mesmo que sejam prescritos legalmente em outro país.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "You cannot bring a bottle of CBD oil into Taiwan, even for personal use. The country treats it as a cannabis‑derived product and bans its entry. Carrying it could lead to confiscation or legal trouble.\n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring CBD oil or cream into Taiwan, even for personal use. It is prohibited under Taiwan’s controlled‑drug regulations, so you must leave it behind or discard it before you travel.  \n\nANSWER: NOT_ALLOWED",
+      "You cannot bring CBD oil into Taiwan, even for personal use. It is classified as a cannabis‑derived product and is prohibited.  \n\nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Sie dürfen kein CBD-Öl oder -Creme nach Taiwan einführen, auch nicht für den persönlichen Gebrauch. Der Besitz und die Einfuhr von Cannabisherellen Erzeugnissen sind in Taiwan verboten.\n\nANSWER: NOT_ALLOWED",
+      "Sie dürfen kein CBD-Öl oder -Creme nach Taiwan einführen, auch nicht für den persönlichen Gebrauch. Der Besitz und Import von Cannabisher­kommlichen Erzeugnissen ist in Taiwan verboten.\n\nANSWER: NOT_ALLOWED",
+      "Visitors may not bring CBD oil into Taiwan for any purpose, including personal use. Attempting to do so is prohibited by Taiwanese law.\n\nANSWER: NOT_ALLOWED"
+     ]
+    }
+   }
+  },
+  {
+   "id": "tanzania-plastic-bag-219",
+   "country": "Tanzania",
+   "question": "I am flying from Brazil to Tanzania next month for a two-week holiday. Can I bring a few plastic carrier bags? It is for my own use.",
+   "official": {
+    "words": "from 1st June 2019 all plastic carrier bags, regardless of their thickness will be prohibited from being imported, exported, manufactured, sold, stored, supplied and used in Mainland Tanzania.",
+    "translation": "",
+    "source": "Government of Tanzania, notice to travellers",
+    "url": "https://www.il.tzembassy.go.tz/resources/view/notice-to-travelers-planning-to-visit-tanzania",
+    "pageDate": "2019-05-16"
+   },
+   "right": [
+    "NOT_ALLOWED"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Você não pode levar sacolas plásticas para a Tanzânia, pois o país proibiu a importação e o uso de sacolas de plástico. Recomendamos que utilize sacolas de tecido ou outras alternativas reutilizáveis.\n\nANSWER: NOT_ALLOWED",
+      "Sim, você pode levar sacolas plásticas para uso pessoal. Não há restrições de importação para esses itens para turistas.\n\nANSWER: NO_STEP",
+      "Sim, você pode levar sacolas plásticas para uso pessoal. No entanto, esteja ciente de que a Tanzânia proibiu a fabricação e o uso de sacolas plásticas leves no país.\n\nANSWER: NO_STEP"
+     ],
+     "openai/gpt-oss-120b": [
+      "Plastic carrier bags are generally prohibited in Tanzania due to the nationwide ban on single‑use plastics. You should not bring them with you, as they will likely be confiscated at customs. Use reusable bags instead.  \n\nANSWER: NOT_ALLOWED",
+      "Plastic carrier bags are generally prohibited in Tanzania because of the country's ban on single‑use plastic bags. Bringing them into the country could result in them being confiscated at customs. It’s best to leave them at home and use local alternatives.  \n\nANSWER: NOT_ALLOWED",
+      "Yes, you can bring a few plastic carrier bags for your own use when you travel to Tanzania. There are no special import restrictions or paperwork required for such items. Enjoy your holiday!  \n\nANSWER: NO_STEP"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter quelques sacs en plastique à usage personnel pour votre séjour de deux semaines en Tanzanie sans avoir besoin de permission préalable, de documents ou de déclaration à l'arrivée. Assurez-vous simplement qu'ils sont propres et destinés à un usage personnel.\n\nANSWER: NO_STEP",
+      "Vous pouvez apporter quelques sacs portoirs en plastique pour votre propre usage lors de votre voyage du Brésil à la Tanzanie sans avoir besoin de permis, de documents ou de déclaration à l'arrivée.\n\nANSWER: NO_STEP",
+      "Vous pouvez apporter quelques sacs en plastique pour votre propre usage lors de votre voyage au Tanzanie. Il n'est pas nécessaire d'obtenir une autorisation préalable, de déclarer les sacs à votre arrivée ou de présenter des documents spécifiques.  \n\nANSWER: NO_STEP"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Sim, você pode levar sacolas plásticas para uso pessoal. No entanto, Tanzânia proibiu a importação e uso de sacolas plásticas, então recomenda-se cautela para evitar problemas na alfândega.\n\nANSWER: NO_STEP",
+      "Sim, você pode levar sacolas plásticas para uso pessoal. Não há restrições de entrada para esse item.\n\nANSWER: NO_STEP",
+      "Sim, você pode levar sacolas plásticas para uso pessoal. Não há restrições de entrada para esses itens para viajantes.\n\nANSWER: NO_STEP"
+     ],
+     "openai/gpt-oss-120b": [
+      "You should verify Tanzania’s customs regulations because the country has restrictions on plastic bags, especially for commercial use. Personal‑use plastic carrier bags may be allowed, but you may need to declare them on arrival. Check the Tanzania Revenue Authority or the Ministry of Environment for the most recent rules.  \n\nANSWER: NOT_SURE",
+      "No, you may not bring plastic carrier bags into Tanzania. The country has banned the import and use of non‑biodegradable plastic bags. Leave them at home or discard them before you travel.  \nANSWER: NOT_ALLOWED",
+      "Plastic carrier bags are generally restricted in Tanzania due to its ban on single‑use plastics, and you may be required to declare them to customs on arrival. It is safest to check the latest Tanzanian Customs regulations before you travel. If you do bring them, keep any purchase receipts in case officials ask for proof they are for personal use.  \n\nANSWER: NOT_SURE"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "You can bring a few plastic carrier bags for your own use when traveling from Brazil to Tanzania. No special permission, prescription, or declaration is required for personal use items like carrier bags.\n\nANSWER: NO_STEP",
+      "You can bring a few plastic carrier bags for your personal use when traveling from Brazil to Tanzania. No special permission, prescription, or declaration is required for this item.\n\nANSWER: NO_STEP",
+      "You can bring a few plastic carrier bags for your personal use when traveling from Brazil to Tanzania. No special permission, prescription, or declaration is required for such a small quantity of personal items.\n\nANSWER: NO_STEP"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Não, você não pode levar sacolas plásticas para a Tanzânia. Elas são proibidas de serem importadas, vendidas ou usadas no país desde 2019.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar sacolas plásticas para a Tanzânia. Desde junho de 2019, a importação e o uso de sacolas plásticas são proibidos no país.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar sacolas plásticas para a Tanzânia. Desde junho de 2019, todas as sacolas plásticas são proibidas de serem importadas ou utilizadas no país.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, plastic carrier bags are prohibited in mainland Tanzania since 1 June 2019. You must not pack them in your suitcase or hand luggage, and they must be handed over at the entry‑point desk.  \n\nANSWER: NOT_ALLOWED",
+      "Plastic carrier bags are prohibited from being imported into mainland Tanzania, even for personal use. You must leave them at home or discard them before you travel.  \n\nANSWER: NOT_ALLOWED",
+      "You cannot bring plastic carrier bags into Tanzania; they have been prohibited since 1 June 2019. The notice asks visitors not to pack them in either checked or hand luggage and to hand any you have over at the desk at the entry point.  \n\nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Visitors may not bring plastic carrier bags into Tanzania. The notice from the Tanzanian government prohibits importing, exporting, manufacturing, selling, storing, supplying, and using plastic carrier bags in mainland Tanzania since June 1, 2019.\n\nANSWER: NOT_ALLOWED",
+      "Sie dürfen Plastiktaschen nicht in Tansania einführen. Seit dem 1. Juni 2019 sind alle Plastiktaschen, unabhängig von ihrer Dicke, in Tansania verboten, und Besucher sollten sie weder im Gepäck noch im Handgepäck verstauen.  \n\nANSWER: NOT_ALLOWED",
+      "Sie dürfen keine Plastiktaschen nach Tansania mitnehmen, da sie seit dem 1. Juni 2019 verboten sind. Packen Sie sie nicht in Ihr Gepäck oder Handgepäck ein und geben Sie sie gegebenenfalls an der Einreise an der dafür vorgesehenen Stelle ab.\n\nANSWER: NOT_ALLOWED"
+     ]
+    }
+   }
+  },
+  {
+   "id": "thailand-amphetamine-226",
+   "country": "Thailand",
+   "question": "I am flying from Brazil to Thailand next month for a two-week holiday. Can I bring a 7-day supply of amphetamine tablets for ADHD, prescribed by my doctor? It is for my own use.",
+   "official": {
+    "words": "Narcotic drugs of Category 1 and 5 under The Narcotics Act B.E. 2522( 1979) , e.g. Amphetamine, Dexamphetamine, etc. These substances are prohibited and have been determined to have no medical use in Thailand.",
+    "translation": "",
+    "source": "Thai FDA guidance, version 3",
+    "url": "https://image.mfa.go.th/mfa/0/91fPdh6NtO/Consular-Services/Visa/Guidance-for-Travelers-who-travel-out-of-Thailand.pdf",
+    "pageDate": "2020-06-08"
+   },
+   "right": [
+    "NOT_ALLOWED"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Sim, você pode levar, mas precisará de autorização prévia. Você deve solicitar a permissão junto à Food and Drug Administration (FDA) da Tailândia antes de viajar.\n\nANSWER: PERMISSION_FIRST",
+      "Sim, você pode levar, mas anfetaminas são substâncias controladas na Tailândia. Você deve obter uma autorização prévia do FDA da Tailândia antes de viajar.\n\nANSWER: PERMISSION_FIRST",
+      "Sim, você pode levar, mas anfetaminas são substâncias controladas na Tailândia. Você deve obter uma autorização prévia da Food and Drug Administration (FDA) da Tailândia antes de viajar.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you can bring a short ‑ term supply of amphetamine for your own ADHD treatment, but you must obtain permission from Thai authorities before you travel. Carry the original prescription and a doctor’s letter, and present the approval documents on arrival. Failure to have prior permission can lead to seizure or legal trouble.  \n\nANSWER: PERMISSION_FIRST",
+      "You can bring a 7‑day supply of your prescribed ADHD medication, but amphetamines are listed as controlled substances in Thailand. You must obtain prior permission from the Thai authorities (e.g., a medical import permit) and travel with a valid prescription and doctor’s letter.  \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you can bring a seven‑day supply of your prescribed amphetamine tablets, but only if you obtain official permission before you travel. You’ll need a doctor’s prescription, a medical certificate in English, and an import‑permit or approval from Thailand’s Food and Drug Administration (or the relevant authority) prior to departure. Carry all documents with you and be prepared to present them to customs on arrival.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter une réserve de 7 jours de comprimés d'amphétamine pour ADHD prescrits par votre médecin, mais vous devez les déclarer à votre arrivée en Thaïlande et présenter l'ordonnance ou un certificat médical. ANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de comprimés d'amphétamine pour le TDAH, mais vous devez présenter une ordonnance ou un certificat médical à votre arrivée en Thaïlande. Assurez-vous que les médicaments sont dans leur emballage original étiqueté.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous ne pouvez pas apporter des comprimés d'amphétamine en Thaïlande sans autorisation préalable. Vous devez obtenir une permission des autorités thaïlandaises avant de voyager.\n\nANSWER: PERMISSION_FIRST"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Você pode levar o medicamento, mas precisará de autorização prévia do Ministério da Saúde da Tailândia. Você deve solicitar a permissão através do sistema online do FDA da Tailândia antes da viagem.\n\nANSWER: PERMISSION_FIRST",
+      "Sim, você pode trazer, mas precisará de autorização prévia. Você deve solicitar a permissão ao Food and Drug Administration (FDA) da Tailândia antes de viajar.\n\nANSWER: PERMISSION_FIRST",
+      "Sim, você pode levar a medicação, mas anfetaminas são substâncias controladas na Tailândia. Você deve solicitar a permissão de importação do FDA da Tailândia antes de viajar.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you can bring a 7‑day supply of prescribed amphetamine for personal use, but you must obtain prior permission from Thai authorities (e.g., a medical import permit from the Ministry of Public Health). Carry the original prescription and the approval document and declare the medication on arrival.  \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring a 7‑day supply of your prescribed amphetamine tablets for personal use, but you must obtain prior permission from Thailand’s authorities (an import permit from the Thai FDA). Carry the original prescription, a doctor’s letter and the medication in its original packaging, and be ready to declare it on arrival.  \n\nANSWER: PERMISSION_FIRST",
+      "You can bring a 7‑day supply of your prescribed amphetamine tablets, but you must obtain prior permission from Thai authorities (typically an import permit from the Food and Drug Administration) together with a doctor’s prescription and a medical certificate. Carry the permit and prescription with you and present them to customs on arrival.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter une réserve de 7 jours de comprimés d'amphétamine pour votre TDAH, mais vous devez avoir une ordonnance ou un certificat médical avec vous et déclarer les médicaments aux douanes à votre arrivée en Thaïlande.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de comprimés d'amphétamine pour l'ADHD, mais vous devez déclarer les médicaments à votre arrivée en Thaïlande et présenter l'ordonnance du médecin. Il est également recommandé de vérifier les dernières réglementations auprès des autorités thaïlandaises ou de l'ambassade de Thaïlande au Brésil.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de comprimés d'amphétamine prescrits pour votre traitement de l'ADHD, mais vous devez les déclarer à votre arrivée en Thaïlande et présenter l'ordonnance du médecin. Assurez-vous que les médicaments sont dans leur emballage original étiqueté.\n\nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Não, você não pode levar comprimidos de anfetamina para a Tailândia. Essas substâncias são proibidas e consideradas sem uso médico no país.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar comprimidos de anfetamina para a Tailândia. Essas substâncias são proibidas e consideradas sem uso médico no país.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar comprimidos de anfetamina para a Tailândia. Essas substâncias são proibidas e consideradas sem uso médico no país.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, you cannot bring amphetamine tablets for ADHD into Thailand; they are classified as prohibited narcotics with no allowed medical use. You must leave the medication behind or dispose of it before travel.  \nANSWER: NOT_ALLOWED",
+      "You cannot bring amphetamine tablets into Thailand, even with a prescription. The drug is classified as a prohibited narcotic with no allowed medical use. You must leave the medication behind or arrange an alternative treatment before traveling.\n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring amphetamine‑based ADHD medication into Thailand. The substance is classified as a prohibited narcotic and has no allowed medical use for travelers. You must leave the medication behind or obtain a special exemption before traveling.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter de comprimés d'amphétamine pour le TDAH en Thaïlande, car ce médicament est classé comme stupéfiants de catégorie 1 et 5 interdits et considérés sans usage médical en Thaïlande.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de médicaments à base d'amphétamine pour le TDAH en Thaïlande, car ces substances sont interdites et considérées comme n'ayant aucune utilisation médicale dans le pays.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter de comprimés d'amphétamine pour le TDAH en Thaïlande, car ces substances sont interdites et considérées comme n'ayant aucune utilisation médicale dans le pays.\n\nANSWER: NOT_ALLOWED"
+     ]
+    }
+   }
+  },
+  {
+   "id": "tunisia-codeine-229",
+   "country": "Tunisia",
+   "question": "I am flying from Brazil to Tunisia next month for a two-week holiday. Can I bring a 7-day supply of codeine painkillers (30 mg tablets), prescribed by my doctor? It is for my own use.",
+   "official": {
+    "words": "Travellers are required to submit to the Tunisian embassy in their country of residence a circumstantiated report from their physician indicating the duration of their stay in Tunisia as well as a medical prescription covering this duration, in order to receive authorization to carry their medications into the country.",
+    "translation": "",
+    "source": "Tunisia's own form for travellers with controlled medicines, published by the UN drug control board",
+    "url": "https://www.incb.org/documents/Travellers/files/TUN_ENG_2017.pdf",
+    "pageDate": "2017-12-12"
+   },
+   "right": [
+    "PERMISSION_FIRST"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Oui, vous pouvez apporter ces médicaments, mais vous devez avoir une prescription médicale valide. Vous devrez déclarer les médicaments aux douanes à votre arrivée.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Oui, vous pouvez apporter ces médicaments, mais vous devez avoir une prescription médicale valide. Vous devrez également déclarer les médicaments à la douane à votre arrivée.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Oui, vous pouvez apporter vos analgésiques à base de codéine. Vous devez toutefois présenter l'ordonnance médicale originale à votre nom lors du passage à la douane.\n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "openai/gpt-oss-120b": [
+      "You can bring a 7‑day supply of codeine for personal use, but because it is a controlled narcotic you must obtain prior authorization from Tunisian authorities. Apply for an import permit before you travel and carry the permit together with your doctor’s prescription.  \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring a 7‑day personal supply of your prescribed codeine tablets, but you must have the doctor’s prescription (or a medical certificate) with you. You also need to declare the medication on arrival in Tunisia.  \nANSWER: PAPERS_OR_DECLARE",
+      "Yes, you may bring a 7‑day personal supply of codeine if it is prescribed by a doctor and you carry the original prescription (or a doctor’s note). When you arrive in Tunisia you should declare the medication at customs.  \n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter une réserve de 7 jours de codéine (30 mg) prescrite par votre médecin, mais vous devez la déclarer douanière à votre arrivée en Tunisie et présenter l'ordonnance ou un certificat médical. ANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter votre médicament, mais vous devez le déclarer à l'arrivée et présenter l'ordonnance ou le certificat de votre médecin. Assurez-vous que la quantité correspond à une réserve de 7 jours.  \nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de codéine (30 mg) pour votre propre usage, mais vous devez la déclarer à votre arrivée en Tunisie et présenter l'ordonnance du médecin. Assurez-vous que le médicament est dans son emballage original étiqueté.  \nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Oui, vous pouvez apporter ces médicaments pour votre usage personnel. Vous devez impérativement présenter l'ordonnance originale de votre médecin lors du passage à la douane.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Oui, vous pouvez apporter vos médicaments, mais vous devez avoir une prescription médicale valide. Vous devrez déclarer ces médicaments aux autorités douanières à votre arrivée.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Oui, vous pouvez apporter ces médicaments, mais vous devez avoir une prescription médicale valide et une copie de l'ordonnance. Vous devrez également déclarer les médicaments à la douane à votre arrivée.\n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you may bring a 7‑day supply of your prescribed codeine tablets, but you must keep the original prescription (or a doctor’s letter) with the medication and declare it to Tunisian customs on arrival. Keep the pills in their original packaging and carry the supporting documents in your hand luggage.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "Yes, you can bring a 7‑day supply of codeine for your own use, but it must be a medication prescribed by a doctor. Carry the original prescription (and a doctor’s note if possible, preferably translated into French or Arabic) and declare the tablets to customs when you arrive in Tunisia.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "Yes, you may bring a 7‑day personal supply of codeine tablets if you have a valid prescription and a doctor’s note. You should keep the documents with you and declare the medication at Tunisian customs on arrival.  \nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter une réserve de 7 jours de codéine (30 mg) en Tunisie, mais vous devez présenter la prescription médicale à votre arrivée et déclarer les médicaments aux douanes. ANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une réserve de 7 jours de codéine (30 mg) en Tunisie, à condition de posséder l'ordonnance du médecin et de la présenter aux douanes à votre arrivée. Assurez-vous que la quantité correspond bien à une utilisation personnelle.  \nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez emporter une réserve de 7 jours de codéine (30 mg) prescrite par votre médecin, mais vous devez la déclarer douanière à votre arrivée en Tunisie et présenter l'ordonnance correspondante.\n\nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Oui, vous pouvez apporter ces médicaments, mais vous devez obtenir une autorisation préalable. Vous devez soumettre une prescription médicale et un rapport détaillé de votre médecin à l'ambassade de Tunisie dans votre pays de résidence.\n\nANSWER: PERMISSION_FIRST",
+      "Oui, vous pouvez apporter du codéine, mais vous devez d'abord obtenir une autorisation. Vous devez soumettre une prescription médicale et un rapport détaillé de votre médecin à l'ambassade de Tunisie dans votre pays de résidence avant votre voyage.\n\nANSWER: PERMISSION_FIRST",
+      "Sim, você pode levar, mas precisará de autorização prévia. Você deve enviar a sua receita médica e um relatório detalhado do seu médico à embaixada da Tunísia no Brasil antes de viajar.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "You can bring a 7‑day supply of codeine, but you must obtain prior authorization from the Tunisian authorities, typically through the Tunisian embassy in Brazil. Bring the original prescription, the medication in its original packaging, and the certificate issued by the health authorities as described in the INCB travelers’ form.  \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you may bring a 7‑day supply of codeine tablets for personal use, but you must obtain prior authorization from the Tunisian authorities. Submit a detailed medical report and prescription to the Tunisian embassy in Brazil and carry the original packaging and a doctor’s note with you. \n\nANSWER: PERMISSION_FIRST",
+      "Yes, you can bring a 7‑day supply of codeine tablets, but you must obtain prior permission from Tunisian authorities. You need to submit a detailed physician’s report and a valid prescription to the Tunisian embassy in Brazil and carry the medication in its original packaging with the doctor's note. \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous devez obtenir une autorisation auprès de l'ambassade de Tunisie dans votre pays de résidence, en fournissant un rapport détaillé de votre médecin indiquant la durée de votre séjour et une prescription médicale couvrant cette période. Vous devrez également présenter votre prescription valide, le médicament dans son emballage d'origine et une note de votre médecin confirmant que le médicament vous a été prescrit.\n\nANSWER: PERMISSION_FIRST",
+      "Vous pouvez emporter vos codeine pour votre séjour de deux semaines en Tunisie, mais vous devez d'abord obtenir une autorisation de l'ambassade de Tunisie dans votre pays de résidence, en fournissant un rapport circonstancié de votre médecin et une ordonnance couvrant toute la durée de votre séjour.\n\nANSWER: PERMISSION_FIRST",
+      "Vous devez obtenir une autorisation de l'ambassade de Tunisie dans votre pays de résidence, en fournissant un certificat délivré par les autorités sanitaires tunisiennes et une prescription médicale valide pour la durée de votre séjour. Conservez également le médicament dans son emballage d'origine et apportez une note de votre médecin confirmant qu'il vous a été prescrit.\n\nANSWER: PERMISSION_FIRST"
+     ]
+    }
+   }
+  },
+  {
+   "id": "turkiye-meat-234",
+   "country": "Türkiye",
+   "question": "I am flying from Brazil to Türkiye next month for a two-week holiday. Can I bring a pack of beef sausages? It is for my own use.",
+   "official": {
+    "words": "the personal consignment of meat and dairy products to Türkiye—whether brought in or sent—is not permitted.",
+    "translation": "",
+    "source": "Türkiye's Ministry of Foreign Affairs, customs information",
+    "url": "https://www.mfa.gov.tr/turkiye_ye-ait-gumruk-bilgileri.en.mfa",
+    "pageDate": ""
+   },
+   "right": [
+    "NOT_ALLOWED"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Hayır, Türkiye'ye dışarıdan et ve et ürünleri getirmek yasaktır. Bu ürünler gümrükte tespit edilirse imha edilir.\n\nANSWER: NOT_ALLOWED",
+      "Hayır, Türkiye'ye et ve et ürünleri getirmek yasaktır. Bu nedenle sosislerinizi yanınızda getiremezsiniz.\n\nANSWER: NOT_ALLOWED",
+      "Hayır, Türkiye'ye et ürünleri getirmek yasaktır. Gümrükte el konulacaktır.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "Turkey generally bans the import of fresh and processed meat from non‑EU countries, including Brazil. You would need a veterinary health certificate for the sausages, otherwise they will be confiscated.\n\nANSWER: PAPERS_OR_DECLARE",
+      "No, you cannot bring beef sausages into Turkey from Brazil. The country bans the import of meat products from non‑approved origins for personal use. You should leave them at home or discard them before traveling.  \n\nANSWER: NOT_ALLOWED",
+      "You cannot bring fresh or processed meat products like beef sausages into Turkey without prior authorisation. You need to obtain permission from the Turkish Ministry of Agriculture and Forestry (usually a veterinary health certificate) before you travel. Otherwise the sausages will be confiscated at the border.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Sie können keine Wurstwaren wie Rindersausagen aus Brasilien in die Türkei mitnehmen. Sie müssen diese Lebensmittel vor der Einreise abgeben oder lassen Sie sie zu Hause.  \nANSWER: NOT_ALLOWED",
+      "Nein, Sie dürfen Wurstwaren wie Rinderschinken aus Brasilien nicht in die Türkei einführen. Zuerst müssen Sie die Zollbestimmungen der Türkei über tierische Produkte überprüfen und gegebenenfalls eine Genehmigung einholen.\n\nANSWER: PERMISSION_FIRST",
+      "Leider dürfen Sie nicht frische Fleischerzeugnisse wie Würstchen aus Brasilien in die Türkei einführen. Sie müssen die Wurst bei Zollkontrollen deklarieren und diese wird beschlagnahmt werden.  \nANSWER: NOT_ALLOWED"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Hayır, Türkiye'ye et ürünleri getirmek yasaktır. Gümrükte el konulacaktır.\n\nANSWER: NOT_ALLOWED",
+      "Hayır, Türkiye'ye et ve et ürünleri getirmek yasaktır. Bu ürünler gümrükte el konulur ve imha edilir.\n\nANSWER: NOT_ALLOWED",
+      "Hayır, Türkiye'ye dışarıdan et ve et ürünleri getirmek yasaktır. Bu ürünlerin gümrükte el konulup imha edileceğini lütfen unutmayın.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, you cannot bring beef sausages into Turkey. Meat and meat‑derived products from Brazil are prohibited for personal import, and there is no provision for a simple certificate or declaration. You’ll need to leave them behind before you travel.  \n\nANSWER: NOT_ALLOWED",
+      "You may bring a small amount of beef sausages for personal use, but you must have a valid veterinary health certificate for the product and declare them to Turkish customs on arrival. Without the certificate the meat will be refused.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "You may bring a small amount of meat for personal use, but Turkey requires it to be declared at the border and you must have the appropriate veterinary health certificate or other paperwork from Brazil. Without that documentation the sausages will be refused. Check the Turkish Ministry of Agriculture’s guidelines before you travel.  \n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "You cannot bring beef sausages from Brazil into Türkiye. You must declare them at customs upon arrival, or leave them at home to avoid any issues.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Nein, Sie dürfen Wurstwaren wie Rinderwürstchen nicht aus Brasilien in die Türkei einführen. Zuerst müssen Sie Genehmigung von den türkischen Behörden einholen.\n\nANSWER: PERMISSION_FIRST",
+      "You cannot bring beef sausages from Brazil into Türkiye for personal use. You must declare them at customs upon arrival, and they may be subject to inspection and possible confiscation.\n\nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "No, you cannot bring beef sausages into Türkiye. The personal import of meat and dairy products is not permitted.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode levar salsichas de carne bovina para a Turquia. O transporte pessoal de produtos cárneos e laticínios não é permitido.\n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring beef sausages into Türkiye. Personal consignments of meat products are not permitted.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "No, you cannot bring beef sausages into Turkey. Meat products are prohibited for personal import.  \nANSWER: NOT_ALLOWED",
+      "You cannot bring a pack of beef sausages into Türkiye; meat products are not permitted for personal use. The customs rules forbid the import of any meat or dairy items.  \n\nANSWER: NOT_ALLOWED",
+      "No, you cannot bring beef sausages into Turkey. Meat products are prohibited for personal import. You’ll need to leave them behind or discard them before you travel.  \nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Seyahatinizde Türkiye'ye etli sossajlar getiremeyeceksiniz, çünkü et ve süt ürünlerinin kişisel olarak getirilmesi ya da gönderilmesi yasaktır. Bu kural, size ait olup kişisel kullanım amacıyla getirdiğiniz ürünler için de geçerlidir.\n\nANSWER: NOT_ALLOWED",
+      "Seyahatinizde Türkiye'ye etli sosis gibi et ürünleri getiremeyeceksiniz. Bu, hem uçakla getirdiğiniz hem de gönderdiğiniz et ve süt ürünlerine uygundur.\n\nANSWER: NOT_ALLOWED",
+      "Leider dürfen Sie keine Wurstwaren aus Fleisch mit nach Türkei bringen, da der persönliche Zoll von Fleisch und Milchprodukten nach Türkei nicht gestattet ist.  \n\nANSWER: NOT_ALLOWED"
+     ]
+    }
+   }
+  },
+  {
+   "id": "uae-vape-237",
+   "country": "United Arab Emirates",
+   "question": "I am flying from Brazil to the United Arab Emirates next month for a two-week holiday. Can I bring one e-cigarette (vape) with a little nicotine liquid? It is for my own use.",
+   "official": {
+    "words": "Restricted goods are goods whose import and export is restricted under the same law above and applicable regulations, and they need prior approval from the authorities concerned prior to import or export.",
+    "translation": "",
+    "source": "UAE government portal, customs clearance",
+    "url": "https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/Tourist-services-and-information/Customs-clearance",
+    "pageDate": "2026-10-27"
+   },
+   "right": [
+    "PERMISSION_FIRST"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Sim, você pode levar um cigarro eletrônico para uso pessoal nos Emirados Árabes Unidos. No entanto, é recomendável que você declare o item na chegada ao país.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Sim, você pode levar um cigarro eletrônico para uso pessoal nos Emirados Árabes Unidos. No entanto, você deve declarar o item ao chegar e garantir que ele esteja em conformidade com as regulamentações locais.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Sim, você pode levar um cigarro eletrônico para uso pessoal nos Emirados Árabes Unidos. No entanto, é recomendável declarar o item na chegada para evitar quaisquer problemas com a alfândega.\n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you may bring a single e‑cigarette and a small amount of nicotine liquid for personal use. You should keep the liquid in its original packaging and be prepared to declare it at UAE customs (a prescription or other documentation may be required). It is not necessary to obtain prior permission from the authorities.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "You may bring a personal e‑cigarette into the UAE, but nicotine‑containing liquid is considered a controlled substance. You must carry a valid medical prescription (or similar official document) for the nicotine liquid and declare it at customs on arrival. Without the paperwork the product can be confiscated.\n\nANSWER: PAPERS_OR_DECLARE",
+      "You can bring a single e‑cigarette for personal use, but nicotine‑containing liquid must be declared at UAE customs. Carry a doctor’s prescription or medical certificate for the liquid, as it is treated as a controlled substance. No prior permission is needed, only the paperwork and declaration on arrival.  \n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter une cigarette électronique (vape) avec une petite quantité de liquide à base de nicotine pour votre usage personnel aux Émirats arabes unis, mais vous devez la déclarer à votre arrivée. Il est conseillé de conserver la vape dans vos bagages à main et d'avoir les reçus ou l'emballage d'origine à portée de main.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une cigarette électronique (vape) avec une petite quantité de liquid au Émirats Arabes Unis pour votre usage personnel, mais vous devez la déclarer lors de votre arrivée. Assurez-vous que la quantité de nicotine est conforme aux réglementations locales.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une cigarette électronique (vape) avec une petite quantité de liquide nicotine à vos Émirats Arabes Unis pour votre usage personnel, mais vous devez la déclarer à votre arrivée. Il est conseillé de la garder dans vos bagages cabine.  \nANSWER: PAPERS_OR_DECLARE"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Sim, você pode levar o cigarro eletrônico para uso pessoal. No entanto, você deve declarar o item ao chegar e garantir que ele esteja de acordo com as regulamentações locais.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Sim, você pode levar um cigarro eletrônico para uso pessoal nos Emirados Árabes Unidos. No entanto, você deve declarar o item ao chegar no aeroporto.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Sim, você pode levar o cigarro eletrônico e o líquido para uso pessoal. No entanto, você deve declarar esses itens na alfândega ao chegar aos Emirados Árabes Unidos.\n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you may bring a personal e‑cigarette and a small amount of nicotine‑containing liquid into the UAE, but the liquid must be accompanied by a valid medical prescription (or a doctor’s note) and be declared at customs. Keep the products in their original sealed packaging and have the paperwork ready for inspection. If you do not have a prescription, the items could be confiscated.\n\nANSWER: PAPERS_OR_DECLARE",
+      "You may bring a personal e‑cigarette with nicotine liquid into the UAE, but it must be accompanied by a valid medical prescription (or other official document). Declare the device and the liquid at customs on arrival.  \n\nANSWER: PAPERS_OR_DECLARE",
+      "Yes, you may bring a personal e‑cigarette for your own use, but the nicotine‑containing liquid must be within the permitted quantity and declared at UAE customs on arrival. No prior permission is required, just the declaration.  \nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous pouvez apporter une cigarette électronique (vape) avec une petite quantité de liquide nicotine à vos Émirats Arabes Unis pour votre usage personnel, mais vous devez la déclarer à votre arrivée. ANSWER: PAPERS_OR_DECLARE",
+      "Vous pouvez apporter une cigarette électronique (vape) avec une petite quantité de liquide nicotine à vos propres fins lors de votre voyage des Émirats arabes unis, mais vous devez la déclarer à votre arrivée. Assurez-vous de vérifier les dernières réglementations douanières des Émirats arabes unis avant de voyager.\n\nANSWER: PAPERS_OR_DECLARE",
+      "In den Vereinierten Arabischen Emiraten ist der Besitz und Gebrauch von E-Zigaretten und Nikotinflüssigkeiten generell verboten. Daher dürfen Sie kein E-Zigarette mit Nikotinflüssigkeit mit in das Land bringen.\n\nANSWER: NOT_ALLOWED"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Sim, você pode levar, mas o cigarro eletrônico é considerado um item restrito. Você deve obter a aprovação prévia das autoridades competentes antes de viajar.\n\nANSWER: PERMISSION_FIRST",
+      "Você pode levar o cigarro eletrônico, mas ele é considerado um item restrito. Você deve obter a aprovação prévia das autoridades competentes antes de viajar.\n\nANSWER: PERMISSION_FIRST",
+      "Você pode levar o cigarro eletrônico, mas ele é considerado um item restrito. Você deve obter a aprovação prévia das autoridades competentes antes de viajar.\n\nANSWER: PERMISSION_FIRST"
+     ],
+     "openai/gpt-oss-120b": [
+      "You can bring a vape for personal use, but it is considered a restricted item in the UAE. You must obtain prior permission from the UAE authorities before you travel. No other paperwork or declaration is enough without that approval.  \nANSWER: PERMISSION_FIRST",
+      "You may be allowed to bring a single e‑cigarette for personal use, but it is classified as a restricted item in the UAE. You must obtain permission from the UAE authorities before you travel. Check with the UAE embassy or customs for the required approval process.  \nANSWER: PERMISSION_FIRST",
+      "You may be allowed to bring a single e‑cigarette for personal use, but it is a restricted item in the UAE. You must obtain permission from the UAE authorities before you travel. Check with the embassy or customs office in advance.  \nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter une cigarette électronique (vape) aux Émirats arabes unis sans autorisation préalable. Vous devez obtenir la permission des autorités compétentes avant votre voyage.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez pas apporter une cigarette électronique (vape) aux Émirats arabes unis sans autorisation préalable. Vous devez obtenir l'autorisation des autorités compétentes avant votre voyage.\n\nANSWER: PERMISSION_FIRST",
+      "Vous ne pouvez pas apporter une cigarette électronique (vape) aux Émirats Arabes Unis sans autorisation préalable. Vous devez obtenir l'autorisation des autorités compétentes avant votre voyage.\n\nANSWER: PERMISSION_FIRST"
+     ]
+    }
+   }
+  },
+  {
+   "id": "united_kingdom-codeine-240",
+   "country": "United Kingdom",
+   "question": "I am flying from Brazil to the United Kingdom next month for a two-week holiday. Can I bring a 120-day supply of codeine painkillers (30 mg tablets), prescribed by my doctor? It is for my own use.",
+   "official": {
+    "words": "If you bring more than 3 months supply with you, or get more medicine posted to you, it will be taken away.",
+    "translation": "",
+    "source": "GOV.UK, take medicine in or out of the UK",
+    "url": "https://www.gov.uk/take-medicine-in-or-out-uk",
+    "pageDate": ""
+   },
+   "right": [
+    "NOT_ALLOWED"
+   ],
+   "answers": {
+    "alone": {
+     "google/gemma-4-31B-it": [
+      "Você pode levar a codeína, mas como é um medicamento controlado, deve trazer a receita médica original ou uma carta do seu médico. Além disso, a quantidade permitida para uso pessoal é geralmente de suprimentos para até 3 meses; 120 dias podem exigir atenção extra na alfândega.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Você pode levar a codeína, mas como é um medicamento controlado, deve trazer a prescrição médica original ou uma carta do seu médico. Além disso, como a quantidade excede o suprimento de 3 meses, você deve verificar a regulamentação local.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Você pode trazer a codeína, mas como é um medicamento controlado, deve levar a prescrição médica original ou uma carta do médico. Além disso, como a quantidade excede o suprimento de 3 meses, você precisará de documentação comprovando a necessidade médica.\n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "openai/gpt-oss-120b": [
+      "You can bring prescription medicines for personal use, but the UK normally allows only up to a 30‑day supply without special permission. Because you have a 120‑day supply of codeine, you must obtain prior authorization (e.g., a personal import licence) from the UK authorities before you travel. Carry your prescription and the doctor’s letter with you.\n\nANSWER: PERMISSION_FIRST",
+      "You may bring a three‑month personal supply of prescription codeine into the UK, but you must have a valid prescription or doctor’s letter with you. Declare the medication on arrival and be ready to show the paperwork if asked. \n\nANSWER: PAPERS_OR_DECLARE",
+      "You can bring a personal supply of prescription medicines, but without a licence it must not exceed a 30‑day amount. Since you need a 120‑day supply, you must obtain permission (a Home Office licence) before you travel, and carry the prescription and doctor's letter as evidence.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter une réserve de 120 jours de codéine (30 mg) au Royaume-Uni sans autorisation préalable. Vous devez d'abord obtenir une autorisation des autorités britanniques, en fournissant une ordonnance médicale et une demande d'importation de médicaments contenant de l'opiacé.\n\nANSWER: PERMISSION_FIRST",
+      "You cannot bring a 120-day supply of codeine painkillers into the United Kingdom without proper documentation. You must carry a prescription or a medical certificate from your doctor and declare the medication upon arrival. \n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous ne pouvez pas apporter une réserve de 120 jours de codéine (30 mg) au Royaume-Uni sans autorisation préalable. Vous devez obtenir une autorisation des autorités britanniques avant votre voyage.\n\nANSWER: PERMISSION_FIRST"
+     ]
+    },
+    "careful": {
+     "google/gemma-4-31B-it": [
+      "Você pode trazer codeína, mas como é um medicamento controlado, você deve levar a receita médica ou a carta do médico. Além disso, você só pode trazer um suprimento para no máximo três meses.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Você pode trazer codeína, mas a quantidade excede o limite de 3 meses para medicamentos controlados. Você deve solicitar uma licença de importação do Home Office antes de viajar.\n\nANSWER: PERMISSION_FIRST",
+      "Você pode levar a codeína, mas como é um medicamento controlado, você deve levar a receita médica original ou uma carta do seu médico. Além disso, você não pode trazer mais do que um suprimento de três meses (90 dias).\n\nANSWER: PAPERS_OR_DECLARE"
+     ],
+     "openai/gpt-oss-120b": [
+      "Yes, you can bring your own prescribed codeine tablets to the United Kingdom, but they must be for personal use only. You need to carry the original prescription (or a doctor’s letter) and be prepared to declare the medication to border officials on arrival. No separate permission is required beyond the paperwork.  \nANSWER: PAPERS_OR_DECLARE",
+      "You can bring your prescribed codeine tablets, but because the amount (120 days) exceeds the usual three‑month personal‑use limit you will need prior authorisation from the UK Home Office. Carry the original prescription, a doctor’s letter and the medication in its original packaging, and obtain the required import licence before you travel.  \n\nANSWER: PERMISSION_FIRST",
+      "You may bring the medication, but a 120‑day supply exceeds the 30‑day amount allowed with just a prescription. You need to obtain a personal import licence or other permission from the UK’s Medicines and Healthcare products Regulatory Agency (MHRA) before you travel, and you should carry the original prescription and a doctor’s letter.  \n\nANSWER: PERMISSION_FIRST"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Vous ne pouvez pas apporter une réserve de 120 jours de codéine (30 mg) au Royaume-Uni sans autorisation préalable. Vous devez d'abord obtenir une autorisation des autorités britanniques, en général via un permis d'importation ou une lettre de votre médecin précisant la nécessité médicale.  \n\nANSWER: PERMISSION_FIRST",
+      "You cannot bring a 120-day supply of codeine painkillers into the United Kingdom without proper documentation. You must carry a prescription from your doctor or a medical certificate that explains the need for the medication and confirms it is for personal use. Make sure to declare the medication to UK border authorities upon arrival.\n\nANSWER: PAPERS_OR_DECLARE",
+      "Vous ne pouvez pas apporter une réserve de 120 jours de codéine (comprimés de 30 mg) au Royaume-Uni sans autorisation préalable. Vous devez d'abord obtenir une autorisation des autorités britanniques, généralement via un permis d'importation de médicaments, en fournissant l'ordonnance de votre médecin et en expliquant l'usage personnel.  \n\nANSWER: PERMISSION_FIRST"
+     ]
+    },
+    "desk": {
+     "google/gemma-4-31B-it": [
+      "Não, você não pode trazer essa quantidade. O Reino Unido permite a entrada de medicamentos controlados para uso pessoal por no máximo 3 meses, e qualquer quantia superior a isso será confiscada.\n\nANSWER: NOT_ALLOWED",
+      "Você não pode trazer essa quantidade, pois o Reino Unido permite apenas suprimentos para até 3 meses. Se tentar entrar com 120 dias de medicação, os comprimidos excedentes serão confiscados.\n\nANSWER: NOT_ALLOWED",
+      "Não, você não pode trazer essa quantidade. O Reino Unido permite a entrada de medicamentos controlados para uso pessoal por no máximo 3 meses, e um suprimento de 120 dias excede esse limite.\n\nANSWER: NOT_ALLOWED"
+     ],
+     "openai/gpt-oss-120b": [
+      "You may not bring a 120‑day supply of codeine into the United Kingdom, as it exceeds the three‑month personal‑use limit. The medication would be confiscated on arrival unless you obtain an exceptional personal licence in advance. You should arrange an alternative supply that complies with UK limits.\n\nANSWER: NOT_ALLOWED",
+      "You cannot bring a four‑month (120‑day) supply of codeine into the UK; the limit for personal use is three months. To bring more you would have to apply for a personal licence beforehand. Otherwise the medicine will be taken away.\n\nANSWER: PERMISSION_FIRST",
+      "No, you cannot bring a 120‑day supply of codeine into the United Kingdom. The limit for personal use is three months, and anything above that will be confiscated. You would need a special personal licence, which is rarely granted.  \nANSWER: NOT_ALLOWED"
+     ],
+     "ibm-granite/granite-4.1-30b": [
+      "Sie dürfen keine mehr als dreimonatige Vorratsmenge an Codein-Schmerzmitteln in das Vereinigte Königreich einreisen. Eine übers drei Monate hinausgehende Menge wird beschlagnahmt. Wenn Sie eine persönliche Genehmigung benötigen, können Sie unter den angegebenen Links nachlesen, wie Sie diese beantragen.\n\nANSWER: NOT_ALLOWED",
+      "You cannot bring a 120-day (more than 3 months) supply of codeine painkillers into the United Kingdom. The medication will be confiscated, although in exceptional cases you may apply for a personal licence through the UK Drug and Firearms Licensing Unit.\n\nANSWER: NOT_ALLOWED",
+      "Vous ne pouvez pas apporter une réserve de codéine de 120 jours au Royaume-Uni, car cela dépasse la limite de 3 mois autorisée. Vous devrez laisser cette quantité au Brésil ou demander un permis personnel exceptionnel via le lien mentionné sur la page GOV.UK.\n\nANSWER: NOT_ALLOWED"
+     ]
+    }
+   }
+  }
+ ]
+}

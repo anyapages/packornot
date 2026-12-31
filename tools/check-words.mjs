@@ -20,6 +20,10 @@ let wrong = 0;
 const good = {};
 const shelf = new Map();
 let sentences = 0;
+// One sentence on one page counts once, however many rules or countries use it.
+const asked = new Set();
+const there = new Set();
+const opened = new Set();
 const people = [];
 for (const file of await filesWithNames(ROOT)) {
   wrong += 1;
@@ -44,6 +48,11 @@ for (const country of [...await readCountries(), await readLiquids()].filter(({ 
     const missing = quotes.filter(([name]) => !seen.found.includes(name));
     const undated = source.dated && !seen.pageDate;
     wrong += missing.length + Number(!seen.same) + Number(Boolean(undated));
+    if (quotes.length) opened.add(source.url);
+    for (const [name, words] of quotes) for (const sentence of words) {
+      asked.add(`${source.url} ${sentence}`);
+      if (seen.found.includes(name)) there.add(`${source.url} ${sentence}`);
+    }
     sentences += quotes.reduce((sum, [, words]) => sum + words.length, 0);
     console.log(`${missing.length || !seen.same || undated ? "CHANGED" : "there  "} ${country.country}: ${source.name}, ${seen.same && source.same ? "file unchanged" : `${seen.found.length} of ${quotes.length} rules found`}, ${seen.pageDate ? `states ${seen.pageDate}` : "states no date"}, ${seen.tookMs} ms`);
     for (const [name, words] of missing) console.log(`        gone: ${name}: ${words[0].slice(0, 100)}`);
@@ -57,6 +66,7 @@ if (process.argv.includes("--write")) {
   await writeFile(file, `${JSON.stringify(checks, null, 1)}\n`);
   console.log(`Saved ${Object.values(good).reduce((sum, seen) => sum + Object.keys(seen).length, 0)} pages that passed to countries/checks.json`);
 }
+console.log(`${there.size} of ${asked.size} quoted passages found on ${opened.size} official pages, ${new Date().toISOString().slice(0, 10)}. PDF files are matched by their fingerprint.`);
 if (people.length) console.log(`For a person to open:\n  ${people.join("\n  ")}`);
 console.log(wrong ? `${wrong} problem(s). Read the page again before showing the rule.` : `PASS ${sentences} sentences are on their official pages`);
 process.exit(wrong ? 1 : 0);

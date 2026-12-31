@@ -4,14 +4,14 @@
 
 What can go in your bag, and what can't? Your agent asks each country's desk and brings back the official sentence, its link and its date.
 
-**[Watch the two-minute film](https://www.youtube.com/watch?v=E29Lu_twk1Y)** · **[Try it](https://packornot.vercel.app)** · **[See it on Devpost](https://devpost.com/software/pack-or-not)**
+**[Watch the film](https://www.youtube.com/watch?v=E29Lu_twk1Y)** · **[Try it](https://packornot.vercel.app)** · **[See it on Devpost](https://devpost.com/software/pack-or-not)**
 
 Forty country desks, each its own website with its own agent, quoting its country's official pages. Type it, say it or show it. Photos are read on your device.
 
 | | |
 |---|---|
-| **37% to 2%** | wrong “go ahead” answers from three open AI models in our test, before and after seeing the desk's answer |
-| **839 of 839** | quoted passages found on 195 official pages, 30 December 2026 |
+| **37% to 2%** | wrong “go ahead” answers from three open AI models on 120 questions about things that are banned or need permission, before and after seeing the desk's answer. [See the test](evidence/ai-test/README.md) |
+| **896 of 900** | quoted passages found on the 258 official pages that opened, 31 December 2026 |
 | **29 seconds** | for 38 of 40 desks to answer about one bag |
 | **41 of 41** | live sites that pass the challenge organisers' own checker, 30 December 2026 |
 | **1,200+ tests** | and 19 suites that use the sites in a real browser |
@@ -120,6 +120,15 @@ node tests/access.e2e.mjs
 ```
 
 The last two open Chrome. Set `CHROME` to its path if they cannot find it.
+
+Each number at the top has its own check:
+
+| Number | How to check it |
+|---|---|
+| 37% to 2% | `node tools/count-ai-test.mjs` counts a public sample of 20 questions. [The method and full counts](evidence/ai-test/README.md) are beside it. |
+| Quoted passages | `node tools/check-words.mjs` opens the official pages again and prints the total. It takes about ten minutes. |
+| 41 of 41 | `node conformance/check_site.mjs <address> --scripted-only` in the [organisers' repo](https://github.com/cognizant-ai-labs/agentic-web) |
+| 1,200+ tests | `node --test tests/*.test.mjs` |
 
 ## Good to know
 
