@@ -53,7 +53,9 @@ The desk compares the sentence with its latest check of the official page and sh
 
 ## Desk Kit: build desk 41
 
-Pack or Not is also a kit. Start with one official page and one sentence.
+A travel tool today, a decentralised network of travel knowledge tomorrow. I built the first 40 country desks. The Desk Kit is open source, so anyone can build and maintain their own.
+
+I'd quite like someone else to build number 41. 😂 Start with one official page and one sentence.
 
 1. `node tools/desk.mjs new portugal` makes one file for your country. Fill in the lines marked `WRITE`.
 2. `node tools/desk.mjs check countries/portugal.json` looks for your sentence, word for word, on the official page.
