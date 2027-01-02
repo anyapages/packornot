@@ -348,9 +348,9 @@ const needsOf = ({ item, rule, question }) => [...new Set([...((rule || question
 const changesOf = ({ item }) => (item.changes || []).map((name) => [`change:${name}`, RULES.changes[name]]);
 
 /** One change, as it stands now. It gives another answer only when it does so for everybody, or for what the traveller said. */
-function changed([name, change], { item }, told, checks, now) {
+function changed([name, change], { item }, told, said, checks, now) {
   const good = !doubt([name], change.source, [change.source], checks, now);
-  const hit = changeFor(change, item, told);
+  const hit = changeFor(change, item, told, said);
   if (!hit) return null;
   return { from: change.from, ...(change.until ? { until: change.until } : {}), ...(good && change.before ? { before: change.before } : {}), say: good ? change.say : "", note: (good && change.note) || "", words: good ? change.words : "", ...(good && change.also ? { also: change.also } : {}), ...(good && change.translation ? { translation: change.translation } : {}), ...(good && hit.verdict ? { verdict: hit.verdict, label: hit.label } : {}), ...cite(change.source, good && change.words, checks), checkedAt: checks[change.source]?.checkedAt || "" };
 }
@@ -423,7 +423,7 @@ export function answer(asked, checks, now = Date.now()) {
     const told = `${asked.told?.get(item.id) || ""} ${said.join(" ")}`;
     const changes = changesOf(part)
       .filter(([, change]) => inWindow(change, day))
-      .map((change) => changed(change, part, told, checks, now)).filter(Boolean);
+      .map((change) => changed(change, part, told, [asked.told?.get(item.id) || "", ...said], checks, now)).filter(Boolean);
     if (changes.length) base.changes = changes;
     const dated = asOf({ ...base, verdict: rule.verdict, label: rule.label || VERDICTS[rule.verdict], ...(rule.verdict === "ask" ? { open: whoKnows(item, rule), ...(whoKnows(item, rule) === (RULES.contact.who || RULES.contact.name) || rule.who ? { openAt: RULES.contact.url } : {}), means: OPEN } : {}), ...(rule.cabin ? { cabin: true } : {}), ...(rule.exceptFrom ? { exceptFrom: rule.exceptFrom } : {}), ...(rule.words ? { words: rule.words } : {}), ...(rule.words && rule.also ? { also: rule.also } : {}), ...(rule.translation ? { translation: rule.translation } : {}), ...(cited ? cite(cited, rule.words, checks) : {}), ...seen, ...(note ? { note } : {}), ...(rule.note ? { remark: rule.note } : {}) }, day);
     // A dated change may make a saved rule stricter, never softer.

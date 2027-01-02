@@ -461,13 +461,15 @@ export function howMany(text, names) {
 }
 
 /** A range outside the stated capacity drops the note. A limit only changes the verdict when exceeded. */
-export function changeFor(change, item, told) {
+export function changeFor(change, item, told, said = []) {
   const { over, more, range } = change;
+  // What was typed and the answer that was picked are read apart. Joined, two sizes can read as one unclear one.
+  const sizes = [told, ...said];
   // A temporary approval note only applies to the stated capacity band.
   if (range) {
-    const some = held(even(told), "").filter(({ kind }) => kind === "wh");
+    const some = sizes.flatMap((text) => held(even(text), "")).filter(({ kind }) => kind === "wh");
     if (!some.some(({ low, high }) => high > range.above && low <= range.through)) return null;
   }
-  const hit = change.verdict ? change : over && wattHours(told) > over.wh ? over : more && howMany(told, [item.name, ...item.aliases]) > more.than ? more : null;
+  const hit = change.verdict ? change : over && sizes.some((text) => wattHours(text) > over.wh) ? over : more && howMany(told, [item.name, ...item.aliases]) > more.than ? more : null;
   return hit ? { ...change, verdict: hit.verdict, label: hit.label } : change;
 }
