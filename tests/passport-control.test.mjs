@@ -232,9 +232,11 @@ test("a power bank just over a limit is over it", async () => {
   const verdict = async (wh) => (await china.ask(`Entering the country: power bank (a CCC mark I can read, ${wh})?`, "Entering the country")).answers[0].verdict;
   const all = {};
   for (const wh of [100, 100.4, 100.0000004, 160, 160.4, 160.0000001]) all[wh] = await verdict(`${wh} Wh`);
-  for (const open of ["90 to 120 Wh", "over 100 Wh", "80 to 120 Wh", "150 to 170 Wh"]) assert.equal(await verdict(wattWords(`${open} power bank`)), "asks", open);
+  for (const open of ["90 to 120 Wh", "80 to 120 Wh", "150 to 170 Wh"]) assert.equal(await verdict(wattWords(`${open} power bank`)), "asks", open);
+  // Since 1 January 2027 the airline rule allows none above 100 Wh.
+  assert.equal(await verdict(wattWords("over 100 Wh power bank")), "no");
   for (const open of [...unsure, "90 Wh or maybe 180", "90 Wh up to 180", "90 Wh or maybe more", "maybe 100 Wh", "90 Wh, the other label says 180 Wh"]) assert.match(await verdict(open), /^asks?$/, open);
-  assert.deepEqual(all, { 100: "fine", 100.4: "permission", 100.0000004: "permission", 160: "permission", 160.4: "no", 160.0000001: "no" });
+  assert.deepEqual(all, { 100: "fine", 100.4: "no", 100.0000004: "no", 160: "no", 160.4: "no", 160.0000001: "no" });
 });
 
 test("a doubt about the battery is heard wherever it stands in the sentence", async () => {
